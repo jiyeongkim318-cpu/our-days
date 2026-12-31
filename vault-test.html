@@ -1,0 +1,58 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>일기 암호화 시험</title>
+<style>body{font:16px/1.6 -apple-system,system-ui,sans-serif;margin:0 auto;max-width:460px;padding:16px}button{font:inherit;width:100%;padding:12px;margin:6px 0}</style>
+<h2>일기 암호화 시험</h2><p>가짜 글로만 시험해요. 앱과 서버에는 연결하지 않아요.</p><button id=a>1. 시험 시작</button><button id=b>2. 앱을 완전히 껐다 켠 뒤 누르기</button><button id=c>시험 흔적 지우기</button><div id=o></div>
+<script>/* diary vault: everything private is sealed on the device before it is stored or sent.
+   Only the browser's own WebCrypto is used (PBKDF2, HKDF, AES-GCM). NOT yet connected to the app. */
+const Vault=(()=>{
+const S=crypto.subtle,enc=new TextEncoder,dec=new TextDecoder,ITER=600000,MINPW=8,ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const fail=code=>Object.assign(new Error(code),{code});
+/* recovery code: 160 random bits as 32 letters that cannot be confused with each other */
+const newCode=()=>[...rand(32)].map(v=>ABC[v&31]).join('').match(/.{4}/g).join('-');
+const cleanCode=c=>String(c).toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+async function pwKey(pw,salt,iter){const m=await S.importKey('raw',enc.encode(String(pw).normalize('NFC')),'PBKDF2',false,['deriveKey']);
+return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},m,{name:'AES-GCM',length:256},false,['wrapKey','unwrapKey'])}
+async function rcKey(code,salt){const m=await S.importKey('raw',enc.encode(cleanCode(code)),'HKDF',false,['deriveKey']);
+return S.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:enc.encode('dayday-recovery-v1')},m,{name:'AES-GCM',length:256},false,['wrapKey','unwrapKey'])}
+const aad=(owner,what)=>enc.encode(`dayday-v1|${owner}|${what}`);
+async function wrap(dek,kek,owner,slot){const iv=rand(12);return{iv:b64(iv),ct:b64(await S.wrapKey('raw',dek,kek,{name:'AES-GCM',iv,additionalData:aad(owner,slot)}))}}
+async function unwrap(box,kek,owner,slot,extractable){try{return await S.unwrapKey('raw',unb(box.ct),kek,{name:'AES-GCM',iv:unb(box.iv),additionalData:aad(owner,slot)},{name:'AES-GCM'},extractable,['encrypt','decrypt'])}catch(e){throw fail('wrong')}}
+const pwBox=async(dek,pw,owner,iter)=>{if(String(pw).length<MINPW)throw fail('short');const salt=rand(16);return{salt:b64(salt),iter,...await wrap(dek,await pwKey(pw,salt,iter),owner,'pw')}};
+const rcBox=async(dek,code,owner)=>{const salt=rand(16);return{salt:b64(salt),...await wrap(dek,await rcKey(code,salt),owner,'rc')}};
+/* the two doors to the one data key */
+const byPw=async(v,owner,pw,x=false)=>unwrap(v.pw,await pwKey(pw,unb(v.pw.salt),v.pw.iter),owner,'pw',x);
+const byCode=async(v,owner,code,x=false)=>unwrap(v.rc,await rcKey(code,unb(v.rc.salt)),owner,'rc',x);
+/* a session key can seal and open but can never be read out of the browser */
+const lock=async dek=>{const raw=await S.exportKey('raw',dek);return S.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])};
+async function create(owner,pw,iter=ITER){const dek=await S.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),code=newCode();
+const vault={v:1,pw:await pwBox(dek,pw,owner,iter),rc:await rcBox(dek,code,owner),at:Date.now()};
+await byPw(vault,owner,pw);await byCode(vault,owner,code);/* never hand out a vault that cannot be opened */
+return{vault,code,key:await lock(dek)}}
+async function changePassword(v,owner,old,next){const dek=await byPw(v,owner,old,true),out={...v,pw:await pwBox(dek,next,owner,v.pw.iter),at:Date.now()};await byPw(out,owner,next);return out}
+async function recover(v,owner,code,next){const dek=await byCode(v,owner,code,true),out={...v,pw:await pwBox(dek,next,owner,v.pw.iter),at:Date.now()};await byPw(out,owner,next);return{vault:out,key:await lock(dek)}}
+async function renewCode(v,owner,pw){const dek=await byPw(v,owner,pw,true),code=newCode(),out={...v,rc:await rcBox(dek,code,owner),at:Date.now()};await byCode(out,owner,code);return{vault:out,code}}
+/* one record. The id and owner are tied in, so a sealed text cannot be moved to another place.
+   Lengths are padded to steps of 256 bytes so the size says little. */
+async function seal(key,owner,id,obj){const body=enc.encode(JSON.stringify(obj)),len=Math.ceil((body.length+4)/256)*256,buf=new Uint8Array(len);new DataView(buf.buffer).setUint32(0,body.length);buf.set(body,4);
+const iv=rand(12);return{enc:1,iv:b64(iv),ct:b64(await S.encrypt({name:'AES-GCM',iv,additionalData:aad(owner,id)},key,buf))}}
+async function open(key,owner,id,box){if(box?.enc!==1)throw fail('format');let buf;try{buf=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:unb(box.iv),additionalData:aad(owner,id)},key,unb(box.ct)))}catch(e){throw fail('broken')}
+return JSON.parse(dec.decode(buf.subarray(4,4+new DataView(buf.buffer).getUint32(0))))}
+/* trusted device: the unreadable key object itself is kept in this browser */
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('od-vault',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const op=async(mode,f)=>{const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('k',mode),q=f(t.objectStore('k'));t.oncomplete=()=>{db.close();res(q.result)};t.onerror=t.onabort=()=>{db.close();rej(t.error)}})};
+const trust=(owner,key)=>op('readwrite',s=>s.put(key,owner)),trusted=owner=>op('readonly',s=>s.get(owner)),forget=owner=>op('readwrite',s=>s.delete(owner));
+return{create,unlock:(v,o,pw)=>byPw(v,o,pw),unlockWithCode:(v,o,c)=>byCode(v,o,c),changePassword,recover,renewCode,seal,open,trust,trusted,forget,ITER,MINPW}})();
+if(typeof module!=='undefined')module.exports=Vault;
+
+const o=document.getElementById('o'),say=(n,ok)=>o.insertAdjacentHTML('beforeend','<div>'+(ok?'✅ ':'❌ ')+n+'</div>'),ID='iphone-test';
+document.getElementById('a').onclick=async()=>{o.textContent='';try{const t=Date.now(),m=await Vault.create(ID,'시험용 일기 비밀번호');say('설정 ('+((Date.now()-t)/1000).toFixed(1)+'초)',true);
+const box=await Vault.seal(m.key,ID,'d1',{t:'시험 글'});say('암호화',!JSON.stringify(box).includes('시험 글'));
+const read=async k=>(await Vault.open(k,ID,'d1',box)).t==='시험 글';
+say('비밀번호로 열기',await read(await Vault.unlock(m.vault,ID,'시험용 일기 비밀번호')));say('복구 코드로 열기',await read(await Vault.unlockWithCode(m.vault,ID,m.code)));
+try{await Vault.unlock(m.vault,ID,'틀린 비밀번호입니다');say('틀린 비밀번호 거절',false)}catch(e){say('틀린 비밀번호 거절',true)}
+await Vault.trust(ID,m.key);localStorage.setItem('vt-box',JSON.stringify(box));say('이 기기 기억하기',!!(await Vault.trusted(ID)))}catch(e){say('오류: '+e.message,false)}};
+document.getElementById('b').onclick=async()=>{o.textContent='';try{const k=await Vault.trusted(ID),box=JSON.parse(localStorage.getItem('vt-box'));say('다시 켠 뒤 비밀번호 없이 열기',!!k&&!!box&&(await Vault.open(k,ID,'d1',box)).t==='시험 글')}catch(e){say('오류: '+e.message,false)}};
+document.getElementById('c').onclick=async()=>{await Vault.forget(ID);localStorage.removeItem('vt-box');o.textContent='지웠어요'};
+</script>
