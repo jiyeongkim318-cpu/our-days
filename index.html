@@ -239,7 +239,7 @@ details.yr{margin:8px 0}details.yr>summary{font-weight:700;font-size:15px;paddin
 #m .pills{display:flex;gap:4px;margin:8px 0}#m .pills>button{width:auto;flex:none;background:none;border:0;border-radius:999px;padding:8px 18px;font-size:14px;color:#8e8e93;min-height:36px}#m .pills>button.on{background:#e5e5ea;color:#111}@media(prefers-color-scheme:dark){#m .pills>button.on{background:#38383a;color:#fff}}
 .card.arc{padding-top:2px;padding-bottom:2px}.arl{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:8px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left}.arl+.arl{border-top:1px solid var(--line)}.argd{display:block;width:100%;margin:8px 0}.head button:disabled{opacity:.25}
 .qag{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card.qa{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:0;min-width:0;overflow-wrap:anywhere}.qa>svg{width:28px;height:28px;margin-top:4px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.qa>.sub{font-size:12px}
-.dyh{margin:2px 0 4px}.dyd{text-align:center;flex:1;font-size:15px;white-space:nowrap;border:0;background:none;color:var(--ink)}.dyw{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;text-align:center;margin:0 0 6px}.dyw>small,.dyw button small{font-size:11px;color:var(--sub)}.dyw button{border:0;background:none;padding:2px 0;min-height:0;display:flex;flex-direction:column;align-items:center;color:var(--ink)}.dyw button.on{background:none;color:var(--ink)}.dyw button b{width:28px;height:28px;line-height:28px;border-radius:50%;font-size:14px;font-weight:500}.dyw button.today b{text-decoration:underline;text-underline-offset:3px;font-weight:700}.dyw button.on b{background:var(--ac);color:var(--on)}.dyw button:disabled{opacity:.3}.dy h2{margin:16px 0 3px;font-size:13px}.dyl{display:flex;gap:7px;align-items:baseline;padding:2px 0;line-height:1.5}.dys{font-style:normal;width:13px;flex:none;text-align:center;font-size:13px}.dyl button{text-align:left;color:var(--ink);padding:0;min-height:0;border:0;border-radius:0;background:none}.dyl small{color:var(--sub);font-size:12px}.dy0{text-align:center;margin-top:40px}#n button{min-width:0;white-space:nowrap}
+.dyh{margin:2px 0 4px}.dyd{text-align:center;flex:1;font-size:17px;white-space:nowrap;border:0;background:none;color:var(--ink)}.dyw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center;margin:0}.dyw>small{font-size:12px;color:var(--sub)}.dyw button,.dyw button.on,.dyw button.today{border:0;border-radius:0;background:none;box-shadow:none;outline-offset:0;padding:4px 0 0;margin:0;min-height:44px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}.dyw button b{font-size:15px;font-weight:400;line-height:22px;border-bottom:2px solid transparent;padding:0 3px}.dyw button.today b{font-weight:800}.dyw button.on b{border-bottom-color:var(--ink)}.dyw button:disabled{opacity:.3}.dyw i,.dyk i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-top:3px}.dyw i.w,.dyk i.w{background:var(--ink)}.dyw i.a,.dyk i.a{background:#D5D5D5}.dyk{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;font-size:11px;color:var(--sub);padding:4px 0 8px;border-bottom:1px solid #8883}.dyk i{margin:0 4px 1px 0}.dyk .dynow{margin:0 auto 0 0;font-size:12px;border:0;background:none;padding:4px 0;min-height:0;width:auto;text-decoration:underline;color:var(--ink)}.dyt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}.dyg{display:flex;gap:8px;font-size:11px;color:var(--sub);margin-left:auto}.dy h2{margin:16px 0 3px;font-size:13px}.dyl{display:flex;gap:7px;align-items:baseline;padding:2px 0;line-height:1.5}.dys[aria-label="예정"],.dys[aria-label=""]{color:var(--sub)}img[src^="ph:"]{display:none}.dys{font-style:normal;width:18px;flex:0 0 18px;text-align:center;font-size:13px}.dyl button{text-align:left;color:var(--ink);padding:0;min-height:0;border:0;border-radius:0;background:none}.dyl small{color:var(--sub);font-size:12px}.dy0{text-align:center;margin-top:40px}#n button{min-width:0;white-space:nowrap}
 #net{text-align:center;padding:6px 12px;background:var(--soft)}nav[hidden]{display:none}body{padding-top:env(safe-area-inset-top)}
 </style></head><body>
 <div id="net" class="sub" role="status" hidden></div><main id="m"></main><nav id="n"></nav><div id="sh" hidden role="dialog" aria-modal="true"></div><div id="pop" hidden role="dialog" aria-modal="true"></div>
@@ -849,7 +849,7 @@ function replyTo(a){S.alr=S.alr||[];let r=myReply(a);if(!r)S.alr.push(r={w:0,o:a
 const jget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const addNote=(text,tab_,cat_='a')=>{try{localStorage.setItem('od-notes',JSON.stringify([{at:Date.now(),text,tab:tab_,cat:cat_},...(jget('od-notes')||[])].filter(n=>n.at>Date.now()-3*864e5).slice(0,30)))}catch(e){}};
 let ftab='a';const catOf=n=>n.cat||(n.text.startsWith('📦')?'s':'a');
-const feed=()=>[...(typeof feedRemote==='function'?feedRemote():[]),...(jget('od-notes')||[]).filter(n=>!/님이? '/.test(n.text)),...(S?trNotes():[]),...(S?gardenNotes():[])].filter(n=>n.at>Date.now()-3*864e5).sort((a,b)=>b.at-a.at).slice(0,50);
+const feed=()=>[...(typeof feedRemote==='function'?feedRemote():[]),...(jget('od-notes')||[]).filter(n=>!/님이? '/.test(n.text)&&!(n.text.startsWith('⏰ ')&&S&&!S.todos.some(t=>n.text.startsWith(`⏰ ${t.n} 루틴`)))),...(S?trNotes():[]),...(S?gardenNotes():[])].filter(n=>n.at>Date.now()-3*864e5).sort((a,b)=>b.at-a.at).slice(0,50);
 const seenOf=c=>Math.max(+jget('od-seen-'+c)||+jget('od-feedseen')||0,S?.seen?.r?.[c]||0);
 const unread=()=>feed().some(n=>n.at>seenOf(catOf(n)));
 let fsnap={a:0,r:0,s:0};
@@ -929,25 +929,32 @@ function trNotes(){const seen_=jget('od-trat')||{},now=Date.now(),next=Object.fr
 try{localStorage.setItem('od-trat',JSON.stringify(next))}catch(e){}return l}
 /* ---- 다이어리 5-1: a day read back from the records that already exist. Nothing is stored and nothing can be ticked here ---- */
 let dyD=T;
-const DYS={done:['✓','완료'],miss:['×','미완료'],open:['○','아직'],move:['→','미룸'],pass:['–','패스'],plan:['·','']};
+const DYS={done:['✓','완료'],miss:['×','미완료'],open:['·','예정'],half:['△','절반 이상'],move:['→','미룸'],pass:['—','패스'],plan:['·','']};
 const wa=n=>{const c=n.charCodeAt(n.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'과':'와'};
 const dyMd=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
 const dyLine=(st,name,extra,attr)=>`<div class="dyl">${st?`<i class="dys" role="img" aria-label="${DYS[st][1]}">${DYS[st][0]}</i>`:''}<${attr?`button type="button" class="plain" ${attr}`:'span'}><span class="dyn">${esc(name)}</span>${extra?` <small>${extra}</small>`:''}</${attr?'button':'span'}></div>`;
 /* an item as it was set on day d, read from the change history */
 function asOf(x,d){const c={...x};(S.chg||[]).filter(h=>h.t===x.id&&h.d>d).sort((a,b)=>b.at-a.at).forEach(h=>{for(const f in h.from)if(f!=='subs'&&f!=='pv')c[f]=h.from[f]});return c}
 /* routines and practices are judged by the settings in force that day, deleted ones included */
+/* sub items as they were on day d: names from the change history, ticks from that day's log */
+function dySubs(x,d,done,passed_){let first;for(const c of S.chg||[])if(c.t===x.id&&c.from&&'subs'in c.from&&c.d>d&&(!first||c.at<first.at))first=c;
+const now=x.subs||[],list=first?first.from.subs.map(n=>({n,id:now.find(q=>q.n===n)?.id})):now,ticked=x.slog?.[d]||[];
+return list.map(q=>({n:q.n,st:done||q.id&&ticked.includes(q.id)?'done':!q.id?'':passed_?'pass':d<T?'miss':'open'}))}
+/* "3/4 · ✓ a · × b"; today's unticked ones carry no mark beside the separating dot, and a long list is cut short */
+const dyParts=l=>[l.every(q=>q.st)?`${l.filter(q=>q.st==='done').length}/${l.length}`:`${l.length}개`,...l.slice(0,4).map(q=>(q.st&&q.st!=='open'?DYS[q.st][0]+' ':'')+esc(q.n)),...(l.length>4?[`외 ${l.length-4}개`]:[])].join(' · ');
 function dyRoutines(d){const out=[],undone=d<T?'miss':'open';
 for(const[k,x,born]of myItems(0,false))itemDays(k,x,d,d,(day_,c)=>{if(day_!==d)return;const v=dayScore(k,c,d),done=v>=1,skip=k==='todo'?x.skip?.[d]:null,ps=k==='goal'?passed(c,d):skip===1;
 if(!done&&born&&d<born&&!v)return;
 let st='done',extra='';
-if(!done){if(ps)st='pass';else if(skip&&skip!==1){st='move';extra=`${skip}로 미룸`}else{if(offDay(k,c,d)||k==='goal'&&c.k==='week'||restDay(k,c,d))return;st=undone}}
+if(!done){if(ps)st='pass';else if(skip&&skip!==1){st='move';extra=`${skip}로 미룸`}else{if(offDay(k,c,d)||k==='goal'&&c.k==='week'||restDay(k,c,d))return;st=v>=.5-1e-9?'half':undone}}
+const parts=k==='todo'?dySubs(x,d,done,ps):[];
 if(k==='goal'&&c.k==='num'){const n=c.vals?.[d]??x.vals?.[d];if(n!=null)extra=`${n}/${c.tar}${esc(c.unit||'')}`}
-else if(k==='todo'&&!done&&v>0){const den=subsThen(x,d)??x.subs?.length;if(den)extra=`${Math.round(v*den)}/${den}`}
+if(parts.length)extra=[extra,dyParts(parts)].filter(Boolean).join(' · ');
 out.push({st,n:c.n,extra,time:k==='todo'?tmOf(c):'',k,id:x.id,attr:`data-a="dyrt" data-id="${x.id}"`})});
 for(const g of S.goals)if(g.w===0&&g.k==='total'&&g.log.includes(d))out.push({st:'done',n:asOf(g,d).n,k:'goal',id:g.id,attr:`data-a="dyrt" data-id="${g.id}"`});
 return out.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))}
 function dyTodos(d){const out=[];for(const t of S.todos){if(t.w!==0||t.r==='daily')continue;const c=asOf(t,d),on=t.log[0],mo=t.mv?t.mvOn||c.d:'',attr=`data-a="dytodo" data-id="${t.id}"`,put=(st,extra)=>out.push({st,n:c.n,extra,attr});
-if(on===d)put('done');
+if(on===d)put('done',c.d&&c.d<d?`${dyMd(c.d)} 예정`:'');
 else if(t.mv&&d===mo)put('move',`${dyMd(t.mv)}로 미룸`);
 else if(c.d===d&&d<=T&&!(on&&on<d)&&!(t.mv&&mo<d)&&!(t.arch&&t.archAt<=d))put(d<T?'miss':'open',t.mv?`${dyMd(mo)}에 ${dyMd(t.mv)}로 미룸`:on?`${dyMd(on)} 완료`:'')}
 return out}
@@ -956,8 +963,8 @@ function inDiary(list,id){const x=(S[list]||[]).find(q=>q.id===id);if(!x)return 
 /* reading windows: nothing in them ticks or changes anything */
 let trRO=false;
 const dyWhen=()=>`${+dyD.slice(5,7)}월 ${+dyD.slice(8)}일`;
-function dyRoutinePop(id){const r=dyRoutines(dyD).find(q=>q.id===id);if(!r)return;const x=r.k==='todo'&&S.todos.find(q=>q.id===id),subs=x&&x.subs?.length&&subsThen(x,dyD)===null?x.subs:null,l=subs?x.slog?.[dyD]||[]:[],live=(r.k==='goal'?S.goals:S.todos).some(q=>q.id===id);
-pop(esc(r.n),`<div class="sub">${dyWhen()} · ${DYS[r.st][1]}${r.extra?' · '+r.extra:''}</div>${subs?subs.map(q=>dyLine(r.st==='done'||l.includes(q.id)?'done':r.st==='pass'?'pass':dyD<T?'miss':'open',q.n)).join(''):''}${live?`<button type="button" class="wide" data-a="dytrack" data-k="${r.k}" data-id="${id}">기록 보기</button>`:'<div class="sub">지금은 목록에 없는 항목이에요</div>'}`)}
+function dyRoutinePop(id){const r=dyRoutines(dyD).find(q=>q.id===id);if(!r)return;const x=r.k==='todo'&&S.todos.find(q=>q.id===id),subs=x?dySubs(x,dyD,r.st==='done',r.st==='pass'):[],live=(r.k==='goal'?S.goals:S.todos).some(q=>q.id===id);
+pop(esc(r.n),`<div class="sub">${dyWhen()} · ${DYS[r.st][1]}${r.extra&&!subs.length?' · '+r.extra:''}</div>${subs.map(q=>dyLine(q.st,q.n)).join('')}${live?`<button type="button" class="wide" data-a="dytrack" data-k="${r.k}" data-id="${id}">기록 보기</button>`:'<div class="sub">지금은 목록에 없는 항목이에요</div>'}`)}
 function dyChallenges(d){const out=[];for(const c of S.ch){if(!c.who.includes(0)||d<c.s||d>c.e)continue;const v=c.log?.[0]?.[d],k=ck(c),attr='data-a="dych"';
 if(v)out.push({st:okOf(c,d,v)?'done':'miss',n:c.n,extra:esc(v.t||''),attr});
 else if(k==='daily'||k==='days'&&c.days.includes(dt(d).getDay()))out.push({st:d<T?'miss':'open',n:c.n,attr})}return out}
@@ -965,23 +972,31 @@ function dyGains(d){const out=[],m=d.slice(0,7);
 for(const f of feats(0))if(f.d===d)out.push(dyLine('','트로피 '+trInfo(f.code)[1],esc(f.name),'data-a="cup" data-i="0"'));
 if(gdMonths().includes(m)){const g=gardenOf(0,m),names=g.f.slice(0,g.n).filter((_,n)=>g.d[n]===d).map(f=>flowerOf(f[0])[1]);
 if(names.length)out.push(dyLine('',`꽃 ${names.length}송이`,esc(names.join(', ')),'data-a="dygarden"'));
-const cats=catsOf(0).filter(e=>(e.d||monthEnd(e.m))===d);if(cats.length)out.push(dyLine('',`고양이 ${cats.length}마리`,esc(cats.map(e=>e.why).join(', ')),'data-a="dygarden"'))}
-for(const x of allDogs())if(x.d===d&&dogWho(x).includes(uidOf(0)))out.push(dyLine('','강아지 친구',esc(x.n||S.ch.find(c=>c.id===x.id)?.n||''),'data-a="dygarden"'));
+const cats=catsOf(0).filter(e=>(e.d||monthEnd(e.m))===d);if(cats.length){const kinds=cats.map(e=>g.pets.find(p=>p.k===e.key+':'+e.m)).filter(Boolean).map(p=>PETS[p.pet||p.id]?.[1]).filter(Boolean);
+out.push(dyLine('',`고양이 ${cats.length}마리`,esc((kinds.length===cats.length?kinds:cats.map(e=>e.why)).join(', ')),'data-a="dygarden"'))}}
+const dogs=allDogs().filter(x=>x.d===d&&dogWho(x).includes(uidOf(0)));if(dogs.length)out.push(dyLine('',`강아지 ${dogs.length}마리`,esc(dogs.map(x=>PETS[x.pet]?.[1]||S.ch.find(c=>c.id===x.id)?.n||'').join(', ')),'data-a="dygarden"'));
 return out}
-/* a week to pick from; the date opens the whole month */
+/* the calendar: a black dot for a day with writing, a pale one for a day that only gathered records */
 let dyCal='';
-const dyDay=(x,d,wd)=>`<button type="button" data-a="dyday" data-d="${x}" class="${x===d?'on':''} ${x===T?'today':''}" aria-label="${+x.slice(5,7)}월 ${+x.slice(8)}일" aria-pressed="${x===d}" ${x>T?'disabled':''}>${wd?`<small>${WD[dt(x).getDay()]}</small>`:''}<b>${+x.slice(8)}</b></button>`;
-function dyHead(d){const title=`<div class="tnav dyh"><button type="button" data-a="dymove" data-d="-7" aria-label="이전 주">‹</button><button type="button" class="dyd" data-a="dycal" aria-expanded="${!!dyCal}" aria-label="월간 달력"><b>${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8)}일 ${WD[dt(d).getDay()]}요일</b> ${dyCal?'▴':'▾'}</button><button type="button" data-a="dymove" data-d="7" aria-label="다음 주" ${monday(add(d,7))>T?'disabled':''}>›</button></div>`;
-if(!dyCal)return title+`<div class="dyw">${Array.from({length:7},(_,i)=>dyDay(add(monday(d),i),d,true)).join('')}</div>`;
-const first=dyCal+'-01',n=+monthEnd(dyCal).slice(8),off=(dt(first).getDay()+6)%7;
-return title+`<div class="dym"><div class="tnav"><button type="button" data-a="dymon" data-d="-1" aria-label="이전 달">‹</button><b>${dyCal.slice(0,4)}년 ${+dyCal.slice(5)}월</b><button type="button" data-a="dymon" data-d="1" aria-label="다음 달" ${dyCal>=T.slice(0,7)?'disabled':''}>›</button></div><div class="dyw">${[...'월화수목금토일'].map(w=>`<small>${w}</small>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:n},(_,i)=>dyDay(add(first,i),d,false)).join('')}</div></div>`}
-function diaryView(){const d=dyD>T?T:dyD;
-const ev=sortEv(S.ev.filter(e=>e.d===d&&e.who.includes(0))).map(e=>{const others=e.who.filter(i=>i!==0).map(i=>S.p[i].n).join(', ');
+const dyWritten=x=>false;/* diary writing (5-2) will answer this */
+function dyRows(d){const ev=sortEv(S.ev.filter(e=>e.d===d&&e.who.includes(0))).map(e=>{const others=e.who.filter(i=>i!==0).map(i=>S.p[i].n).join(', ');
 return dyLine(e.mv?'move':e.done?'done':'plan',e.n,[e.mv?`${e.mvOn&&e.mvOn!==d?dyMd(e.mvOn)+'에 ':''}${dyMd(e.mv.slice(0,10))}${e.mv.slice(0,10)===d?' '+e.mv.slice(11):''}로 미룸`:e.t||'',others?esc(others)+wa(others)+' 함께':''].filter(Boolean).join(' · '),`data-a="dyev" data-id="${e.id}"`)});
-const todo=[...dyRoutines(d),...dyTodos(d),...dyChallenges(d)].map(x=>dyLine(x.st,x.n,x.extra,x.attr));
-const finds=S.arc.filter(a=>a.w===0&&a.d===d).map(a=>dyLine('',a.n,[esc(a.c),a.with?.length?(n=>esc(n)+wa(n)+' 함께')(a.with.map(i=>S.p[i].n).join(', ')):'',a.r?'★'.repeat(a.r)+'☆'.repeat(Math.max(0,5-a.r)):'',a.price?won(+a.price):'',a.m?esc(a.m):''].filter(Boolean).join(' · '),`data-a="dyfind" data-id="${a.id}"`));
-const part=(t,l)=>l.length?`<h2>${t}</h2>${l.join('')}`:'';
-const body=part('일정',ev)+part('오늘의 실천',todo)+part('오늘의 발견',finds)+part('오늘 얻은 것',dyGains(d));
+const acts=[...dyRoutines(d),...dyChallenges(d)],todos=dyTodos(d);
+const finds=S.arc.filter(a=>a.w===0&&a.d===d).map(a=>{const flat=v=>String(v||'').replace(/[\s,·:()\[\]원-]/g,''),name=flat(a.n),memo=flat(a.m),cost=a.price?String(+a.price):'';
+return dyLine('',a.n,[name.includes(flat(a.c))?'':esc(a.c),a.with?.length?(n=>esc(n)+wa(n)+' 함께')(a.with.map(i=>S.p[i].n).join(', ')):'',a.r?'★'.repeat(a.r)+'☆'.repeat(Math.max(0,5-a.r)):'',cost&&!name.includes(cost)&&!memo.includes(cost)?won(+a.price):'',memo&&!name.includes(memo)?esc(a.m):''].filter(Boolean).join(' · '),`data-a="dyfind" data-id="${a.id}"`)});
+return{ev,acts,todos,finds,gains:dyGains(d)}}
+const dyAny=x=>{const r=dyRows(x);return Object.values(r).some(l=>l.length)};
+function dyDay(x,d){const mark=x>T?'':dyWritten(x)?'w':dyAny(x)?'a':'';
+return`<button type="button" data-a="dyday" data-d="${x}" class="${x===d?'on':''} ${x===T?'today':''}" aria-label="${+x.slice(5,7)}월 ${+x.slice(8)}일${x===T?' 오늘':''}${mark?mark==='w'?' 일기 있음':' 자동 기록':''}" aria-pressed="${x===d}" ${x>T?'disabled':''}><b>${+x.slice(8)}</b><i class="${mark}"></i></button>`}
+function dyHead(d){const m=dyCal||d.slice(0,7),month=!!dyCal,first=m+'-01';
+const off=month?(dt(first).getDay()+6)%7:0,days=month?Array.from({length:+monthEnd(m).slice(8)},(_,i)=>add(first,i)):Array.from({length:7},(_,i)=>add(monday(d),i));
+return`<div class="tnav dyh"><button type="button" data-a="${month?'dymon':'dymove'}" data-d="${month?-1:-7}" aria-label="${month?'이전 달':'이전 주'}">‹</button><button type="button" class="dyd" data-a="dycal" aria-expanded="${month}"><b>${m.slice(0,4)}년 ${+m.slice(5)}월</b></button><button type="button" data-a="${month?'dymon':'dymove'}" data-d="${month?1:7}" aria-label="${month?'다음 달':'다음 주'}" ${(month?m>=T.slice(0,7):monday(add(d,7))>T)?'disabled':''}>›</button></div>
+<div class="dyw">${[...'월화수목금토일'].map(w=>`<small>${w}</small>`).join('')}${'<span></span>'.repeat(off)}${days.map(x=>dyDay(x,d)).join('')}</div>
+<div class="dyk">${d!==T||month&&m!==T.slice(0,7)?'<button type="button" class="txt dynow" data-a="dyday" data-d="'+T+'">오늘</button>':''}<span><i class="w"></i>직접 작성한 일기 있음</span><span><i class="a"></i>자동 기록만 있음</span></div>`}
+function diaryView(){const d=dyD>T?T:dyD,r=dyRows(d);
+const part=(t,l,keys)=>l.length?`<div class="dyt"><h2>${t}</h2>${keys?`<span class="dyg">${keys.map(k=>`<span>${DYS[k][0]} ${DYS[k][1]}</span>`).join('')}</span>`:''}</div>${l.join('')}`:'';
+const moved=l=>l.some(x=>x.st==='move')?['move']:[];
+const body=part('일정',r.ev)+part('오늘의 실천',r.acts.map(x=>dyLine(x.st,x.n,x.extra,x.attr)),['done','half','open','miss','pass',...moved(r.acts)])+part('오늘의 할 일',r.todos.map(x=>dyLine(x.st,x.n,x.extra,x.attr)),['done','open','miss','move'])+part('오늘의 발견',r.finds)+part('오늘 얻은 것',r.gains);
 return dyHead(d)+(body?`<div class="dy">${body}</div>`:'<div class="sub dy0">이 날은 모인 기록이 없어요</div>')}
 const V={
 홈(){const st=S.stories.filter(s=>Date.now()-s.at<864e5),today=sortEv(S.ev.filter(e=>e.d===T&&visible(e)&&evIn(e,hf)));
@@ -1317,7 +1332,7 @@ function optSheet(note=''){sheet('상태 편집',`<div class="grp">${S.opts.map(
 <form class="row" data-f="opt"><input name="n" placeholder="옵션 추가 (예: 🏃 운동 중)" required><button class="ib" aria-label="옵션 추가"><svg viewBox="0 0 24 24"><path d="${IC.plus}"/></svg></button></form><div class="sub" aria-live="polite">${note}</div><button type="button" class="wide" data-a="optdone">완료</button>`)}
 function statusSheet(){sheet('지금 내 상태',`<div class="opthd"><button type="button" class="addopt" data-a="optedit">편집</button></div><div class="chips">${S.opts.map((o,i)=>`<button data-a="opt" data-i="${i}" class="${o===draft.st?'on':''}">${esc(o)}</button>`).join('')}</div>
 <form data-f="status"><label class="f">현재 위치<select name="loc" id="loc">${['',...new Set(['집','회사','카페','헬스장','기타',...(draft.loc?[draft.loc]:[])])].map(o=>`<option value="${esc(o)}" ${o===(draft.loc||'')?'selected':''}>${esc(o)||'표시 안 함'}</option>`).join('')}</select></label>${inp('지금 드는 생각','th',draft.th,'text','maxlength="60" id="th"')}<button class="pri wide">저장</button></form>`)}
-function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button type="button" class="wide" id="acct">계정 · 비밀번호</button><button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 dc245a</div>`)}
+function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button type="button" class="wide" id="acct">계정 · 비밀번호</button><button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 e7f132</div>`)}
 function catSheet(note=''){sheet('카테고리',`<div class="grp">${S.cats.map((c,i)=>`<button type="button" class="li" data-a="cedit" data-i="${i}" aria-label="${esc(c)} 수정"><span class="grow">${esc(c)}</span><span class="sub">${penI()}</span></button>`).join('')}</div><button type="button" class="grp li" data-a="cedit" data-i="-1">＋ 새 항목 추가</button><div class="sub" aria-live="polite">${note||'삭제해도 남긴 기록은 지워지지 않아요.'}</div>`)}
 let timer;
 const live=()=>S.stories.filter(s=>Date.now()-s.at<864e5),of=i=>live().filter(s=>s.w===i).sort((a,b)=>a.at-b.at);
@@ -1489,6 +1504,9 @@ const fz=freezeSnap(k,id);if(fz)queueMicrotask(fz);
 const pre=chgSnap(k,id);if(pre)queueMicrotask(()=>logChange(pre));
 if(k==='bpitem')return bpItemSave(f,err);
 const put=(list,o)=>{const x=S[list].find(x=>x.id===id);x?Object.assign(x,o):S[list].push({id:uid(),...o})};
+/* who may see it changes only when that choice itself was touched; otherwise the stricter of then and now stays */
+{const now=id&&S[{vow:'vows',goal:'goals',todo:'todos',ev:'ev',rec:'arc'}[k]]?.find(x=>x.id===id),sel_=f.elements.pv;if(now&&sel_?.options){const then=[...sel_.options].find(o=>o.defaultSelected)?.value||'0';
+if(sel_.value===then)v.pv=+then||now.pv?'1':'0';else if(!+v.pv&&typeof odOpen==='function')queueMicrotask(()=>odOpen(id))}}
 if((!id&&['todo','bedit','ev','goal'].includes(k)||k==='vow')&&bulkSave(f,fd,v,k,id,err))return;
 if(k==='sos'){const text=v.text.trim(),title=v.usepoll?v.title.trim():'',opts=v.usepoll?[...new Set(fd.getAll('opt').map(x=>x.trim()).filter(Boolean))].slice(0,10):[];if(v.usepoll&&!title)return err('투표 제목을 적어주세요');if(v.usepoll&&opts.length<2)return err('선택지를 두 개 이상 적어주세요');if(!text&&!opts.length)return err('메시지나 투표를 넣어주세요');(S.al=S.al||[]).push({w:0,at:Date.now(),title,text,opts,multi:v.multi?1:0});close();return done()}
 if(k==='sosc'){const i=+f.dataset.w,a=alertOf(i),t=v.t.trim();if(!a||!t)return;const r=replyTo(a);r.t=[...r.t,{t,at:Date.now()}];done();return sosSheet(i)}
@@ -1546,7 +1564,7 @@ if(up==='proof'){const c=S.ch.find(c=>c.id===i.dataset.id),old=c.log[0]?.[day()]
 document.addEventListener('click',e=>{const i=e.target;if(i.matches?.('input[type=file][data-up]')){clearTimeout(timer);i.onchange=()=>{if(!i.isConnected)handleUpload(i)}}},true);
 {const lock=()=>document.documentElement.classList.toggle('lock',!$('sh').hidden||!$('pop').hidden);new MutationObserver(lock).observe($('sh'),{attributes:true});new MutationObserver(lock).observe($('pop'),{attributes:true})}
 /* ===== server sync ===== */
-const VER='dc245a';
+const VER='e7f132';
 const URL_='https://dplcysfnawtsslmezpdy.supabase.co',PK='sb_publishable_Opjo6P8CpvM7Y3dhN2iQow_eGy9FEj2';
 let pulledOnce=false,ses=null,R={},PH={},IDS=[],cursor='',ready=false,pushing=false,again=false,lastFull=0,pushT,pend0={};
 const kv=(mode,k,v)=>new Promise(res=>{if(!db)return res();try{const t=db.transaction('kv',mode==='get'?'readonly':'readwrite'),o=t.objectStore('kv'),q=mode==='get'?o.get(k):mode==='del'?o.delete(k):o.put(v,k);t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>res()}catch(e){res()}});
@@ -1581,12 +1599,13 @@ S.cm.filter(c=>c.w===0).forEach(({id,w,k,...c})=>{const[o,at]=k.split(':');put(i
 Object.entries(S.rx).forEach(([key,r])=>{if(!r[0])return;const m=key.match(/^(st|ac|tr):(\d+):(.*)$/),k=m?`${m[1]}:${u(+m[2])}:${m[3]}`:key;put(`rx:${k}:${me}`,'rx',{k,e:r[0]})});
 (S.al||[]).filter(a=>a.w===0).forEach(({w,...a})=>put(`alert:${me}:${a.at}`,'alert',a));
 (S.alr||[]).filter(r=>r.w===0&&u(r.o)).forEach(r=>put(`alr:${u(r.o)}:${r.at}:${me}`,'alr',{o:u(r.o),at:r.at,v:r.v,t:r.t,...(r.ok?{ok:1}:{})}));
-(S.past||[]).filter(p=>p.w===0).forEach(({w,t,by,...p})=>put('past:'+t,'past',{t,...p,...(by?{by:Object.fromEntries(Object.entries(by).map(([i,l])=>[u(+i),l]))}:{})},{private:p.pv}));
-(S.keep||[]).filter(p=>p.w===0).forEach(({w,t,by,...p})=>{const x=S[p.k==='goal'?'goals':p.k==='todo'?'todos':'ch'].find(q=>q.id===t);put(`keep:${t}:${me}`,'keep',{t,...p,by:Object.fromEntries(Object.entries(by).map(([i,l])=>[u(+i),l]))},{private:x?(p.k==='ch'?false:privOf(p.k,x)):p.pv})});
+const hid=(k,x)=>!!(x?.pv||k==='goal'&&S.vows.find(v=>v.id===x?.p)?.pv);
+(S.past||[]).filter(p=>p.w===0).forEach(({w,t,by,...p})=>put('past:'+t,'past',{t,...p,...(by?{by:Object.fromEntries(Object.entries(by).map(([i,l])=>[u(+i),l]))}:{})},{private:p.pv||hid(p.k,p.item)}));
+(S.keep||[]).filter(p=>p.w===0).forEach(({w,t,by,...p})=>{const x=S[p.k==='goal'?'goals':p.k==='todo'?'todos':'ch'].find(q=>q.id===t);put(`keep:${t}:${me}`,'keep',{t,...p,by:Object.fromEntries(Object.entries(by).map(([i,l])=>[u(+i),l]))},{private:x?(p.k==='ch'?false:hid(p.k,x)):p.pv})});
 if(S.q3?.[0]?.length)put('q3:'+me,'q3',{l:S.q3[0]});
 for(const[q,r]of Object.entries(S.qa?.[0]||{}))put(`qa:${me}:${q}`,'qa',{q,r});
 for(const[box,o]of[['gd',{private:true}],['gp',{}]])for(const[m,r]of Object.entries(S[box]?.[0]||{}))put(`${box}:${me}:${m}`,box,r,o);
-(S.chg||[]).filter(c=>c.w===0).forEach(({id,w,...c})=>{const x=S[chgList[c.k]].find(q=>q.id===c.t);put(id,'chg',c,{private:c.pv||(x?privOf(c.k,x):R[id]?.private)})});
+(S.chg||[]).filter(c=>c.w===0).forEach(({id,w,...c})=>{const x=S[chgList[c.k]].find(q=>q.id===c.t),o=x?null:(S.past||[]).find(p=>p.t===c.t);put(id,'chg',c,{private:c.pv||(x?hid(c.k,x):o?.pv||(o&&hid(c.k,o.item))||R[id]?.private)})});
 if(S.seen)put('seen:'+me,'seen',S.seen,{private:true});
 return out}
 function build(recs){const l=Object.values(recs).filter(r=>!r.deleted).sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))),idx=id=>IDS.indexOf(id),known=a=>(a||[]).map(idx).filter(i=>i>=0),of=k=>l.filter(r=>r.kind===k),conf=recs.conf?.data||{};
@@ -1614,7 +1633,20 @@ if(r.kind==='chg')S.chg.push({...JSON.parse(JSON.stringify(d)),id:r.id,w});
 if(r.kind==='hist')S.hist.push({w,at:d.at,st:d.st,th:d.th});
 if(r.kind==='proof'){const c=S.ch.find(c=>c.id===d.c);if(c)(c.log[w]=c.log[w]||{})[d.d]={t:d.t,ok:d.ok,src:unref(d.src)}}
 if(r.kind==='rx'){const m=d.k.match(/^(st|ac|tr):([^:]+):(.*)$/),key=m?`${m[1]}:${idx(m[2])}:${m[3]}`:d.k;(S.rx[key]=S.rx[key]||{})[w]=d.e}}
+/* the server's word on visibility wins over the saved setting. A practice under a private goal keeps its own setting */
+const shut=new Set(l.filter(r=>r.private&&r.owner===ses?.uid).map(r=>r.id)),under=x=>S.vows.find(v=>v.id===x?.p)?.pv;
+for(const x of[...S.vows,...S.todos,...S.arc,...S.ev])if(shut.has(x.id))x.pv=1;
+for(const g of S.goals)if(shut.has(g.id)&&!under(g))g.pv=1;
+for(const q of S.past)if(q.w===0&&shut.has('past:'+q.t)&&!q.item?.pv&&!(q.k==='goal'&&under(q.item)))q.pv=1;
+for(const c of S.chg)if(shut.has(c.id)){const x=S[chgList[c.k]]?.find(q=>q.id===c.t);if(x&&!x.pv&&!(c.k==='goal'&&under(x)))c.pv=1}
 return S}
+/* reopening is only ever something the person chose: remember which closing they saw when they chose it */
+let OPEN={};
+function odOpen(id){const L=toRecords(S),kids=new Set([id]);for(const r of Object.values(L)){if(r.kind==='goal'&&r.data.p===id)kids.add(r.id);if(r.kind==='past'&&r.data.item?.p===id)kids.add(r.data.t)}
+for(const r of Object.values(L))if(R[r.id]?.private&&!r.private&&(kids.has(r.id)||['chg','keep','past'].includes(r.kind)&&kids.has(r.data.t)))OPEN[r.id]=R[r.id].pv_no||0;store()}
+const mayOpen=id=>id in OPEN&&OPEN[id]===(R[id]?.pv_no||0);
+/* a waiting change goes on, but the door stays shut unless it was opened on purpose */
+const settle=ops=>{for(const o of Object.values(ops))if(!o.deleted&&!o.private&&R[o.id]?.private&&!mayOpen(o.id)){o.private=true;delete OPEN[o.id]}return ops};
 /* distinct things of other people a member reacted to in a month */
 function cheerCount(i,m,once){const uid_=IDS[i],set=new Set;for(const r of Object.values(R)){if(r.deleted||r.kind!=='rx'||r.owner!==uid_)continue;const at=new Date(Date.parse(r.created_at));if(isNaN(at)||![].concat(m).includes(day(at).slice(0,7)))continue;
 const[t,raw,...rest]=r.data.k.split(':'),id=['g','v','td'].includes(t)?raw.split('@')[0]:raw;if(t==='aw')continue;
@@ -1628,7 +1660,7 @@ if(r.kind==='cm'){const[o,at]=d.k.split(':');if(at.startsWith('m|')){if(o===me)t
 if(r.kind==='rx'){const[t,rawId,...rest]=d.k.split(':'),x=rest.join(':'),id=['g','v','td'].includes(t)?rawId.split('@')[0]:rawId;
 if(t==='st'&&id===me){const h=R[`hist:${me}:${x}`]?.data||R['p:'+me]?.data;text=`내 상태 '${h?.st||''}'에 ${d.e}`}
 if(t==='gdn'&&id===me)text=`내 ${+x.slice(5)}월 정원에 ${d.e}`;
-if(t==='ac'&&id===me)text=`'${x.split('|')[0]}'에 ${d.e}`;
+if(t==='ac'&&id===me&&l.some(q=>q.owner===me&&q.data.n===x.split('|')[0]))text=`'${x.split('|')[0]}'에 ${d.e}`;
 if(t==='tr'&&id===me){const[rid,n]=x.split('|');text=`내 트로피 '${[R[rid]?.data.n||R['past:'+rid]?.data.item?.n,trInfo(n)?.[1]].filter(Boolean).join(' · ')}'에 ${d.e}`}
 if(t==='ev'&&R[id]?.data.who?.includes(me)){text=`'${R[id].data.n}' 일정에 ${d.e}`;tab_='일정'}
 if(['g','v','td'].includes(t)&&R[id]?.owner===me){text=`'${R[id].data.n}'에 ${d.e}`;tab_='목표'}}
@@ -1639,52 +1671,99 @@ if(r.kind==='arc'&&d.with?.includes(me)){text=`같이한 기록: ${d.n}`;tab_='�
 if(text)out.push({w,cat:['cm','rx','alr'].includes(r.kind)?'r':'a',text,tab:tab_,at:Date.parse(r.created_at)||0})}return out}
 /* what I changed locally but the server does not have yet */
 function diff(){const L=toRecords(S),B=toRecords(build(R)),ops={},sig=r=>canon([r.data,r.private]);
-for(const id in L)if(!B[id]||sig(L[id])!==sig(B[id])||(id==='p:'+ses.uid&&!R[id]))ops[id]=L[id];
+for(const id in L)if(!B[id]||sig(L[id])!==sig(B[id])||(L[id].private&&R[id]&&!R[id].private&&R[id].owner===ses.uid)||(id==='p:'+ses.uid&&!R[id]))ops[id]=L[id];
 for(const id in B)if(!L[id]&&R[id]&&(B[id].shared||R[id].owner===ses.uid))ops[id]={...R[id],deleted:true};
 for(const id in ops)if(ops[id].kind==='qa'&&R[id])delete ops[id];/* a result the server has is final */
 return ops}
 const qaSaved=(i,q)=>R[`qa:${IDS[i]}:${q}`]?.data.r;
 const note=m=>{const e=document.getElementById('net');e.textContent=m;e.hidden=!m};
 let lastStore=Promise.resolve(false);
-const store=()=>lastStore=kv('put','live',{uid:ses.uid,IDS,R,pend:ready?diff():{}}).then(ok=>kv('put','ph',PH).then(()=>ok!==undefined));
+const store=()=>lastStore=kv('put','live',{uid:ses.uid,IDS,R,pend:ready?diff():{},open:OPEN}).then(ok=>kv('put','ph',PH).then(()=>ok!==undefined));
 /* the only thing other screens may ask of sync: is it on this device, what is still waiting, try again */
 const odSync={stored:()=>lastStore,pending:ids=>{const d=diff();return ids.filter(i=>d[i]||!R[i]).length},retry:()=>push()};
 const persist=()=>{store();clearTimeout(pushT);pushT=setTimeout(push,400)};
 const uploaded=new Set();
 async function upload(op){for(const r of JSON.stringify(op.data).match(/ph:ph_[0-9a-z]+/g)||[]){const id=r.slice(3);if(uploaded.has(id)||!PH[id])continue;await api('photos?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({id,data:PH[id]})});uploaded.add(id)}}
 async function push(){if(!ready)return;if(pushing){again=true;return}pushing=true;let rejected=false;
-const refused=new Set;let decided=false;
-try{for(const op of Object.values(diff())){try{if(!op.deleted)await upload(op);
+const refused=new Set;let decided=false,kept=false;
+const RANK={vow:0,goal:1,todo:1,past:2,chg:3,keep:3};/* the server keeps a child closed while its parent is, so parents go first */
+try{for(const op of Object.values(diff()).sort((a,b)=>(RANK[a.kind]??1)-(RANK[b.kind]??1))){try{if(!op.deleted)await upload(op);
 const row={id:op.id,kind:op.kind,owner:op.owner,shared:op.shared,private:op.private,data:op.data,deleted:!!op.deleted};
-await api('items?on_conflict=id',{method:'POST',headers:{Prefer:`resolution=${op.kind==='qa'?'ignore':'merge'}-duplicates,return=minimal`},body:JSON.stringify(row)});
+const was=R[op.id];
+/* say so only when the person changed the setting; editing a title never does */
+if(was?.private&&!op.private&&mayOpen(op.id)&&'pv_no' in was)row.pv_ok=OPEN[op.id];
+const got=(await api('items?on_conflict=id',{method:'POST',headers:{Prefer:op.kind==='qa'?'resolution=ignore-duplicates,return=minimal':'resolution=merge-duplicates,return=representation'},body:JSON.stringify(row)}))?.[0];
 /* first device wins: read back what the server really holds */
 if(op.kind==='qa'){const[x]=await api('items?select=*&id=eq.'+encodeURIComponent(op.id));if(x){const{updated_at,...kept}=x;R[op.id]=kept;decided=true}continue}
-if(op.deleted)delete R[op.id];else R[op.id]=op}catch(e){if(e.status===403||e.status===400||e.status===409){rejected=true;refused.add(op.id);console.warn(op.id,e.message)}else throw e}}
+if(op.deleted)delete R[op.id];else{const h=got||was||{};/* believe what the server answered, not what was asked */
+R[op.id]={...op,private:got?got.private:op.private,...('pv_no' in h?{pv_no:h.pv_no,pv_ok:h.pv_ok}:{})};
+if(got?.private&&!op.private){decided=true;if(['vow','goal','todo','ev','arc'].includes(op.kind))kept=true}}
+delete OPEN[op.id]}catch(e){if(e.status===403||e.status===400||e.status===409){rejected=true;refused.add(op.id);console.warn(op.id,e.message)}else throw e}}
 note('')}catch(e){note('연결이 불안정해요. 연결되면 다시 올릴게요.')}
 pushing=false;
 if(rejected){/* whatever was written or changed stays on this device and is sent again later. Only a deletion the server refused is undone */
-const wait=diff(),undo=Object.values(wait).filter(o=>o.deleted&&refused.has(o.id)),held=Object.values(wait).some(o=>!o.deleted&&refused.has(o.id));
+const wait=settle(diff()),undo=Object.values(wait).filter(o=>o.deleted&&refused.has(o.id)),held=Object.values(wait).some(o=>!o.deleted&&refused.has(o.id));
 if(undo.length){const m={...R};for(const o of Object.values(wait))if(!undo.includes(o))o.deleted?delete m[o.id]:m[o.id]=o;S=build(m);draw()}
 note(held?'서버에 저장하지 못한 내용이 있어요. 이 기기에 남겨두고 다시 시도해요.':'일부 삭제는 할 수 없어 되돌렸어요.')}
-if(decided){const m={...R};for(const o of Object.values(diff()))o.deleted?delete m[o.id]:m[o.id]=o;S=build(m);if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw()}
+if(decided){const m={...R};for(const o of Object.values(settle(diff())))o.deleted?delete m[o.id]:m[o.id]=o;S=build(m);if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw()}
+if(kept)note('다른 기기에서 나만 보기로 바꾼 기록이라 공개하지 않았어요. 적은 내용은 저장했어요.');
 store();if(again){again=false;push()}}
 async function photosFor(recs){const need=[...new Set((JSON.stringify(recs.map(r=>r.data)).match(/ph:ph_[0-9a-z]+/g)||[]).map(x=>x.slice(3)))].filter(id=>!PH[id]);
 for(let i=0;i<need.length;i+=5)(await api(`photos?select=id,data&id=in.(${need.slice(i,i+5).join(',')})`)).forEach(p=>{PH[p.id]=p.data;uploaded.add(p.id)})}
-let pulling=false;
+let pulling=false,lastSweep=0;
+/* a row that turned private stops being sent to me at all, so no "changed since" answer can ever mention it:
+   now and then ask which rows I may still see, and forget the others on this device, photos included */
+function prunePhotos(rows,pend){const used=JSON.stringify([R,pend]);for(const id of new Set((JSON.stringify(rows.map(r=>r.data)).match(/ph:ph_[0-9a-z]+/g)||[]).map(x=>x.slice(3))))if(!used.includes('ph:'+id)){delete PH[id];uploaded.delete(id)}}
+/* something a friend just hid or removed may be on an open sheet or popup: take it off without losing what I typed */
+const typed=new WeakSet();
+for(const t of['input','change','click'])document.addEventListener(t,e=>{if(t==='click'&&!e.target.closest?.('form button'))return;const l=e.target.closest?.('#sh>div,#pop>div');if(l)typed.add(l)},true);
+function revoke(gone,shots){const ids=gone.map(r=>r.id),left=JSON.stringify(R),words=new Set;
+const walk=v=>{if(typeof v==='string'){const t=v.trim();if(t.length>1&&!/^(ph:|#|\d[\d\-:.TZ+]*$)/.test(t)&&!left.includes(t))words.add(t)}else if(v&&typeof v==='object')Object.values(v).forEach(walk)};gone.forEach(r=>walk(r.data));
+const has=t=>[...words].some(x=>t.includes(x)),mine=a=>!!a&&(ids.includes(a)||a.split(/[:@]/).some(x=>ids.includes(x)));let closed=false,kept=false;
+for(const layer of['pop','sh']){const box=!$(layer).hidden&&$(layer).firstElementChild;if(!box)continue;
+const fields=[...box.querySelectorAll('input:not([type=hidden]),textarea,select')],
+imgs=[...box.querySelectorAll('img,[style*="url("]')].filter(el=>shots.some(x=>el.getAttribute('src')===x||(el.getAttribute('style')||'').includes(x))),
+texts=[],tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
+for(let n;n=tw.nextNode();)if(!n.parentElement.closest('option,label,h4,textarea')&&has(n.nodeValue))texts.push(n);
+const target=[...box.querySelectorAll('[data-id],[data-key]')].some(el=>mine(el.dataset.id)||mine(el.dataset.key));
+if(!(target||imgs.length||texts.length||fields.some(f=>f.type!=='file'&&has(f.value))))continue;
+const changed=f=>f.type==='file'?f.files.length>0:f.type==='checkbox'||f.type==='radio'?f.checked!==f.defaultChecked:f.tagName==='SELECT'?[...f.options].some((o,i)=>o.selected!==o.defaultSelected&&(f.multiple||[...f.options].some(q=>q.defaultSelected)||i>0)):f.value!==f.defaultValue;
+if(!kept&&!typed.has(box)&&!fields.some(changed)){layer==='sh'?close():pclose();closed=true;continue}
+kept=true;texts.forEach(n=>n.nodeValue='…');imgs.forEach(el=>el.remove());
+for(const f of fields)if(f.type!=='file'&&f.tagName!=='SELECT'&&f.value===f.defaultValue&&has(f.value))f.value=f.defaultValue='';
+if([...box.querySelectorAll('form')].some(f=>mine(f.dataset.id)))box.querySelectorAll('form button.pri,.sh-a button').forEach(b=>b.disabled=true);
+box.querySelectorAll('[data-a="del"]').forEach(b=>{if(mine(b.dataset.id))b.disabled=true});
+if(!box.querySelector('.revoked'))box.querySelector('.sh-h')?.insertAdjacentHTML('afterend','<div class="sub revoked" role="alert">친구가 비공개로 바꾸거나 삭제한 내용은 가렸어요. 내가 적던 내용은 그대로예요. 닫기 전에 필요하면 복사해 두세요.</div>')}
+if(closed&&!kept)note('친구가 비공개로 바꾸거나 삭제한 내용이라 창을 닫았어요.')}
+/* with something open the screen is left alone; only ask whether anything I hold was taken back */
+let lastPeek=0;
+async function peek(){lastPeek=Date.now();try{const v=new Set((await all('items?select=id&deleted=is.false&order=id')).map(r=>r.id));if(Object.keys(R).some(id=>!v.has(id)&&R[id].owner!==ses.uid)){lastSweep=0;await pull()}}catch(e){}}
 async function pull(full){if(!ses||pulling||pushing)return;pulling=true;
 try{if(Date.now()-lastFull>10*6e4||!cursor)full=true;
 const members=(await api('members?select=uid&order=joined_at,uid')).map(m=>m.uid),ids=[ses.uid,...members.filter(x=>x!==ses.uid)];
 if(ids.join()!==IDS.join())full=true;
 const rows=await all('items?select=*&order=updated_at,id'+(full?'&deleted=is.false':'&updated_at=gt.'+encodeURIComponent(new Date(Date.parse(cursor)-15000).toISOString())));
 await photosFor(rows.filter(r=>!r.deleted));
+let visible=null;if(!full&&Date.now()-lastSweep>3e4)visible=new Set((await all('items?select=id&deleted=is.false&order=id')).map(r=>r.id));
+const had={...R};
 if(pushing){pulling=false;return}
 const pend=ready?diff():pend0,before=canon([IDS,R]);IDS=ids;if(full){R={};lastFull=Date.now()}
 for(const r of rows){const{updated_at,...x}=r;if(!cursor||updated_at>cursor)cursor=updated_at;if(x.deleted)delete R[x.id];else R[x.id]=x}
+if(visible)for(const id in R)if(!visible.has(id)&&R[id].owner!==ses.uid)delete R[id];
+if(full||visible)lastSweep=Date.now();
+/* what a friend hid or removed is dropped from my waiting changes too, so it cannot come back */
+const gone=Object.keys(had).filter(id=>!R[id]&&had[id].owner!==ses.uid);for(const id of gone)delete pend[id];
+settle(pend);
 const changed=before!==canon([IDS,R]);
 if(!ready||changed){const m={...R};for(const[id,o]of Object.entries(pend)){if(o.kind==='qa'&&R[id])continue;o.deleted?delete m[id]:m[id]=o}
 S=build(m);const first=!ready;ready=true;pend0={};
 if(first||!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw();store()}
-note('');if(!pulledOnce){pulledOnce=true;if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw()}if(Object.keys(pend).length)setTimeout(push,0)}
+const rows_=gone.map(id=>had[id]),shots=(JSON.stringify(rows_.map(r=>r.data)).match(/ph:ph_[0-9a-z]+/g)||[]).map(x=>PH[x.slice(3)]).filter(Boolean);
+/* a photo taken off a record leaves this device too, so linking it again cannot bring back an old copy */
+const cut=Object.values(had).filter(r=>r.owner!==ses.uid||r.shared).filter(r=>R[r.id]&&R[r.id]!==r&&JSON.stringify(r.data).includes('ph:ph_')&&canon(R[r.id].data)!==canon(r.data));
+if(cut.length){prunePhotos(cut,pend);store()}
+if(gone.length){prunePhotos(rows_,pend);store();if(!$('m').contains(document.activeElement))draw()}
+note('');if(gone.length)revoke(rows_,shots);if(!pulledOnce){pulledOnce=true;if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw()}if(Object.keys(pend).length||Object.values(diff()).some(o=>o.private&&R[o.id]&&!R[o.id].private))setTimeout(push,0)}
 catch(e){note('서버에 연결하지 못했어요. 잠시 후 다시 시도해요.')}
 pulling=false}
 
@@ -1722,10 +1801,10 @@ document.addEventListener('click',e=>{const id=e.target.id;if(id==='forgot')forg
 let joining=null,timer_;
 async function enter(){const mine=await api(`members?select=uid&uid=eq.${ses.uid}`);if(!mine.length)return joinView();
 const c=await kv('get','live');PH=await kv('get','ph')||{};
-if(c&&c.uid===ses.uid){IDS=c.IDS;R=c.R;pend0=c.pend||{};const m={...R};for(const[id,o]of Object.entries(pend0))o.deleted?delete m[id]:m[id]=o;S=build(m);ready=true;$('n').hidden=false;draw()}else{$('n').hidden=false;$('m').innerHTML='<div class="sub">불러오는 중…</div>'}
+if(c&&c.uid===ses.uid){IDS=c.IDS;R=c.R;OPEN=c.open||{};pend0=settle(c.pend||{});const m={...R};for(const[id,o]of Object.entries(pend0))o.deleted?delete m[id]:m[id]=o;S=build(m);ready=true;$('n').hidden=false;draw()}else{$('n').hidden=false;$('m').innerHTML='<div class="sub">불러오는 중…</div>'}
 await pull(true);if(!ready){$('m').innerHTML='<div class="sub">불러오지 못했어요. 연결을 확인해주세요.</div>';setTimeout(enter,5000);return}
 if(joining&&!R['p:'+ses.uid]){Object.assign(S.p[0],{n:joining.n,c:joining.c,at:Date.now()});joining=null;done()}else if(!R['p:'+ses.uid])done();
-notices();clearInterval(timer_);timer_=setInterval(()=>{if(!document.hidden&&$('sh').hidden&&$('pop').hidden)pull()},10000)}
+notices();clearInterval(timer_);timer_=setInterval(()=>{if(document.hidden)return;if($('sh').hidden&&$('pop').hidden)pull();else if(Date.now()-lastPeek>3e4)peek()},10000)}
 /* switching back keeps the screen you were on; only a fresh launch starts at home */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(day()!==T)return location.reload();
 fresh_();if(ready){pull(true).then(notices);push()}});
