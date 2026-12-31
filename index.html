@@ -210,6 +210,12 @@ html.story,html.story body{background:#000!important}html.story #m,html.story #n
 .urg{color:#e0383e}.late{color:#e0383e}
 details.yr{margin:8px 0}details.yr>summary{font-weight:700;font-size:15px;padding:10px 4px;cursor:pointer;list-style:none}details.yr>summary::-webkit-details-marker{display:none}details.yr>summary:before{content:'▶';font-size:12px;margin-right:8px}details.yr[open]>summary:before{content:'▼'}
 .arow{display:block;width:100%;text-align:left;color:var(--ink);margin:0 0 8px;border:0;border-radius:14px;background:var(--white);padding:10px 12px}.arow>b{display:block}.arow>.sub{display:block;white-space:pre-wrap}.arow .apics{display:flex;gap:6px;margin-top:6px}.arow .apics img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.ti{display:inline-flex;flex:none}.ti svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feat summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}.feat summary::-webkit-details-marker{display:none}.feat summary .grow{flex:1;min-width:0}.feat summary .sub{display:block}
+.hist{display:flex;justify-content:space-between;gap:8px;padding:5px 0 0}
+.tstat{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px}.tstat b{display:block;font-size:20px}
+.tbar{height:5px;border-radius:3px;background:#ddd;overflow:hidden;margin:4px 0 8px}.tbar i{display:block;height:100%;background:var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:0;border-radius:12px;background:var(--white);color:var(--ink);padding:10px 4px;font-size:12px;word-break:keep-all}.tgrid .off .ti,.tgrid .off>span{opacity:.3}
 #net{text-align:center;padding:6px 12px;background:var(--soft)}nav[hidden]{display:none}body{padding-top:env(safe-area-inset-top)}
 </style></head><body>
 <div id="net" class="sub" role="status" hidden></div><main id="m"></main><nav id="n"></nav><div id="sh" hidden role="dialog" aria-modal="true"></div><div id="pop" hidden role="dialog" aria-modal="true"></div>
@@ -402,21 +408,76 @@ pop(esc(x.n),`<div class="head"><button data-a="trm" data-i="-1" data-k="${k}" d
 <div class="heat">${[...'월화수목금토일'].map(w=>`<em>${w}</em>`).join('')}${'<span></span>'.repeat(off)}${cells}</div>
 <div class="lg"><span><b style="background:#a9d8f5"></b>51~100%</span><span><b style="background:#ffd45c"></b>26~50%</span><span><b style="background:#ff948a"></b>1~25%</span></div>
 ${panel}${me?'<div class="sub">날짜를 누르면 지난 날도 체크할 수 있어요</div>':''}<div class="row"><span class="grow sub">🔥 연속 ${streak}일</span><span class="sub">완료 ${done_}일 · 평균 ${cnt?Math.round(sum/cnt*100):0}%</span></div>`)}
-/* trophies: streak milestones and challenge wins */
-const MILE=[10,30,50,100,365];
-function feats(i){const out=[];if(!S)return out;
-const push=(id,name,d,n,t)=>out.push({key:`tr:${i}:${id}|${n}`,d,name,t});
-const walk=(id,name,from,to,rest,ok)=>{let n=0;for(let d=from,x=0;d&&d<=T&&(!to||d<=to)&&x<800;x++,d=add(d,1)){if(rest(d))continue;if(ok(d)){n++;if(MILE.includes(n))push(id,name,d,n,`${n===365?'1년':n+'일'} 연속 달성`)}else if(d<T)n=0}};
-S.goals.filter(g=>g.w===i&&visible(g)&&g.k!=='total').forEach(g=>walk(g.id,g.n,g.s,g.e,d=>restDay('goal',g,d),d=>dayScore('goal',g,d)>=1));
-S.todos.filter(t=>t.w===i&&t.r==='daily'&&(!i||!t.pv)).forEach(t=>walk(t.id,t.n,t.d,t.e,d=>restDay('todo',t,d),d=>dayScore('todo',t,d)>=1));
+/* trophies: worked out from the records every time, nothing extra is stored.
+   The screen stacks the same trophy of the same routine; each time it was earned stays its own entry. */
+const MILE=[3,10,20,30,50,100,365],CUM=[10,30,100,365],TR_NEW='2026-12-31';
+const TICON={first:'M12 20v-8M12 12C12 8 9 6 5 6c0 4 3 6 7 6M12 14c0-4 3-6 7-6 0 4-3 6-7 6M7 20h10',
+flame:'M12 3c1 4 6 5 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9z',
+gem:'M7 4h10l4 5-9 11L3 9zM3 9h18M9 9l3 11 3-11',
+crown:'M4 18h16M4 15L3 6l5 4 4-6 4 6 5-4-1 9z',
+back:'M5 9a8 8 0 111 8M5 4v5h5',
+stack:'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+turtle:'M5 15a7 6 0 0114 0zM19 14h1.500a1.500 2 0 000-4H19M7 15v3M16 15v3M5 15H3M9 10l3 5 3-5',
+cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4',
+up:'M3 17l6-6 4 4 8-8M15 7h6v6',
+target:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8zM12 11.500v1',
+together:'M9 5a3 3 0 100 6 3 3 0 000-6zM3 20c0-4 3-6 6-6s6 2 6 6M16 6a3 3 0 010 5M17 14c3 .500 4 3 4 6',
+cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1.500 4 3 4M17 6h3c0 3-1.500 4-3 4M12 14v5M8 20h8',
+heart:'M12 20C5 15 3 12 3 9a4.500 4.500 0 019-1 4.500 4.500 0 019 1c0 3-2 6-9 11z',
+lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3'};
+/* code, name, icon, how to get it, not built yet */
+const TROPHY=[['first','첫걸음','first','루틴·실천을 처음 완료'],
+['3','작심삼일 성공','flame','3일 연속 달성'],['10','꾸준함의 힘','flame','10일 연속 달성'],['20','꾸준함 레벨 2','flame','20일 연속 달성'],
+['30','습관의 탄생','gem','30일 연속 달성'],['50','꾸준함 레벨 3','gem','50일 연속 달성'],['100','루틴의 달인','crown','100일 연속 달성'],['365','1년 연속','crown','365일 연속 달성'],
+['back','다시 시작하는 힘','back','끊긴 뒤 다시 3일 연속 (루틴마다 한 달에 1번)'],
+['c10','차곡차곡','stack','누적 10회'],['c30','느리지만 꾸준히','turtle','누적 30회'],['c100','쌓아온 시간','stack','누적 100회'],['c365','일 년의 노력','stack','누적 365회'],
+['week','완벽한 일주일','cal','한 주(월~일)의 예정을 모두 달성 · 지난주부터 판정'],['month','알찬 한 달','cal','한 달 달성률 90% 이상 (예정 8회 이상)'],['grow','성장 중','up','지난달보다 달성률 10%p 이상 상승 (두 달 모두 예정 8회 이상)'],
+['solo','나와의 약속','target','개인 챌린지를 달성률 80% 이상으로 마치기'],['joint','함께라서 가능해','together','공동 챌린지에서 모두 80% 이상으로 마치기'],['win','챌린지 1등','cup','공동 챌린지 1등'],
+['cheer','응원 요정','heart','',1],['hidden','???','lock','',1]];
+const trInfo=c=>TROPHY.find(t=>t[0]===c);
+const ti=k=>`<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TICON[k]}"/></svg></span>`;
+let trStat=[];
+function feats(i){const out=[];trStat=[];if(!S)return out;
+const push=(sid,name,d,code)=>out.push({key:`tr:${i}:${sid}|${code}`+(code==='win'?'':'|'+d),legacy:`tr:${i}:${sid}|${code}`,sid,code,d,name});
+const walk=(sid,name,from,to,rest,ok,full)=>{if(!from)return;let n=0,total=0,best=0,broke=false,backMo='';const wk={},mo={};
+for(let d=from,x=0;d<=T&&(!to||d<=to)&&x<2000;x++,d=add(d,1)){if(rest(d))continue;const good=ok(d);
+if(full&&(good||d<T)){const a=wk[monday(d)]=wk[monday(d)]||[0,0],b=mo[d.slice(0,7)]=mo[d.slice(0,7)]||[0,0];a[1]++;b[1]++;if(good){a[0]++;b[0]++}}
+if(good){n++;total++;best=Math.max(best,n);if(MILE.includes(n))push(sid,name,d,String(n));
+if(full){if(total===1)push(sid,name,d,'first');if(CUM.includes(total))push(sid,name,d,'c'+total);if(broke&&n===3&&backMo!==d.slice(0,7)){backMo=d.slice(0,7);push(sid,name,d,'back')}}}
+else if(d<T){if(n)broke=true;n=0}}
+if(!full)return;trStat.push({name,n,best,total});
+for(const m in wk){const sun=add(m,6),[g,need]=wk[m];if(sun<T&&m>=from&&(!to||sun<=to)&&need&&g===need)push(sid,name,sun,'week')}
+const months=Object.keys(mo).sort();months.forEach(m=>{if(m>=T.slice(0,7))return;const[g,need]=mo[m];if(need<8)return;const end=add(add(m+'-28',4).slice(0,7)+'-01',-1);
+if(g/need>=.9)push(sid,name,end,'month');const prev=add(m+'-01',-1).slice(0,7),q=mo[prev];if(q&&q[1]>=8&&g/need-q[0]/q[1]>=.1-1e-9)push(sid,name,end,'grow')})};
+S.goals.filter(g=>g.w===i&&visible(g)&&g.k!=='total').forEach(g=>walk(g.id,g.n,g.s,g.e,d=>restDay('goal',g,d),d=>dayScore('goal',g,d)>=1,true));
+S.todos.filter(t=>t.w===i&&t.r==='daily'&&(!i||!t.pv)).forEach(t=>walk(t.id,t.n,t.d,t.e,d=>restDay('todo',t,d),d=>dayScore('todo',t,d)>=1,true));
 S.ch.filter(c=>c.who.includes(i)).forEach(c=>{const ok=d=>{const v=c.log[i]?.[d];return!!v&&okOf(c,d,v)};
-if(ck(c)==='daily'||ck(c)==='days')walk(c.id,c.n,c.s,c.e,d=>ck(c)==='days'&&!(c.days||[]).includes(dt(d).getDay()),ok);
-if((c.e<T||c.arc)&&c.who.length>1){const r=c.who.map(w=>{const x=cstat(c,w,{a:c.s,b:c.e});return pct(x.got,x.need)}),top=Math.max(...r);if(top>0&&r[c.who.indexOf(i)]===top)push(c.id,c.n,c.e<T?c.e:T,'win',r.filter(v=>v===top).length>1?'챌린지 공동 1등 👑':'챌린지 1등 👑')}});
+if(ck(c)==='daily'||ck(c)==='days')walk(c.id,c.n,c.s,c.e,d=>ck(c)==='days'&&!(c.days||[]).includes(dt(d).getDay()),ok,false);
+if(!(c.e<T||c.arc))return;const r=c.who.map(w=>{const x=cstat(c,w,{a:c.s,b:c.e});return pct(x.got,x.need)}),mine=r[c.who.indexOf(i)],top=Math.max(...r),end=c.e<T?c.e:T;
+if(c.who.length>1&&top>0&&mine===top)push(c.id,c.n,end,'win');
+if(c.e<T){if(c.who.length===1&&mine>=80)push(c.id,c.n,end,'solo');if(c.who.length>1&&r.every(v=>v>=80))push(c.id,c.n,end,'joint')}});
 return out.sort((a,b)=>b.d.localeCompare(a.d))}
 const seenTr=()=>S.seen?.tr||[];
-function cupSheet(i){const l=feats(i);
-sheet(`${esc(S.p[i].n)}의 트로피`,l.map(f=>{const r=S.rx[f.key]||{};return`<div class="feat"><div><b>🏆 ${f.t}</b></div><div>${esc(f.name)} <span class="sub">${md_(f.d)}</span></div>${Object.keys(r).length?`<div class="sub">${Object.entries(r).map(([w,e])=>esc(S.p[w].n)+' '+esc(e)).join(' · ')}</div>`:''}${i?`<div class="em">${['❤️','👏','🔥','💪','😂'].map(e=>`<button type="button" data-a="clap" data-key="${f.key}" data-e="${e}" class="${r[0]===e?'on':''}">${e}</button>`).join('')}</div>`:''}</div>`}).join('')||'<div class="sub">10일 연속 달성하거나 챌린지 1등을 하면 여기에 쌓여요</div>');
-if(i){const k=l.map(f=>f.key).filter(k=>!seenTr().includes(k));if(k.length){S.seen={...S.seen,tr:[...seenTr(),...k].slice(-500)};done()}}}
+/* only trophies earned from the day this shipped light the dot, so old records don't flood friends */
+const freshTr=f=>f.d>=TR_NEW&&!seenTr().includes(f.key)&&!(f.d===TR_NEW&&seenTr().includes(f.legacy));
+const EM_TR=['❤️','👏','🔥','💪','😂'];
+const stacks=l=>{const m=new Map;l.forEach(f=>{const k=f.sid+'|'+f.code;(m.get(k)||m.set(k,[]).get(k)).push(f)});return[...m.values()]};
+const rxOf=(f,latest)=>({...(latest&&f.legacy!==f.key?S.rx[f.legacy]:{}),...S.rx[f.key]});
+const rxText=r=>Object.entries(r).map(([w,e])=>esc(S.p[w].n)+' '+esc(e)).join(' · ');
+const stackCard=(i,g)=>{const f=g[0],t=trInfo(f.code),r=rxOf(f,1);
+return`<div class="feat"><details><summary>${ti(t[2])}<span class="grow"><b>${t[1]}${g.length>1?' ×'+g.length:''}</b><span class="sub">${esc(f.name)} · 최근 ${md_(f.d)}</span></span></summary>${g.map((x,n)=>{const q=rxText(rxOf(x,!n));return`<div class="hist"><span>${g.length-n}번째 획득</span><span class="sub">${x.d.replaceAll('-','.')}${q?' · '+q:''}</span></div>`}).join('')}</details>${rxText(r)?`<div class="sub">${rxText(r)}</div>`:''}${i?`<div class="em">${EM_TR.map(e=>`<button type="button" data-a="clap" data-key="${f.key}" data-leg="${f.legacy}" data-e="${e}" class="${r[0]===e?'on':''}">${e}</button>`).join('')}</div>`:''}</div>`};
+let cseg='have',cwho=0;
+function cupSheet(i){cwho=i;const l=feats(i),got=new Set(l.map(f=>f.code)),open=TROPHY.filter(t=>!t[4]);
+const nav=`<div class="seg">${[['have','보유'],['book','도감']].map(([k,n])=>`<button type="button" data-a="cseg" data-v="${k}" class="${cseg===k?'on':''}">${n}</button>`).join('')}</div>`;
+const body=cseg==='have'?`<div class="tstat"><span><b>${got.size}</b>종류</span><span><b>${l.length}</b>총 획득</span><span><b>${l.filter(f=>f.d.startsWith(T.slice(0,7))).length}</b>이번 달</span></div>${stacks(l).map(g=>stackCard(i,g)).join('')||'<div class="sub">루틴이나 실천을 완료하면 여기에 쌓여요</div>'}`
+:`<div class="sub">${got.size}/${open.length} 수집</div><div class="tbar"><i style="width:${got.size/open.length*100}%"></i></div><div class="tgrid">${TROPHY.map(t=>{const n=l.filter(f=>f.code===t[0]).length;return`<button type="button" data-a="tinfo" data-c="${t[0]}" class="${n?'':'off'}">${ti(t[2])}<span>${t[1]}</span><span class="sub">${n?'×'+n:t[4]?'준비 중':'미획득'}</span></button>`}).join('')}</div>`;
+sheet(`${esc(S.p[i].n)}의 트로피`,nav+body);
+if(i){const k=l.filter(freshTr).map(f=>f.key);if(k.length){S.seen={...S.seen,tr:[...seenTr(),...k].slice(-500)};done()}}}
+function trophyInfo(code){const t=trInfo(code),i=cwho,l=feats(i).filter(f=>f.code===code);
+if(t[4])return pop(t[1],`<div class="sub">${code==='hidden'?'아직 비밀이에요':'아직 준비 중인 트로피예요'}</div>`);
+const goal=MILE.includes(+code)?[+code,'n','현재 연속','일']:code.startsWith('c')&&+code.slice(1)?[+code.slice(1),'total','누적','회']:null;
+const prog=goal?trStat.filter(x=>x[goal[1]]>0).sort((a,b)=>b[goal[1]]-a[goal[1]]).slice(0,5).map(x=>`<div class="hist"><span>${esc(x.name)}</span><span class="sub">${goal[2]} ${x[goal[1]]}/${goal[0]}${goal[3]}</span></div><div class="tbar"><i style="width:${Math.min(100,x[goal[1]]/goal[0]*100)}%"></i></div>`).join(''):'';
+pop(t[1],`<div class="sub">${t[3]}</div>${prog}${l.map(f=>`<div class="hist"><span>${esc(f.name)}</span><span class="sub">${f.d.replaceAll('-','.')}</span></div>`).join('')||'<div class="sub">아직 획득하지 않았어요</div>'}`)}
 /* emergency: a question or a poll that stays red until its owner confirms */
 const alertOf=i=>(S.al||[]).filter(a=>a.w===i).sort((a,b)=>b.at-a.at)[0];
 const repliesOf=a=>(S.alr||[]).filter(r=>r.o===a.w&&r.at===a.at);
@@ -504,7 +565,7 @@ sheet(esc(c.n),`<div class="sub">${c.s} ~ ${c.e} · 평균 ${avgRate(c)}%</div>$
 ib('save','저장',`data-a="chsave" data-id="${id}"`)+(c.who.includes(0)?ib('pen','챌린지 수정',`data-a="ch" data-id="${id}"`):''))}
 function nowRow(p,i){const mid=`<span>${esc(p.st)}</span>${p.th?`<span class="sub">💭 ${esc(p.th)}</span>`:''}`,al=alertOf(i);
 return`<div class="card row now"><button class="plain who" data-a="hist" data-i="${i}" aria-label="${esc(p.n)}의 오늘 상태 변화">${av(i)}<small>${nm(i)}</small></button>${i?`<span class="mid">${mid}</span>`:`<button class="plain mid" data-a="status" aria-label="지금 상태 바꾸기">${mid}</button>`}
-<span class="nr"><span class="nmeta">${p.loc?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.pin}"/></svg>${esc(p.loc)} · `:''}${ago(p.at)}</span><span class="ics">${ib('cup',p.n+'의 트로피',`data-a="cup" data-i="${i}"`,feats(i).some(f=>i&&!seenTr().includes(f.key))?'dot':'')}${ib('siren',p.n+'의 비상',`data-a="sos" data-i="${i}"`,al?'alarm':'')}<span class="slot">${rxView(`st:${i}:${p.at}`,i>0)}</span></span></span></div>`}
+<span class="nr"><span class="nmeta">${p.loc?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.pin}"/></svg>${esc(p.loc)} · `:''}${ago(p.at)}</span><span class="ics">${ib('cup',p.n+'의 트로피',`data-a="cup" data-i="${i}"`,i&&feats(i).some(freshTr)?'dot':'')}${ib('siren',p.n+'의 비상',`data-a="sos" data-i="${i}"`,al?'alarm':'')}<span class="slot">${rxView(`st:${i}:${p.at}`,i>0)}</span></span></span></div>`}
 const V={
 홈(){const st=S.stories.filter(s=>Date.now()-s.at<864e5),today=sortEv(S.ev.filter(e=>e.d===T&&visible(e)&&evIn(e,hf)));
 return`<div class="people"><label class="camtile" aria-label="스토리 올리기"><span class="av l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.cam}"/></svg></span><br>올리기<input type="file" accept="image/*" capture="environment" data-up="story"></label>${S.p.map((p,i)=>{const has=st.some(s=>s.w===i);const ring=has?(of(i).every(isSeen)?'old':'new'):'';return`<button data-a="story" data-i="${i}" class="${ring?'has':''}"><span class="ring ${ring}">${av(i,'l')}</span><br>${nm(i)}</button>`}).join('')}</div>
@@ -610,7 +671,7 @@ function statusSheet(){sheet('지금 내 상태',`<div class="chips">${S.opts.ma
 <form class="row" data-f="opt"><input name="n" placeholder="옵션 추가 (예: 🏃 운동 중)" required><button class="ib" aria-label="옵션 추가"><svg viewBox="0 0 24 24"><path d="${IC.plus}"/></svg></button></form>
 <button class="sub" data-a="delopt">선택한 옵션 삭제</button>
 <form data-f="status"><label class="f">현재 위치<select name="loc" id="loc">${['',...new Set(['집','회사','카페','헬스장','기타',...(draft.loc?[draft.loc]:[])])].map(o=>`<option value="${esc(o)}" ${o===(draft.loc||'')?'selected':''}>${esc(o)||'표시 안 함'}</option>`).join('')}</select></label>${inp('지금 드는 생각','th',draft.th,'text','maxlength="60" id="th"')}<button class="pri wide">저장</button></form>`)}
-function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 2dc569</div>`)}
+function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 546c56</div>`)}
 function catSheet(note=''){sheet('카테고리',`<div class="grp">${S.cats.map((c,i)=>`<button type="button" class="li" data-a="cedit" data-i="${i}" aria-label="${esc(c)} 수정"><span class="grow">${esc(c)}</span><span class="sub">${penI()}</span></button>`).join('')}</div><button type="button" class="grp li" data-a="cedit" data-i="-1">＋ 새 항목 추가</button><div class="sub" aria-live="polite">${note||'삭제해도 남긴 기록은 지워지지 않아요.'}</div>`)}
 let timer;
 const live=()=>S.stories.filter(s=>Date.now()-s.at<864e5),of=i=>live().filter(s=>s.w===i).sort((a,b)=>a.at-b.at);
@@ -688,7 +749,8 @@ hdel:(d,b)=>{if(armed!=='h'+d.at){armed='h'+d.at;b.textContent='한 번 더 누�
 react:d=>{const r=S.rx[d.key]||{};pop(d.view?'받은 반응':'반응 남기기',`${d.view?'':`<div class="emo">${EMO.map(e=>`<button data-a="emo" data-key="${d.key}" data-e="${e}" class="${r[0]===e?'on':''}">${e}</button>`).join('')}<button class="pickemo" data-a="emopick" data-key="${d.key}" aria-label="다른 이모티콘"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9M8.500 14.500a4.500 4.500 0 007 0M9 9.500h.01M15 9.500h.01M18.500 3v6M15.500 6h6"/></svg></button></div>`}${Object.entries(r).map(([w,e])=>`<div class="row">${av(+w,'s')}<span class="grow">${nm(+w)}</span>${esc(e)}</div>`).join('')}`)},
 emopick:d=>{pop('이모티콘',`<div class="epick">${EPICK.map(([n,l])=>`<small>${n}</small><div>${l.map(e=>`<button data-a="emo" data-key="${d.key}" data-e="${e}">${e}</button>`).join('')}</div>`).join('')}</div>`);$('pop').firstElementChild.classList.add('kb')},
 cmdel:d=>{S.cm=S.cm.filter(c=>c.id!==d.id);save();show(+d.w,+d.k)},
-clap:(d,b)=>{const r=S.rx[d.key]=S.rx[d.key]||{};if(r[0]===d.e)delete r[0];else r[0]=d.e;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.e===r[0]))},
+cseg:d=>{cseg=d.v;cupSheet(cwho)},tinfo:d=>trophyInfo(d.c),
+clap:(d,b)=>{const r=S.rx[d.key]=S.rx[d.key]||{},old=d.leg!==d.key&&S.rx[d.leg],was=r[0]||old?.[0];if(old)delete old[0];if(was===d.e)delete r[0];else r[0]=d.e;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.e===r[0]))},
 emo:d=>{const r=S.rx[d.key]=S.rx[d.key]||{};if(r[0]===d.e)delete r[0];else r[0]=d.e;pclose();done()},
 xmon:d=>{const x=dt(xm+'-15');x.setMonth(x.getMonth()+ +d.i);xm=day(x).slice(0,7);exportSheet()},
 cats:()=>catSheet(),
@@ -723,7 +785,7 @@ amenu:d=>{const x=S[d.list].find(x=>x.id===d.id);pop(esc(x.n),`<div class="opts"
 keepx:d=>{const x=S[d.list].find(x=>x.id===d.id);x.arch=x.arch?0:1;x.archAt=x.arch?T:'';const k=akind,editing=!!$('sh').querySelector('form[data-f]');if(editing)close();else pclose();done();if(k&&!editing&&!$('sh').hidden)arcSheet(k)},
 arcsave:async()=>{cv=await arcPaint(akind);fname='ourdays-archive';savePop(false)},
 tpass:d=>{const t=S.todos.find(t=>t.id===d.id),m={...t.skip};if(m[T]===1)delete m[T];else m[T]=1;t.skip=m;pclose();done()},
-cup:d=>cupSheet(+d.i),sos:d=>sosSheet(+d.i),
+cup:d=>{cseg='have';cupSheet(+d.i)},sos:d=>sosSheet(+d.i),
 addopt:(d,b)=>{const box=$('popts'),n=box.children.length+1;box.insertAdjacentHTML('beforeend',optIn(n));box.lastElementChild.focus();if(n>=10)b.hidden=true},
 vote:d=>{const a=alertOf(+d.i);if(!a)return close();const r=replyTo(a),k=+d.k;r.v=r.v.includes(k)?r.v.filter(x=>x!==k):a.multi?[...r.v,k]:[k];done();sosSheet(+d.i)},
 sosread:d=>{const a=alertOf(+d.i);if(!a)return close();replyTo(a).ok=1;done();sosSheet(+d.i)},
@@ -825,7 +887,7 @@ if(up==='proof'){const c=S.ch.find(c=>c.id===i.dataset.id),old=c.log[0]?.[day()]
 document.addEventListener('click',e=>{const i=e.target;if(i.matches?.('input[type=file][data-up]')){clearTimeout(timer);i.onchange=()=>{if(!i.isConnected)handleUpload(i)}}},true);
 {const lock=()=>document.documentElement.classList.toggle('lock',!$('sh').hidden||!$('pop').hidden);new MutationObserver(lock).observe($('sh'),{attributes:true});new MutationObserver(lock).observe($('pop'),{attributes:true})}
 /* ===== server sync ===== */
-const VER='2dc569';
+const VER='546c56';
 const URL_='https://dplcysfnawtsslmezpdy.supabase.co',PK='sb_publishable_Opjo6P8CpvM7Y3dhN2iQow_eGy9FEj2';
 let ses=null,R={},PH={},IDS=[],cursor='',ready=false,pushing=false,again=false,lastFull=0,pushT,pend0={};
 const kv=(mode,k,v)=>new Promise(res=>{if(!db)return res();try{const t=db.transaction('kv',mode==='get'?'readonly':'readwrite'),o=t.objectStore('kv'),q=mode==='get'?o.get(k):mode==='del'?o.delete(k):o.put(v,k);t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>res()}catch(e){res()}});
@@ -891,7 +953,7 @@ if(r.kind==='cm'){const[o,at]=d.k.split(':');if(at.startsWith('m|')){if(o===me)t
 if(r.kind==='rx'){const[t,rawId,...rest]=d.k.split(':'),x=rest.join(':'),id=['g','v','td'].includes(t)?rawId.split('@')[0]:rawId;
 if(t==='st'&&id===me){const h=R[`hist:${me}:${x}`]?.data||R['p:'+me]?.data;text=`내 상태 '${h?.st||''}'에 ${d.e}`}
 if(t==='ac'&&id===me)text=`'${x.split('|')[0]}'에 ${d.e}`;
-if(t==='tr'&&id===me){const[rid,n]=x.split('|');text=`내 트로피 '${R[rid]?.data.n||''}${n==='win'?' 1등':' '+n+'일 연속'}'에 ${d.e}`}
+if(t==='tr'&&id===me){const[rid,n]=x.split('|');text=`내 트로피 '${R[rid]?.data.n||''} · ${trInfo(n)?.[1]||''}'에 ${d.e}`}
 if(t==='ev'&&R[id]?.data.who?.includes(me)){text=`'${R[id].data.n}' 일정에 ${d.e}`;tab_='일정'}
 if(['g','v','td'].includes(t)&&R[id]?.owner===me){text=`'${R[id].data.n}'에 ${d.e}`;tab_='목표'}}
 if(r.kind==='alert')text=`🚨 비상: ${d.title||d.text||(d.opts||[]).join(' / ')}`;
