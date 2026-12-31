@@ -213,7 +213,7 @@ details.yr{margin:8px 0}details.yr>summary{font-weight:700;font-size:15px;paddin
 .ti{display:inline-flex;flex:none}.ti svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .feat summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}.feat summary::-webkit-details-marker{display:none}.feat summary .grow{flex:1;min-width:0}.feat summary .sub{display:block}
 .hist{display:flex;justify-content:space-between;gap:8px;padding:5px 0 0}
-.tstat{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px}.tstat b{display:block;font-size:20px}
+#sh .seg+.sub{margin-top:10px}.tnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}.tnav button{border:0;background:none;color:var(--ink);font-size:24px;min-width:44px;min-height:36px}.tnav button:disabled{opacity:.25}
 .tbar{height:5px;border-radius:3px;background:#ddd;overflow:hidden;margin:4px 0 8px}.tbar i{display:block;height:100%;background:var(--ink)}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:0;border-radius:12px;background:var(--white);color:var(--ink);padding:10px 4px;font-size:12px;word-break:keep-all}.tgrid .off .ti,.tgrid .off>span{opacity:.3}
 #net{text-align:center;padding:6px 12px;background:var(--soft)}nav[hidden]{display:none}body{padding-top:env(safe-area-inset-top)}
@@ -464,20 +464,29 @@ const EM_TR=['❤️','👏','🔥','💪','😂'];
 const stacks=l=>{const m=new Map;l.forEach(f=>{const k=f.sid+'|'+f.code;(m.get(k)||m.set(k,[]).get(k)).push(f)});return[...m.values()]};
 const rxOf=(f,latest)=>({...(latest&&f.legacy!==f.key?S.rx[f.legacy]:{}),...S.rx[f.key]});
 const rxText=r=>Object.entries(r).map(([w,e])=>esc(S.p[w].n)+' '+esc(e)).join(' · ');
-const stackCard=(i,g)=>{const f=g[0],t=trInfo(f.code),r=rxOf(f,1);
-return`<div class="feat"><details><summary>${ti(t[2])}<span class="grow"><b>${t[1]}${g.length>1?' ×'+g.length:''}</b><span class="sub">${esc(f.name)} · 최근 ${md_(f.d)}</span></span></summary>${g.map((x,n)=>{const q=rxText(rxOf(x,!n));return`<div class="hist"><span>${g.length-n}번째 획득</span><span class="sub">${x.d.replaceAll('-','.')}${q?' · '+q:''}</span></div>`}).join('')}</details>${rxText(r)?`<div class="sub">${rxText(r)}</div>`:''}${i?`<div class="em">${EM_TR.map(e=>`<button type="button" data-a="clap" data-key="${f.key}" data-leg="${f.legacy}" data-e="${e}" class="${r[0]===e?'on':''}">${e}</button>`).join('')}</div>`:''}</div>`};
-let cseg='have',cwho=0;
-function cupSheet(i){cwho=i;const l=feats(i),got=new Set(l.map(f=>f.code)),open=TROPHY.filter(t=>!t[4]);
-const nav=`<div class="seg">${[['have','보유'],['book','도감']].map(([k,n])=>`<button type="button" data-a="cseg" data-v="${k}" class="${cseg===k?'on':''}">${n}</button>`).join('')}</div>`;
-const body=cseg==='have'?`<div class="tstat"><span><b>${got.size}</b>종류</span><span><b>${l.length}</b>총 획득</span><span><b>${l.filter(f=>f.d.startsWith(T.slice(0,7))).length}</b>이번 달</span></div>${stacks(l).map(g=>stackCard(i,g)).join('')||'<div class="sub">루틴이나 실천을 완료하면 여기에 쌓여요</div>'}`
-:`<div class="sub">${got.size}/${open.length} 수집</div><div class="tbar"><i style="width:${got.size/open.length*100}%"></i></div><div class="tgrid">${TROPHY.map(t=>{const n=l.filter(f=>f.code===t[0]).length;return`<button type="button" data-a="tinfo" data-c="${t[0]}" class="${n?'':'off'}">${ti(t[2])}<span>${t[1]}</span><span class="sub">${n?'×'+n:t[4]?'준비 중':'미획득'}</span></button>`}).join('')}</div>`;
-sheet(`${esc(S.p[i].n)}의 트로피`,nav+body);
+/* one trophy view for every screen that lists trophies (this sheet, later the monthly and yearly archive).
+   A period is {t:'all'|'y'|'m', v:''|'2026'|'2026-12'}. It only filters what feats() works out, nothing is stored. */
+const inPer=(f,p)=>p.t==='all'||f.d.startsWith(p.v);
+function trGrid(l,p){const all=p.t==='all',cards=TROPHY.map(t=>[t,l.filter(f=>f.code===t[0]&&inPer(f,p)).length]).filter(x=>all||x[1]);
+return cards.length?`<div class="tgrid">${cards.map(([t,n])=>`<button type="button" data-a="tinfo" data-c="${t[0]}" class="${n?'':'off'}">${ti(t[2])}<span>${t[1]}</span><span class="sub">${n?'×'+n:t[4]?'준비 중':'미획득'}</span></button>`).join('')}</div>`:'<div class="sub">이 기간에 받은 트로피가 없어요</div>'}
+/* one routine's history of one trophy. g: its earns in the period (newest first), all: every earn of it */
+const stackCard=(i,g,all)=>{const f=g[0],nth=x=>all.length-all.indexOf(x),R=x=>rxOf(x,x===all[0]),r=R(f);
+return`<div class="feat"><details><summary><span class="grow"><b>${esc(f.name)} ×${g.length}</b><span class="sub">최근 ${md_(f.d)} · 눌러서 날짜 보기</span></span></summary>${g.map(x=>{const q=rxText(R(x));return`<div class="hist"><span>${nth(x)}번째 획득</span><span class="sub">${x.d.replaceAll('-','.')}${q?' · '+q:''}</span></div>`}).join('')}</details>${rxText(r)?`<div class="sub">${rxText(r)}</div>`:''}${i?`<div class="em">${EM_TR.map(e=>`<button type="button" data-a="clap" data-key="${f.key}" data-leg="${f===all[0]?f.legacy:f.key}" data-e="${e}" class="${r[0]===e?'on':''}">${e}</button>`).join('')}</div>`:''}</div>`};
+let cwho=0,trP={t:'all',v:''};
+function cupSheet(i){cwho=i;const l=feats(i),p=trP,cur=l.filter(f=>inPer(f,p)),open=TROPHY.filter(t=>!t[4]),got=new Set(cur.map(f=>f.code));
+const unit=p.t==='y'?4:7,now=T.slice(0,unit),first=(l.at(-1)?.d||T).slice(0,unit);
+const nav=`<div class="seg">${[['all','전체'],['y','연도별'],['m','월별']].map(([k,n])=>`<button type="button" data-a="tper" data-v="${k}" class="${p.t===k?'on':''}">${n}</button>`).join('')}</div>`+
+(p.t==='all'?'':`<div class="tnav"><button type="button" data-a="tmove" data-d="-1" aria-label="이전" ${p.v<=first?'disabled':''}>‹</button><b>${p.v.slice(0,4)}년${p.t==='m'?' '+ +p.v.slice(5)+'월':''}</b><button type="button" data-a="tmove" data-d="1" aria-label="다음" ${p.v>=now?'disabled':''}>›</button></div>`);
+const head=p.t==='all'?`<div class="sub">${got.size}/${open.length} 수집 · 총 ${cur.length}번 획득</div><div class="tbar"><i style="width:${got.size/open.length*100}%"></i></div>`:cur.length?`<div class="sub">${got.size}종류 · ${cur.length}번 획득</div>`:'';
+sheet(`${esc(S.p[i].n)}의 트로피`,nav+head+trGrid(l,p));
 if(i){const k=l.filter(freshTr).map(f=>f.key);if(k.length){S.seen={...S.seen,tr:[...seenTr(),...k].slice(-500)};done()}}}
-function trophyInfo(code){const t=trInfo(code),i=cwho,l=feats(i).filter(f=>f.code===code);
+const trMove=d=>{if(trP.t==='y')trP.v=String(+trP.v+d);else{const x=new Date(Date.UTC(+trP.v.slice(0,4),+trP.v.slice(5)-1+d,1));trP.v=x.toISOString().slice(0,7)}};
+function trophyInfo(code){const t=trInfo(code),i=cwho,all=feats(i).filter(f=>f.code===code),l=all.filter(f=>inPer(f,trP));
 if(t[4])return pop(t[1],`<div class="sub">${code==='hidden'?'아직 비밀이에요':'아직 준비 중인 트로피예요'}</div>`);
-const goal=MILE.includes(+code)?[+code,'n','현재 연속','일']:code.startsWith('c')&&+code.slice(1)?[+code.slice(1),'total','누적','회']:null;
+const goal=trP.t!=='all'?null:MILE.includes(+code)?[+code,'n','현재 연속','일']:code.startsWith('c')&&+code.slice(1)?[+code.slice(1),'total','누적','회']:null;
 const prog=goal?trStat.filter(x=>x[goal[1]]>0).sort((a,b)=>b[goal[1]]-a[goal[1]]).slice(0,5).map(x=>`<div class="hist"><span>${esc(x.name)}</span><span class="sub">${goal[2]} ${x[goal[1]]}/${goal[0]}${goal[3]}</span></div><div class="tbar"><i style="width:${Math.min(100,x[goal[1]]/goal[0]*100)}%"></i></div>`).join(''):'';
-pop(t[1],`<div class="sub">${t[3]}</div>${prog}${l.map(f=>`<div class="hist"><span>${esc(f.name)}</span><span class="sub">${f.d.replaceAll('-','.')}</span></div>`).join('')||'<div class="sub">아직 획득하지 않았어요</div>'}`)}
+const rows=stacks(l).sort((a,b)=>b.length-a.length).map(g=>stackCard(i,g,all.filter(f=>f.sid===g[0].sid))).join('');
+pop(t[1],`<div class="sub">${t[3]}</div>${rows?`<div class="sub">총 ${l.length}번 획득</div>${rows}`:'<div class="sub">아직 획득하지 않았어요</div>'}${prog?'<div class="sub">진행 상황</div>'+prog:''}`)}
 /* emergency: a question or a poll that stays red until its owner confirms */
 const alertOf=i=>(S.al||[]).filter(a=>a.w===i).sort((a,b)=>b.at-a.at)[0];
 const repliesOf=a=>(S.alr||[]).filter(r=>r.o===a.w&&r.at===a.at);
@@ -671,7 +680,7 @@ function statusSheet(){sheet('지금 내 상태',`<div class="chips">${S.opts.ma
 <form class="row" data-f="opt"><input name="n" placeholder="옵션 추가 (예: 🏃 운동 중)" required><button class="ib" aria-label="옵션 추가"><svg viewBox="0 0 24 24"><path d="${IC.plus}"/></svg></button></form>
 <button class="sub" data-a="delopt">선택한 옵션 삭제</button>
 <form data-f="status"><label class="f">현재 위치<select name="loc" id="loc">${['',...new Set(['집','회사','카페','헬스장','기타',...(draft.loc?[draft.loc]:[])])].map(o=>`<option value="${esc(o)}" ${o===(draft.loc||'')?'selected':''}>${esc(o)||'표시 안 함'}</option>`).join('')}</select></label>${inp('지금 드는 생각','th',draft.th,'text','maxlength="60" id="th"')}<button class="pri wide">저장</button></form>`)}
-function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 546c56</div>`)}
+function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 08f37e</div>`)}
 function catSheet(note=''){sheet('카테고리',`<div class="grp">${S.cats.map((c,i)=>`<button type="button" class="li" data-a="cedit" data-i="${i}" aria-label="${esc(c)} 수정"><span class="grow">${esc(c)}</span><span class="sub">${penI()}</span></button>`).join('')}</div><button type="button" class="grp li" data-a="cedit" data-i="-1">＋ 새 항목 추가</button><div class="sub" aria-live="polite">${note||'삭제해도 남긴 기록은 지워지지 않아요.'}</div>`)}
 let timer;
 const live=()=>S.stories.filter(s=>Date.now()-s.at<864e5),of=i=>live().filter(s=>s.w===i).sort((a,b)=>a.at-b.at);
@@ -749,7 +758,7 @@ hdel:(d,b)=>{if(armed!=='h'+d.at){armed='h'+d.at;b.textContent='한 번 더 누�
 react:d=>{const r=S.rx[d.key]||{};pop(d.view?'받은 반응':'반응 남기기',`${d.view?'':`<div class="emo">${EMO.map(e=>`<button data-a="emo" data-key="${d.key}" data-e="${e}" class="${r[0]===e?'on':''}">${e}</button>`).join('')}<button class="pickemo" data-a="emopick" data-key="${d.key}" aria-label="다른 이모티콘"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9M8.500 14.500a4.500 4.500 0 007 0M9 9.500h.01M15 9.500h.01M18.500 3v6M15.500 6h6"/></svg></button></div>`}${Object.entries(r).map(([w,e])=>`<div class="row">${av(+w,'s')}<span class="grow">${nm(+w)}</span>${esc(e)}</div>`).join('')}`)},
 emopick:d=>{pop('이모티콘',`<div class="epick">${EPICK.map(([n,l])=>`<small>${n}</small><div>${l.map(e=>`<button data-a="emo" data-key="${d.key}" data-e="${e}">${e}</button>`).join('')}</div>`).join('')}</div>`);$('pop').firstElementChild.classList.add('kb')},
 cmdel:d=>{S.cm=S.cm.filter(c=>c.id!==d.id);save();show(+d.w,+d.k)},
-cseg:d=>{cseg=d.v;cupSheet(cwho)},tinfo:d=>trophyInfo(d.c),
+tper:d=>{trP={t:d.v,v:d.v==='all'?'':T.slice(0,d.v==='y'?4:7)};cupSheet(cwho)},tmove:d=>{trMove(+d.d);cupSheet(cwho)},tinfo:d=>trophyInfo(d.c),
 clap:(d,b)=>{const r=S.rx[d.key]=S.rx[d.key]||{},old=d.leg!==d.key&&S.rx[d.leg],was=r[0]||old?.[0];if(old)delete old[0];if(was===d.e)delete r[0];else r[0]=d.e;save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.e===r[0]))},
 emo:d=>{const r=S.rx[d.key]=S.rx[d.key]||{};if(r[0]===d.e)delete r[0];else r[0]=d.e;pclose();done()},
 xmon:d=>{const x=dt(xm+'-15');x.setMonth(x.getMonth()+ +d.i);xm=day(x).slice(0,7);exportSheet()},
@@ -785,7 +794,7 @@ amenu:d=>{const x=S[d.list].find(x=>x.id===d.id);pop(esc(x.n),`<div class="opts"
 keepx:d=>{const x=S[d.list].find(x=>x.id===d.id);x.arch=x.arch?0:1;x.archAt=x.arch?T:'';const k=akind,editing=!!$('sh').querySelector('form[data-f]');if(editing)close();else pclose();done();if(k&&!editing&&!$('sh').hidden)arcSheet(k)},
 arcsave:async()=>{cv=await arcPaint(akind);fname='ourdays-archive';savePop(false)},
 tpass:d=>{const t=S.todos.find(t=>t.id===d.id),m={...t.skip};if(m[T]===1)delete m[T];else m[T]=1;t.skip=m;pclose();done()},
-cup:d=>{cseg='have';cupSheet(+d.i)},sos:d=>sosSheet(+d.i),
+cup:d=>{trP={t:'all',v:''};cupSheet(+d.i)},sos:d=>sosSheet(+d.i),
 addopt:(d,b)=>{const box=$('popts'),n=box.children.length+1;box.insertAdjacentHTML('beforeend',optIn(n));box.lastElementChild.focus();if(n>=10)b.hidden=true},
 vote:d=>{const a=alertOf(+d.i);if(!a)return close();const r=replyTo(a),k=+d.k;r.v=r.v.includes(k)?r.v.filter(x=>x!==k):a.multi?[...r.v,k]:[k];done();sosSheet(+d.i)},
 sosread:d=>{const a=alertOf(+d.i);if(!a)return close();replyTo(a).ok=1;done();sosSheet(+d.i)},
@@ -887,7 +896,7 @@ if(up==='proof'){const c=S.ch.find(c=>c.id===i.dataset.id),old=c.log[0]?.[day()]
 document.addEventListener('click',e=>{const i=e.target;if(i.matches?.('input[type=file][data-up]')){clearTimeout(timer);i.onchange=()=>{if(!i.isConnected)handleUpload(i)}}},true);
 {const lock=()=>document.documentElement.classList.toggle('lock',!$('sh').hidden||!$('pop').hidden);new MutationObserver(lock).observe($('sh'),{attributes:true});new MutationObserver(lock).observe($('pop'),{attributes:true})}
 /* ===== server sync ===== */
-const VER='546c56';
+const VER='08f37e';
 const URL_='https://dplcysfnawtsslmezpdy.supabase.co',PK='sb_publishable_Opjo6P8CpvM7Y3dhN2iQow_eGy9FEj2';
 let ses=null,R={},PH={},IDS=[],cursor='',ready=false,pushing=false,again=false,lastFull=0,pushT,pend0={};
 const kv=(mode,k,v)=>new Promise(res=>{if(!db)return res();try{const t=db.transaction('kv',mode==='get'?'readonly':'readwrite'),o=t.objectStore('kv'),q=mode==='get'?o.get(k):mode==='del'?o.delete(k):o.put(v,k);t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>res()}catch(e){res()}});
