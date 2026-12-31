@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>day day 점검</title>
+<style>body{font:16px/1.5 -apple-system,sans-serif;max-width:420px;margin:0 auto;padding:20px;color:#111;background:#fff}h2{font-size:17px;border-top:1.5px solid #111;padding-top:14px;margin-top:26px}input,textarea,button{font:inherit;box-sizing:border-box;width:100%;padding:10px;margin:4px 0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111}button{background:#111;color:#fff}pre{white-space:pre-wrap;font:inherit;margin:8px 0}</style>
+<h2>1. 백업 파일 확인</h2><p>파일은 이 기기에서만 읽고 어디에도 보내지 않아요.</p><input type="file" id="file" accept=".csv,.json"><pre id="f"></pre>
+<h2>2. 사진 권한 점검</h2><p>사진 내용은 받지 않고 개수만 확인해요. 아무것도 바꾸지 않아요.</p>
+<input id="email" type="email" placeholder="이메일" autocomplete="username"><input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password"><button id="run">점검하기</button><pre id="r"></pre>
+<button id="copy" hidden>내 확인 코드 복사</button>
+<h2>3. 친구 확인 코드로 시험</h2><p>2번에서 로그인한 뒤, 다른 사람의 코드를 붙여넣어요.</p><textarea id="code" rows="3"></textarea><button id="try">읽히는지 시험</button><pre id="t"></pre>
+<script>
+const U='https://dplcysfnawtsslmezpdy.supabase.co',K='sb_publishable_Opjo6P8CpvM7Y3dhN2iQow_eGy9FEj2';let tok='',me='',mine=[];
+const $=i=>document.getElementById(i);
+async function get(path){const out=[];for(let o=0;;o+=1000){const r=await fetch(U+'/rest/v1/'+path+'&order=id&limit=1000&offset='+o,{headers:{apikey:K,Authorization:'Bearer '+tok}});if(!r.ok)throw Error(r.status);const j=await r.json();out.push(...j);if(j.length<1000)return out}}
+const refs=d=>(JSON.stringify(d).match(/ph:ph_[0-9a-z]+/g)||[]).map(x=>x.slice(3));
+$('run').onclick=async()=>{$('r').textContent='확인 중…';$('copy').hidden=true;try{
+const a=await fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('pw').value})}),j=await a.json();
+if(!a.ok){$('r').textContent='로그인 실패';return}tok=j.access_token;me=j.user.id;
+const items=await get('items?select=id,owner,private,deleted,data'),photos=await get('photos?select=id,owner'),can=new Set(photos.map(p=>p.id));
+const seen=new Set(),open=new Set(),priv=new Set(),pub=new Set();
+for(const i of items)for(const p of refs(i.data)){seen.add(p);if(i.owner===me)(i.private?priv:open).add(p);else if(!i.private&&!i.deleted)pub.add(p)}
+mine=[...priv].filter(p=>!open.has(p)&&can.has(p));
+const extra=photos.filter(p=>p.owner!==me&&!seen.has(p.id)).length,ok=[...pub].filter(p=>can.has(p)).length;
+$('r').textContent=(extra?'❌ 볼 수 없어야 할 남의 사진이 읽혀요: '+extra+'장':'✅ 볼 수 없어야 할 남의 사진: 0장')+'\n친구가 공개한 사진: '+pub.size+'장 중 '+ok+'장 읽힘\n내 비공개 사진: '+mine.length+'장';
+$('copy').hidden=!mine.length}catch(e){$('r').textContent='확인 실패 ('+e.message+')'}};
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(mine.join(','));$('copy').textContent='복사됨'};
+$('try').onclick=async()=>{const ids=[...new Set($('code').value.match(/ph_[0-9a-z]+/g)||[])];if(!tok){$('t').textContent='먼저 2번에서 로그인해 주세요';return}if(!ids.length){$('t').textContent='코드가 비어 있어요';return}
+try{let n=0;for(let i=0;i<ids.length;i+=20)n+=(await get('photos?select=id&id=in.('+ids.slice(i,i+20).join(',')+')')).length;
+$('t').textContent=(n?'❌ 읽혀요: ':'✅ 안 읽혀요: ')+ids.length+'장 중 '+n+'장'}catch(e){$('t').textContent='확인 실패 ('+e.message+')'}};
+function cells(s){const rows=[[]];let c='',q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','){rows.at(-1).push(c);c=''}else if(x==='\n'){rows.at(-1).push(c.replace(/\r$/,''));c='';rows.push([])}else c+=x}rows.at(-1).push(c);return rows}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let s=(await f.text()).replace(/^\uFEFF/,'');if(!s.trim().startsWith('{')){const r=cells(s);s=r[1][r[0].indexOf('backup')]}
+const b=JSON.parse(s),n=k=>b[k].length;$('f').textContent='✅ 온전해요\n기록 '+n('items')+'개, 사진 '+n('photos')+'장, 멤버 '+n('members')+'명\n크기 '+(f.size/1048576).toFixed(1)+'MB'}catch(x){$('f').textContent='❌ 파일이 잘렸거나 형식이 달라요. 이 상태로는 진행하지 마세요.'}};
+</script></html>
