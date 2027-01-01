@@ -128,7 +128,7 @@ html.lock,html.lock body{overflow:hidden}
 .people .av.l{border:2px solid var(--bg)!important}.ring{display:inline-grid;place-items:center;padding:3px;border-radius:50%;vertical-align:top}.ring.new{background:linear-gradient(45deg,#8fd3ff 5%,#ffa6d5 52%,#b99bff 95%)}.ring.old{background:#cfe9fa}.people .has{opacity:1}.camtile .av.l{border:1.5px dashed var(--line)!important;width:60px;height:60px}
 .st .top .row{gap:4px}.sbtn{width:46px;height:46px;min-height:0;padding:0;border-radius:50%!important;display:grid;place-items:center;font-size:24px;flex:none}.sbtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .st .words,.compose .mid{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;color:#fff;text-shadow:0 1px 8px #000c}.st .words{pointer-events:none;z-index:1}.st time{display:block;font-size:30px;font-weight:800}.st .words p{margin:6px 0 0;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.compose form{position:relative;height:100%;overflow:hidden}.compose img{width:100%;height:100%;object-fit:cover}.compose .ctop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;z-index:2}.compose .ctop button{border-radius:22px;padding:0 18px}
+.compose form{position:relative;height:100%;overflow:hidden}.compose .mid{transition:top .2s ease-out}/* only while the keyboard is there: the photo mirrored below its own edge, so no black shows around the keyboard */.compose .refl{display:none;position:absolute;left:0;top:calc(100% - 1px);transform:scaleY(-1)}.compose.more .refl{display:block}@media (prefers-reduced-motion:reduce){.compose .mid{transition:none}}.compose img{width:100%;height:100%;object-fit:cover}.compose .ctop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;z-index:2}.compose .ctop button{border-radius:22px;padding:0 18px}
 .compose textarea{background:none;border:0;color:#fff;text-align:center;font-size:18px;resize:none;overflow:hidden;text-shadow:0 1px 8px #000c;margin-top:4px;padding:4px}.compose textarea::placeholder{color:#fffc}.compose textarea:focus{outline:0}
 .tl[data-a]{cursor:pointer}
 .task.parent{background:var(--soft)}.drag{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--card)}.drag+.drag>.task:first-child{border-top:1px solid var(--line)}.drag.lift{box-shadow:0 6px 18px #0004;transform:scale(1.02);position:relative;z-index:2}.vow>.vh>.tri{margin-right:2px}
@@ -224,10 +224,9 @@ details.yr{margin:8px 0}details.yr>summary{font-weight:700;font-size:15px;paddin
 .ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gcell{display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:center;padding:0}.gyear{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gfour{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:start}.gcell.later{opacity:.35}.gdgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gdex{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;padding:8px 2px;border-radius:12px;background:var(--bg,#fff)}.gsum{white-space:nowrap;text-align:right}.gsum .s{display:none}@media(max-width:359px){.gsum .l{display:none}.gsum .s{display:inline}}.gcap{display:flex;justify-content:space-between;align-items:baseline;gap:2px;white-space:nowrap;font-size:12px}.gcap i{font-style:normal;font-size:10px;color:var(--sub)}.ysum{text-align:center;margin:8px 0}@media(max-width:359px){.gcap{font-size:11px}.gcap i{font-size:8.5px;letter-spacing:-.3px}}.gpet{max-width:100%;height:auto}.gbreed{font-size:10px}.gcolors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;text-align:center}.gdex.off svg{filter:grayscale(1);opacity:.25}
 #sh .pills{display:flex;gap:4px;margin:8px 0}#sh .pills button{background:none;border:0;border-radius:999px;padding:8px 18px;font-size:14px;color:var(--pill-off);width:auto;flex:none;box-shadow:none}#sh .pills button.on{background:var(--pill-bg);color:var(--pill-on)}@media(max-width:359px){#sh .pills button{padding:8px 7px}}
 
-#sh>div:not(.st) form .bp{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;font-size:14px}
-.bp-r{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);border-radius:0;padding:10px 0;margin:8px 0 0;min-height:48px;color:var(--ink);font:inherit;overflow-wrap:anywhere}
-.bp-r span{display:block}.bp-s{color:var(--pill-off);font-size:13px}.bp-r.out{opacity:.4;text-decoration:line-through}
-.bp-w{font-size:13px;margin-top:4px}.bp-m{font-size:13px;margin-top:8px}.bp-m:empty{display:none}
+#sh .bp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;margin:0 4px 8px;font-size:13px;color:var(--sub)}#sh .bp-h label{display:flex;align-items:center;gap:6px}#sh .bp-h select{width:auto;border:0;background-color:transparent;color:var(--ink);font-size:13px;padding:4px 18px 4px 4px;min-height:32px}.bp-l{background:var(--white);border-radius:16px;overflow:hidden}.bp-l:empty{display:none}
+#sh .bp-r{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);border-radius:0;padding:11px 15px;margin:0;min-height:50px;color:var(--ink);font:inherit;font-size:15px;overflow-wrap:anywhere}#sh .bp-r:first-child{border-top:0}
+.bp-r span{display:block}.bp-s{color:var(--sub);font-size:13px}.bp-s:empty{display:none}.bp-w{font-size:13px;margin-top:4px}.bp-m{font-size:13px;margin:10px 4px 0}.bp-m:empty{display:none}#sh .bpok [data-bp=undo]{margin:4px 0;padding:8px 4px;border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;width:auto}#sh .bpok .sh-a button:disabled{opacity:.3}#sh>div:not(.st) form .bp-out.wide{color:#c0392b;text-align:center;width:100%;padding:12px 0;margin-top:6px}
 .bp-i{font-size:13px;background:var(--card);border-radius:16px;padding:10px 14px;margin:8px 0}.bp-i .sub{display:block;overflow-wrap:anywhere}
 #sh .bp-i button{width:auto;border:1px solid var(--hair);background:none;border-radius:999px;padding:6px 14px;margin:6px 6px 0 0;font-size:13px;color:var(--ink)}
 #sh .opthd{display:flex;justify-content:flex-end;margin:-4px 2px 0}#sh .opthd .addopt{width:auto;min-height:36px;padding:4px 8px;color:var(--pill-off)}
@@ -239,14 +238,19 @@ details.yr{margin:8px 0}details.yr>summary{font-weight:700;font-size:15px;paddin
 #m .pills{display:flex;gap:4px;margin:8px 0}#m .pills>button{width:auto;flex:none;background:none;border:0;border-radius:999px;padding:8px 18px;font-size:14px;color:#8e8e93;min-height:36px}#m .pills>button.on{background:#e5e5ea;color:#111}@media(prefers-color-scheme:dark){#m .pills>button.on{background:#38383a;color:#fff}}
 .card.arc{padding-top:2px;padding-bottom:2px}.arl{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:8px 0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left}.arl+.arl{border-top:1px solid var(--line)}.argd{display:block;width:100%;margin:8px 0}.head button:disabled{opacity:.25}
 .qag{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card.qa{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:0;min-width:0;overflow-wrap:anywhere}.qa>svg{width:28px;height:28px;margin-top:4px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.qa>.sub{font-size:12px}
-.dyhid{position:absolute!important;opacity:0;width:1px!important;height:1px!important;pointer-events:none;border:0;padding:0}.dycode{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;font:600 17px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:1px;user-select:all;-webkit-user-select:all}.dyx{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;line-height:1.6}.dysn{display:block;margin:10px 0 2px}.dyfn{display:block;color:var(--sub);margin:4px 0 0}.dyr{display:flex;align-items:center;gap:4px}.dyr .ck{flex:1}.dyc{padding:0 0 8px}form[data-f^="dy"] .in>div:not(.dyr):not(.dyc):not(.days):not(.dycode):not(#err),#dysaved{padding:10px 0}form[data-f="dyset"] .dyr+.dyc{padding-bottom:8px}form[data-f="dyw"] textarea{resize:none;overflow:hidden}.dyup:disabled{opacity:.25}.txt:disabled{opacity:.35}
-.dyh{margin:2px 0 4px}.dyd{text-align:center;flex:1;font-size:15px;white-space:nowrap;border:0;background:none;color:var(--ink)}.dyd b{font-size:16px}.dyw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center;margin:0}.dyw>small{font-size:12px;color:var(--sub)}.dyw button,.dyw button.on,.dyw button.today{border:0;border-radius:0;background:none;box-shadow:none;outline-offset:0;padding:4px 0 0;margin:0;min-height:44px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}.dyw button b{font-size:15px;font-weight:400;line-height:22px;color:var(--sub)}.dyw button.on b{font-weight:800;color:var(--ink)}.dyw button:disabled{opacity:.4}.dyw i,.dyk i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-top:3px}.dyw i.w,.dyk i.w{background:var(--ink)}.dyw i.a,.dyk i.a{background:#D5D5D5}.dyk{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;font-size:11px;color:var(--sub);padding:14px 0;border-bottom:1px solid #8883}.dyk i{margin:0 4px 1px 0}.dyt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}.dyg{display:flex;gap:8px;font-size:11px;color:var(--sub);margin-left:auto}.dy h2{margin:16px 0 3px;font-size:13px}.dyl{display:flex;gap:7px;align-items:baseline;padding:2px 0;line-height:1.5}.dys[aria-label="예정"],.dys[aria-label=""]{color:var(--sub)}img[src^="ph:"]{display:none}.dys{font-style:normal;width:18px;flex:0 0 18px;text-align:center;font-size:13px}.dyl button{text-align:left;color:var(--ink);padding:0;min-height:0;border:0;border-radius:0;background:none}.dyl small{color:var(--sub);font-size:12px}.dy0{text-align:center;margin-top:40px}#n button{min-width:0;white-space:nowrap}
+.dyhid{position:absolute!important;opacity:0;width:1px!important;height:1px!important;pointer-events:none;border:0;padding:0}.dycode{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;font:600 17px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:1px;user-select:all;-webkit-user-select:all}.dyx{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;line-height:1.6}.dysn{display:block;margin:10px 0 2px}.dyfn{display:block;color:var(--sub);margin:4px 0 0}.dyb{display:grid;margin:0 0 10px}.dyb:after{content:attr(data-v) ' ';white-space:pre-wrap;visibility:hidden}.dyb:after,.dyta{grid-area:1/1;min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;letter-spacing:normal;word-break:normal;overflow-wrap:break-word;border:1px solid var(--ink);border-radius:4px;padding:8px 12px;margin:0;min-height:44px}.dyb:after{padding-right:18px}.dyb.one:after,.dyb.one>.dyta{min-height:96px}.dyta,.dyta:focus{resize:none;overflow:hidden;background:var(--card);color:var(--ink);outline:0;box-shadow:none}.dyt .ib.dylk{width:36px;height:30px;min-height:0;margin:-6px -9px -6px 0;border:0;background:none;align-self:center}.dyt:has(.dylk){align-items:center;flex-wrap:nowrap;margin:16px 0 6px}.dy .dyt:has(.dylk) h2{margin:0}.dyt .ib.dylk svg{width:18px;height:18px}.dypick{margin:6px 0 4px}
+/* while the on-screen keyboard is up: the tab bar steps aside, and every sheet and popup lives in what is really visible */
+html.kbd #n{visibility:hidden}html.kbd #sh:not(:has(>.st)),html.kbd #pop{top:var(--kt);height:var(--kh);bottom:auto;box-shadow:0 var(--kh) 0 rgba(0,0,0,.45)}/* Safari lays its see-through address pill and arrow bar over the page between the visible area and the keyboard:
+   the sheet stays above them, its own colour runs on underneath, so the page behind never shows there */
+html.kbd #sh:not(:has(>.st))::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);width:100%;max-width:460px;height:100vh;background:var(--page)}html.kbd #sh>div:not(.st){max-height:calc(var(--kh) - 8px);padding-bottom:14px;overscroll-behavior:contain}html.kbd #sh>div.tall:not(.st){height:calc(var(--kh) - 8px)}html.kbd #pop{padding-top:8px;padding-bottom:8px}html.kbd #pop>div{max-height:calc(var(--kh) - 16px);overscroll-behavior:contain}
+.dyg .txt{font-size:11px;padding:0;min-height:0}.dyv{margin:0;border:0;border-radius:14px;overflow:hidden;background:var(--white)}.dyv .task{background:var(--white)}.dyv .box:not(.on){border-color:#8e8e93}.dyv .task .plain{text-align:left}.dykeep.ck{margin:0;padding:12px;min-height:46px}.dynote{padding:8px 4px 12px}.dyf{display:block}.dyf>span:first-child{display:block;margin-bottom:6px}.dypw{display:flex;align-items:center;gap:4px}.dypw input,.dyf .dybox{flex:1;width:100%!important;min-width:0;border:1px solid #8e8e93!important;border-radius:10px!important;background:var(--card)!important;color:var(--ink);padding:10px 12px!important;min-height:44px;font-size:16px!important;text-align:left}.dyf .dybox::placeholder{color:var(--sub);opacity:1}.dymatch{padding-top:6px;min-height:0}.dymatch:empty{display:none}.dymatch.no{color:#c0392b}#sh .sh-a button:disabled{opacity:.3}form[data-f^="dy"] .in>div:not(.dyf):not(.days):not(.dycode):not(#err){padding:10px 0}.txt:disabled{opacity:.35}
+.dyh{margin:2px 0 4px}.dyd{text-align:center;flex:1;font-size:15px;white-space:nowrap;border:0;background:none;color:var(--ink)}.dyd b{font-size:16px}.dyw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center;margin:0}.dyw>small{font-size:12px;color:var(--sub)}.dyw button,.dyw button.on,.dyw button.today{border:0;border-radius:0;background:none;box-shadow:none;outline-offset:0;padding:4px 0 0;margin:0;min-height:44px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}.dyw button b{font-size:15px;font-weight:400;line-height:22px;color:var(--sub)}.dyw button.on b{font-weight:800;color:var(--ink)}.dyw button:disabled{opacity:.4}.dyw i,.dyk i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-top:3px}.dyw i.w,.dyk i.w{background:var(--ink)}.dyw i.a,.dyk i.a{background:#D5D5D5}.dyk{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;font-size:11px;color:var(--sub);padding:14px 0;border-bottom:1px solid #8883}.dyk i{margin:0 4px 1px 0}.dyt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}.dyg{display:flex;gap:8px;font-size:11px;color:var(--sub);margin-left:auto}.dy h2{margin:16px 0 3px;font-size:13px}.dyl{display:flex;gap:7px;align-items:baseline;padding:2px 0;line-height:1.5}.dys[aria-label="예정"],.dys[aria-label=""]{color:var(--sub)}img[src^="ph:"]{display:none}.dys{font-style:normal;width:18px;flex:0 0 18px;text-align:center;font-size:13px}.dyl button{text-align:left;color:var(--ink);padding:0;min-height:0;border:0;border-radius:0;background:none}.dyl small{color:var(--sub);font-size:12px}.dy0{text-align:center;margin:22px 0 8px}#n button{min-width:0;white-space:nowrap}
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea,#sh .dbtn,#sh .tw>span{font-size:16px!important}}
 #net{text-align:center;padding:6px 12px;background:var(--soft)}nav[hidden]{display:none}body{padding-top:env(safe-area-inset-top)}
 </style></head><body>
 <div id="net" class="sub" role="status" hidden></div><main id="m"></main><nav id="n"></nav><div id="sh" hidden role="dialog" aria-modal="true"></div><div id="pop" hidden role="dialog" aria-modal="true"></div>
 <script>
 const KEY='ourdays-v1',CATS=['음악','영화','뮤지컬','드라마','책','카페','단어','인물','문장','기억'],WD='일월화수목금토';
-if(/iP(hone|ad)/.test(navigator.userAgent)){const m=document.querySelector('meta[name=viewport]');if(m)m.content+=',maximum-scale=1'}
 const pad=n=>String(n).padStart(2,'0'),day=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hm=(d=new Date())=>pad(d.getHours())+':'+pad(d.getMinutes());
 const dt=s=>new Date(s+'T12:00'),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return day(d)},uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -285,7 +289,7 @@ const save=()=>persist();
 const openDB=()=>new Promise(res=>{const give=v=>{clearTimeout(t);res(v)},t=setTimeout(()=>res([null,null]),3000);try{const r=indexedDB.open('ourdays-live',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>give([null,null]);
 r.onsuccess=()=>{const d=r.result,q=d.transaction('kv').objectStore('kv').get('state');q.onsuccess=()=>give([d,q.result]);q.onerror=()=>give([null,null])}}catch(e){give([null,null])}});
 const av=(i,c='')=>{const p=S.p[i];return`<span class="av ${c}" style="background-color:${p.c};${p.img?`background-image:url(${p.img})`:''}">${p.img?'':esc(p.n.slice(-1))}</span>`};
-const IC={cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1.5 4 3 4M17 6h3c0 3-1.5 4-3 4M12 14v5M8 20h8',siren:'M7 17v-5a5 5 0 0110 0v5zM5 17h14v4H5zM12 2.5v2M4.5 5.5L6 7M19.5 5.5L18 7',pin:'M12 2.500a5 5 0 015 5c0 3-3 6.500-5 9.500-2-3-5-6.500-5-9.500a5 5 0 015-5zM12 5.800a1.700 1.700 0 100 3.400 1.700 1.700 0 000-3.400zM8.500 16.500C5.200 17 3 18.100 3 19.300 3 20.800 7 22 12 22s9-1.200 9-2.700c0-1.200-2.200-2.300-5.500-2.800',bell:'M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4',cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7z',arch:'M4 5h16v4H4zM6 9v10h12V9M10 13h4',plus:'M12 5v14M5 12h14',pen:'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',x:'M6 6l12 12M18 6L6 18',save:'M12 4v11M7 10l5 5 5-5M5 20h14',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM10.5 3h3l.5 2.5 1.8.8 2.2-1.4 2.1 2.1-1.4 2.2.8 1.8 2.5.5v3l-2.5.5-.8 1.8 1.4 2.2-2.1 2.1-2.2-1.4-1.8.8-.5 2.5h-3l-.5-2.5-1.8-.8-2.2 1.4-2.1-2.1 1.4-2.2-.8-1.8L2 14.500v-3L4.500 11l.8-1.8L3.900 7 6 4.900l2.200 1.400 1.8-.8z'};
+const IC={cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1.5 4 3 4M17 6h3c0 3-1.5 4-3 4M12 14v5M8 20h8',siren:'M7 17v-5a5 5 0 0110 0v5zM5 17h14v4H5zM12 2.5v2M4.5 5.5L6 7M19.5 5.5L18 7',pin:'M12 2.500a5 5 0 015 5c0 3-3 6.500-5 9.500-2-3-5-6.500-5-9.500a5 5 0 015-5zM12 5.800a1.700 1.700 0 100 3.400 1.700 1.700 0 000-3.400zM8.500 16.500C5.200 17 3 18.100 3 19.300 3 20.800 7 22 12 22s9-1.200 9-2.700c0-1.200-2.200-2.300-5.500-2.800',bell:'M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4',cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7z',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3',unlock:'M6 11h12v9H6zM8.500 11V7.500a3.500 3.500 0 016.800-1.200',arch:'M4 5h16v4H4zM6 9v10h12V9M10 13h4',plus:'M12 5v14M5 12h14',pen:'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',x:'M6 6l12 12M18 6L6 18',save:'M12 4v11M7 10l5 5 5-5M5 20h14',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM10.5 3h3l.5 2.5 1.8.8 2.2-1.4 2.1 2.1-1.4 2.2.8 1.8 2.5.5v3l-2.5.5-.8 1.8 1.4 2.2-2.1 2.1-2.2-1.4-1.8.8-.5 2.5h-3l-.5-2.5-1.8-.8-2.2 1.4-2.1-2.1 1.4-2.2-.8-1.8L2 14.500v-3L4.500 11l.8-1.8L3.900 7 6 4.900l2.200 1.400 1.8-.8z'};
 const penI=()=>`<svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.pen}"/></svg>`;
 const ib=(i,label,attr,c='')=>`<button type="button" class="ib ${c}" aria-label="${label}" title="${label}" ${attr}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[i]}"/></svg></button>`;
 const hd=(t,btn='')=>`<div class="h2r"><h2>${t}</h2>${btn}</div>`;
@@ -365,7 +369,7 @@ const drag_=(k,id,html)=>`<div class="drag" data-k="${k}" data-tid="${id}">${htm
 const idsIn=(box,k)=>[...box.querySelectorAll(':scope>.drag')].filter(n=>!n.classList.contains('ghost')&&(n.dataset.k||'todo')===k).map(n=>n.dataset.tid);
 /* put the visible ids in their new order inside the whole group, then number the group */
 function renumber(group,ids){const queue=ids.map(id=>group.find(x=>x.id===id)).filter(Boolean);group.map(x=>ids.includes(x.id)?queue.shift():x).forEach((x,i)=>x.ord=i)}
-function reorder(k,ids){const by=(a,b)=>(tmOf(a)||'99').localeCompare(tmOf(b)||'99');
+function reorder(k,ids){if(k==='dyt')return dyOrder(ids);const by=(a,b)=>(tmOf(a)||'99').localeCompare(tmOf(b)||'99');
 if(k==='todo'){const f=S.todos.find(t=>t.id===ids[0]);if(f)renumber(S.todos.filter(t=>t.w===0&&(t.r==='daily')===(f.r==='daily')).sort(by).sort(byOrd),ids)}
 if(k==='goal'){const f=S.goals.find(g=>g.id===ids[0]);if(f)renumber(S.goals.filter(g=>g.w===0&&(g.p||'')===(f.p||'')).sort(byOrd),ids)}
 if(k==='vow')renumber(S.vows.filter(v=>v.w===0).sort(byOrd),ids);
@@ -888,7 +892,9 @@ pop(esc(c.n)+' 벌금',`<div class="sub">1회 ${won(c.fine)} · 지각이나 미
 const memories=y=>S.ev.filter(e=>!e.pv&&e.who.length>1&&!e.mv&&e.d.startsWith(y+'-')&&(e.done||e.d<T)).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
 function memView(){const l=memories(yr);let mo='';return`<div class="head"><button data-a="yr" data-i="-1" aria-label="이전 해">‹</button><h1 style="text-align:center">${yr}년</h1><button data-a="yr" data-i="1" aria-label="다음 해">›</button></div>
 ${hd('📦 우리가 함께한 일정 '+l.length,ib('save','함께한 추억 저장','data-a="memsave"'))}${l.map(e=>{const h=e.d.slice(0,7)!==mo?`<h2>${+e.d.slice(5,7)}월</h2>`:'';mo=e.d.slice(0,7);return h+`<button class="card mem" data-a="memo" data-id="${e.id}">${e.src?`<img src="${e.src}" alt="${esc(e.n)} 사진">`:''}<b>${esc(e.n)}</b><span class="sub">${md_(e.d)} · ${e.who.map(i=>esc(S.p[i].n)).join(', ')}</span></button>`}).join('')||'<div class="sub">둘 이상이 함께한 일정이 여기에 쌓여요</div>'}`}
-const photoBtn=(id,label,cap,c='')=>`<label class="btn wide ${c}">${label}<input type="file" accept="image/*" ${cap?'capture="environment"':''} data-up="memory" data-id="${id}"></label>`;
+/* every photo in the app is chosen through this one field. Without "capture" the phone shows its own menu: library, camera, files */
+const photoIn=(up,attr='')=>`<input type="file" accept="image/*" data-up="${up}" ${attr}>`;
+const photoBtn=(id,label,c='')=>`<label class="btn wide ${c}">${label}${photoIn('memory',`data-id="${id}"`)}</label>`;
 async function memPaint(y){const W=1080,cv_=document.createElement('canvas'),x=cv_.getContext('2d'),font=(n,b)=>`${b?'bold ':''}${n}px -apple-system, "Apple SD Gothic Neo", sans-serif`,l=memories(y).slice().reverse(),rowH=e=>e.src?300:110,h=Math.max(1350,300+l.reduce((a,e)=>a+rowH(e),0)),f=Math.min(1,14000/h);
 cv_.width=Math.round(W*f);cv_.height=Math.round(h*f);x.scale(f,f);x.fillStyle='#fff';x.fillRect(0,0,W,h);x.fillStyle='#151515';x.font=font(64,1);x.fillText(y+'년',80,140);x.font=font(36);x.fillText(`우리가 함께한 추억 ${l.length}`,80,200);let py=260;
 for(const e of l){x.strokeStyle='#ddd';x.beginPath();x.moveTo(70,py);x.lineTo(W-70,py);x.stroke();const im=e.src&&await loadImg(e.src);let px=80;if(im){const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,80,py+20,260,260);px=370}
@@ -989,11 +995,11 @@ return`<div class="tnav dyh"><button type="button" data-a="${month?'dymon':'dymo
 function diaryView(){const d=dyD>T?T:dyD,r=dyRows(d);
 const part=(t,l,keys)=>l.length?`<div class="dyt"><h2>${t}</h2>${keys?`<span class="dyg">${keys.map(k=>`<span>${DYS[k][0]} ${DYS[k][1]}</span>`).join('')}</span>`:''}</div>${l.join('')}`:'';
 const moved=l=>l.some(x=>x.st==='move')?['move']:[];
-const body=part('일정',r.ev)+part('오늘의 실천',r.acts.map(x=>dyLine(x.st,x.n,x.extra,x.attr)),['done','half','open','miss','pass',...moved(r.acts)])+part('오늘의 할 일',r.todos.map(x=>dyLine(x.st,x.n,x.extra,x.attr)),['done','open','miss','move'])+part('오늘의 발견',r.finds)+dyText(d);
-return top_('다이어리',`<button type="button" class="txt dynow" data-a="dyday" data-d="${T}" ${d===T&&(!dyCal||dyCal===T.slice(0,7))?'disabled':''}>오늘</button>`+ib('pen',dyWritten(d)?'일기 고치기':'일기 쓰기',`data-a="dypen" data-d="${d}"`),'')+dyHead(d)+(body?`<div class="dy">${body}</div>`:'<div class="sub dy0">이 날은 모인 기록이 없어요</div>')}
+const body=part('일정',r.ev)+part('오늘의 실천',r.acts.map(x=>dyLine(x.st,x.n,x.extra,x.attr)),['done','half','open','miss','pass',...moved(r.acts)])+part('오늘의 할 일',r.todos.map(x=>dyLine(x.st,x.n,x.extra,x.attr)),['done','open','miss','move'])+part('오늘의 발견',r.finds);
+return top_('다이어리',`<button type="button" class="txt dynow" data-a="dyday" data-d="${T}" ${d===T&&(!dyCal||dyCal===T.slice(0,7))?'disabled':''}>오늘</button>`,'')+dyHead(d)+`<div class="dy">${body||'<div class="sub dy0">이 날은 모인 기록이 없어요</div>'}${dyText(d)}</div>`}
 const V={
 홈(){const st=S.stories.filter(s=>Date.now()-s.at<864e5),today=sortEv(S.ev.filter(e=>e.d===T&&visible(e)&&evIn(e,hf)));
-return`<div class="people"><label class="camtile" aria-label="스토리 올리기"><span class="av l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.cam}"/></svg></span><br>올리기<input type="file" accept="image/*" capture="environment" data-up="story"></label>${S.p.map((p,i)=>{const has=st.some(s=>s.w===i);const ring=has?(of(i).every(isSeen)?'old':'new'):'';return`<button data-a="story" data-i="${i}" class="${ring?'has':''}"><span class="ring ${ring}">${av(i,'l')}</span><br>${nm(i)}</button>`}).join('')}</div>
+return`<div class="people"><label class="camtile" aria-label="스토리 올리기"><span class="av l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.cam}"/></svg></span><br>올리기${photoIn('story')}</label>${S.p.map((p,i)=>{const has=st.some(s=>s.w===i);const ring=has?(of(i).every(isSeen)?'old':'new'):'';return`<button data-a="story" data-i="${i}" class="${ring?'has':''}"><span class="ring ${ring}">${av(i,'l')}</span><br>${nm(i)}</button>`}).join('')}</div>
 ${hd('지금 뭐해',ib('plus','내 상태 추가','data-a="status"'))}${S.p.map(nowRow).join('')}${trNews()}${qaNews()}${gardenHome()}
 ${hd('오늘의 일정',ib('plus','일정 추가',`data-a="ev" data-d="${T}"`))}${togBar('hf',hf)}${today.map(evRow).join('')||'<div class="sub">아직 일정이 없어요</div>'}
 ${hd('오늘 할 일',ib('plus','할 일 추가','data-a="todo" data-r="once"'))}${people('tf',i=>i===tf).replace('class="people"','class="people mini"')}${todayList()}`},
@@ -1007,7 +1013,7 @@ ${hd('오늘 일정',ib('plus','오늘 일정 추가',`data-a="ev" data-d="${T}"
 챌린지(){const l=S.ch.filter(c=>!c.arc&&evIn(c,cf));return top_('챌린지',ib('arch','보관한 챌린지 보기','data-a="arcs" data-k="ch"')+ib('plus','챌린지 추가','data-a="ch"'),togBar('cf',cf))+`
 ${l.map(c=>{const rs=c.who.map(i=>crate(c,i)),top=Math.max(...rs),my=c.who.includes(0),w=(c.log[0]||{})[T],open=T>=c.s&&T<=c.e;const pics=c.who.filter(i=>c.log[i]?.[T]?.src).sort((a,b)=>c.log[a][T].t.localeCompare(c.log[b][T].t));
 const can=!c.arc&&my&&open&&!(ck(c)==='days'&&!w&&!(c.days||[]).includes(dt(T).getDay()));
-return`<div class="card"><div class="row"><b class="grow">${esc(c.n)}</b>${can&&c.photo===0&&(!w||!w.src)?`<button class="ib ${w?'on':''}" data-a="${w?'unproof':'proof0'}" data-id="${c.id}" aria-label="${w?'인증 취소':'사진 없이 인증'}" title="${w?'인증 취소':'사진 없이 인증'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>`:''}${can?`<label class="ib" title="${w?'다시 찍기':'사진 인증'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.cam}"/></svg><input type="file" accept="image/*" capture="environment" data-up="proof" data-id="${c.id}" aria-label="${w?'인증 사진 다시 찍기':'사진으로 인증'}"></label>`:''}${my?ib('pen','챌린지 수정',`data-a="ch" data-id="${c.id}"`):''}</div><div class="sub">${ckind(c)} · ${c.s} ~ ${c.e} ${c.to?` · 인증 ${c.from}–${c.to}`:''}${c.photo===0?' · 사진 선택':''}</div>
+return`<div class="card"><div class="row"><b class="grow">${esc(c.n)}</b>${can&&c.photo===0&&(!w||!w.src)?`<button class="ib ${w?'on':''}" data-a="${w?'unproof':'proof0'}" data-id="${c.id}" aria-label="${w?'인증 취소':'사진 없이 인증'}" title="${w?'인증 취소':'사진 없이 인증'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>`:''}${can?`<label class="ib" title="${w?'사진 바꾸기':'사진 인증'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.cam}"/></svg>${photoIn('proof',`data-id="${c.id}" aria-label="${w?'인증 사진 바꾸기':'사진으로 인증'}"`)}</label>`:''}${my?ib('pen','챌린지 수정',`data-a="ch" data-id="${c.id}"`):''}</div><div class="sub">${ckind(c)} · ${c.s} ~ ${c.e} ${c.to?` · 인증 ${c.from}–${c.to}`:''}${c.photo===0?' · 사진 선택':''}</div>
 ${c.who.map((i,k)=>`<div class="row">${av(i)}<div class="grow">${nm(i)} ${top&&rs[k]===top?'👑':''} <b>${rs[k]}%</b>${bar(rs[k])}<div class="sub">${ck(c)==='total'?`${cstat(c,i).got} / ${c.m}회`:periods(cper(c)).map(p=>{const x=cstat(c,i,p),t=`${p.l} ${x.got}/${x.need}`;return p.k===cur(cper(c)).k?`<b>${t}</b>`:t}).join(' · ')}</div></div><span class="sub">${c.log[i]?.[T]?(okOf(c,T,c.log[i][T])?'✅':'⏰ 지각'):!c.arc&&T>=c.s&&T<=c.e&&c.to&&shut(c,T)&&(ck(c)==='daily'||ck(c)==='days'&&(c.days||[]).includes(dt(T).getDay()))?'⏰ 지각':''}</span></div>`).join('')}
 ${c.fine?`<button class="wide fine" data-a="fine" data-id="${c.id}">💸 이번 달 벌금 ${won(c.who.reduce((a,i)=>a+fineIn(c,i,T.slice(0,7)),0)*c.fine)}</button>`:''}
 ${pics.length?`<div class="proofs">${pics.map(i=>`<figure data-a="shot" data-id="${c.id}" data-i="${i}"><img src="${c.log[i][T].src}" alt="${esc(S.p[i].n)} 인증 사진"><figcaption>${nm(i)}<br>${c.log[i][T].t}</figcaption></figure>`).join('')}</div>`:''}
@@ -1137,6 +1143,36 @@ function publishQ3(){if(!S||typeof ready!=='undefined'&&!ready)return;const l=q3
 function draw(){if(dragging)return;publishQ3();publishQA();publishGarden();try{sessionStorage.setItem('od-tab',tab)}catch(e){}$('m').innerHTML=`<header class="bar_"><h1 class="grow"><button class="plain" data-a="brand" style="font:inherit" aria-label="앱 이름과 이모티콘 수정">${esc(S.title??'our days')} ${esc(S.icon??'☁️')}</button></h1>${ib('save','이 달 사진 저장',`data-a="export" data-k="${tab==='기록'?0:2}"`)}${ib('bell','알림함','data-a="feed"',unread()?'dot':'')}${ib('gear','프로필','data-a="prof"')}</header>`+(msg?`<div class="card" role="alert">${msg}</div>`:'')+V[tab]();msg='';$('n').innerHTML=Object.keys(V).map((k,i)=>`<button data-a="tab" data-k="${k}" class="${k===tab?'on':''}">${`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M4 11l8-7 8 7v9H4z','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 2 5 4 5M16 6h4c0 3-2 5-4 5M12 13v4M8 20h8','M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z','M12 6c-2-1.500-5-2-8-1.500v14c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.500-6 0-8 1.500zM12 6v14','M5 4h13v16H5zM9 4v16'][i]}"/></svg>`}${k==='기록'?'아카이브':k}</button>`).join('')}
 const done=()=>{save();draw()};
 const sheet=(title,body,extra='')=>{$('sh').innerHTML=`<div><div class="sh-h"><button type="button" class="pill" data-a="close" aria-label="닫기">닫기</button><b>${title}</b><span class="sh-a">${extra}</span></div>${body}</div>`;$('sh').hidden=false;enhance($('sh'))};
+/* ===== on-screen keyboard, one place for the whole app =====
+   On a phone the keyboard is taken to be up for as long as a text box has the cursor; moving between boxes never counts as closing.
+   It counts as closed when the cursor leaves every box, or when the visible area grew back and stayed so. */
+let kbView=()=>({top:window.visualViewport?.offsetTop||0,h:window.visualViewport?.height||innerHeight});
+(()=>{const v=window.visualViewport,root=document.documentElement;if(!v)return;
+/* held: iOS can bring the keyboard back after another app while still reporting the full height. Until it reports again (or the
+   cursor leaves), the height measured before leaving is used. If the keyboard is in fact away, the sheet just has room under it */
+let held=0,kept=0,keptAt=0,left=false;const vh=()=>held||v.height;kbView=()=>({top:v.offsetTop,h:vh()});
+let up=false,y=null,off=0,poll=0,lost=0,wide=0,base=0,low=Infinity,grew=0,gone=false,last='';
+const phone=()=>matchMedia('(pointer:coarse)').matches,field=e=>!!e?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden]):not([type=date]):not([type=time]):not([type=button]),[contenteditable=true]')&&!e.readOnly,here=()=>field(document.activeElement);
+/* bring the box being typed in into the visible part of its own sheet; the page behind is left alone */
+const reveal=()=>{const e=document.activeElement,box=e?.closest?.('.sbody,#sh>div:not(.st),#pop>div');if(!up||!box||!field(e))return;const r=(e.closest('.dyf,label.f')||e).getBoundingClientRect(),b=box.getBoundingClientRect(),top=b.top+(box.querySelector(':scope>.sh-h')?.offsetHeight||0)+6,lowest=Math.min(b.bottom,v.offsetTop+vh())-10;
+if(r.height>lowest-top){const c=e.getBoundingClientRect();if(c.top>lowest-40||c.bottom<top+40)box.scrollTop+=c.top-top}else if(r.bottom>lowest)box.scrollTop+=r.bottom-lowest;else if(r.top<top)box.scrollTop-=top-r.top};
+/* the story screens have their own layout; they listen to the same state instead of guessing again */
+const tell=()=>document.dispatchEvent(new Event('kb'));
+const set=on=>{if(on){const now=v.offsetTop+'|'+vh();if(now!==last){last=now;root.style.setProperty('--kt',v.offsetTop+'px');root.style.setProperty('--kh',vh()+'px');if(on===up)tell()}}
+if(!on)held=0;if(on===up)return;up=on;root.classList.toggle('kbd',on);if(!on){last='';if(y!==null){if(Math.abs(scrollY-y)>1)scrollTo(0,y);y=null}}tell()};
+const fit=look=>{if(document.hidden)return;const w=root.clientWidth,h=v.height*v.scale;if(w!==wide){wide=w;held=kept=0;base=0;low=Infinity;grew=0}base=Math.max(base,h,root.clientHeight);if(!here()){if(up)set(true);return}/* on its way out: follow it down */
+const small=base-h>120,was=last;if(small){held=0;kept=v.height;keptAt=Date.now();low=Math.min(low,h);grew=0;gone=false}else if(low<Infinity&&h-low>120){grew=grew||Date.now();if(Date.now()-grew>450){gone=true;low=Infinity;grew=0}}
+set(!gone&&(phone()||small));if(look||last!==was)reveal()};
+const watch=()=>{lost=0;if(!poll)poll=setInterval(()=>{if(document.hidden)return;if(here()){lost=0;fit()}else if(!off&&++lost>1){clearInterval(poll);poll=0;gone=false;low=Infinity;kept=0;left=false;set(false)}},250)};
+document.addEventListener('focusin',e=>{if(!field(e.target))return;clearTimeout(off);off=0;if(!up){gone=false;if(e.target.closest('#sh,#pop')&&y===null)y=scrollY}watch();fit();setTimeout(()=>fit(1),60)});
+document.addEventListener('focusout',()=>{clearTimeout(off);off=setTimeout(()=>{off=0;if(document.hidden||here())return;clearInterval(poll);poll=0;gone=false;low=Infinity;kept=0;left=false;set(false)},300)});
+v.addEventListener('resize',()=>fit(1));v.addEventListener('scroll',()=>fit());
+/* back from another app: what was measured before is not trusted; look again until things have settled */
+const away=()=>{left=left||here()&&Date.now()-keptAt<3000};
+const back=()=>{if(document.hidden)return;if(!here()){left=false;return}gone=false;grew=0;low=Infinity;last='';watch();for(const t of[0,120,350,700,1200])setTimeout(()=>fit(1),t);
+const was=left;left=false;setTimeout(()=>{if(!here()||base-v.height*v.scale>120)return;if(was&&kept&&document.activeElement.closest('#sh,#pop')){held=kept;fit(1)}},450);
+setTimeout(()=>{if(!held&&here()&&base-v.height*v.scale<=120){gone=true;fit()}},1700)};
+document.addEventListener('visibilitychange',()=>document.hidden?away():back());addEventListener('pagehide',away);addEventListener('blur',away);addEventListener('pageshow',back);addEventListener('focus',back);fit()})();
 /* a window with its own tabs keeps one height; only the part under the tabs scrolls */
 function tallSheet(title,tabs,body,extra=''){const key=title+tabs,old=$('sh').hidden?null:$('sh').querySelector('.sbody'),top=old&&old.dataset.k===key?old.scrollTop:0;sheet(title,tabs+`<div class="sbody">${body}</div>`,extra);$('sh').firstElementChild.classList.add('tall');const b=$('sh').querySelector('.sbody');b.dataset.k=key;b.scrollTop=top}
 /* move the save button into the header and swap native date fields for our own calendar */
@@ -1236,29 +1272,39 @@ if(kind==='routine'){if(x.rep==='days'&&!(x.day||[]).length)out.push('요일을 
 if(kind==='ev'&&!(x.who||[]).length)out.push('함께하는 사람을 골라주세요');
 if(kind==='goal'){if(!x.p||x.p!=='__new'&&!S.vows.some(q=>q.w===0&&q.id===x.p))out.push('어떤 목표의 실천인지 골라주세요');if(x.k==='days'&&!(x.day||[]).length)out.push('요일을 골라주세요');if(x.e&&x.e<x.s)out.push('종료일이 시작일보다 빨라요')}
 return out}
-function bulkRows(f){const v=bpVals(f),kind=bpKind(f,v),{items}=bulkParse(f.dataset.f==='vow'?v.subs:v.n,kind,T),st=f._edits||(f._edits={});
+function bulkRows(f){const v={...f._base,...bpVals(f)},kind=bpKind(f,v),{items}=bulkParse(f.dataset.f==='vow'?v.subs:v.n,kind,T),st=f._edits||(f._edits={});
 const base=kind==='goal'?goalBase(v,f):v;
 const rows=items.map(it=>{const o=st[it.key]||(st[it.key]={e:{},ok:{}}),x={...base,...bpParsed(kind,it),...o.e};delete x.subs;if(kind!=='goal'&&kind!=='bucket')x.subs=o.e.subs??v.subs??'';
 if(kind==='ev'&&!x.who)x.who=[];if(kind==='routine'&&!x.day)x.day=[];
 const asked=it.issues.filter(i=>!(BP_FIELD[kind][i.f]||[i.f]).some(n=>o.ok[n])),issues=[...asked,...bpInvalid(kind,x).map(msg=>({f:'form',msg}))];
 return{it,o,x,asked,issues}});
 return{kind,v,rows,parsed:items}}
-function bpSummary(kind,x,asked){const q=f=>asked.some(i=>i.f===f),days=l=>(l||[]).map(d=>WD[d]).join('·');let a=[];
+function bpSummary(kind,x,asked,pv=0){const q=f=>asked.some(i=>i.f===f),days=l=>(l||[]).map(d=>WD[d]).join('·');let a=[];
 if(kind==='todo')a=[q('d')?'날짜 확인':x.dated?bulkWhen(x.d||T):'날짜 없음',+x.urg?'급해':''];
 if(kind==='ev')a=[q('d')?'날짜 확인':bulkWhen(x.d),q('t')?'시간 확인':x.t||'종일',(x.who||[]).length>1?x.who.map(i=>S.p[i].n).join(', '):''];
 if(kind==='routine')a=[q('days')?'요일 확인':x.rep==='days'?days(x.day):'매일',q('t')?'시간 확인':x.tm,x.d&&x.d!==T?bulkWhen(x.d)+'부터':'',x.e?bulkWhen(x.e)+'까지':'',String(x.subs||'').trim()?'하위 '+String(x.subs).split('\n').filter(s=>s.trim()).length+'개':''];
 if(kind==='goal')a=[q('k')?'방식 확인':{daily:'매일',week:`주 ${x.m}회 이상`,days:days(x.day),total:`총 ${x.m}회`,num:`하루 ${x.tar}${x.unit||''}`}[x.k],x.e?bulkWhen(x.e)+'까지':''];
 if(kind==='bucket')a=[x.m];
-return[...a,+x.pv?'나만 보기':''].filter(Boolean).join(' · ')}
-function bpDraw(f){let p=f.querySelector('.bp');if(!p){p=document.createElement('div');p.className='bp';f.append(p);bpWire(f,p)}
-const B=bulkRows(f),live=B.rows.filter(r=>!r.o.x);
-p.innerHTML=`<b>저장하기 전에 확인해주세요</b><div class="sub">고치려면 항목을 누르세요</div>`+B.rows.map((r,i)=>`<button type="button" class="bp-r${r.o.x?' out':''}" data-i="${i}"><span>${esc(r.x.n||r.it.raw)}</span><span class="bp-s">${r.o.x?'등록 제외':esc(bpSummary(B.kind,r.x,r.asked))}</span>${!r.o.x&&r.issues.length?`<span class="bp-w">⚠️ ${esc(r.issues[0].msg)}</span>`:''}</button>`).join('')+'<div class="bp-m" role="alert"></div>';
-const btn=document.querySelector(`#sh button[form="${f.id}"]`);if(btn)btn.textContent=`${live.length}개 저장`}
-function bpWire(f,p){p.addEventListener('click',e=>{const b=e.target.closest('.bp-r');if(b){e.preventDefault();bpOpen(f,+b.dataset.i)}});
-const outer=e=>{if(!p.contains(e.target))bpDraw(f)};f.addEventListener('input',outer);f.addEventListener('change',outer);
-f.addEventListener('click',e=>{if(!p.contains(e.target)&&e.target.closest('label'))setTimeout(()=>bpDraw(f))})}
+return[...a,(+x.pv||0)===pv?'':+x.pv?'나만 보기':'친구들과 공유'].filter(Boolean).join(' · ')}
+/* 1st window: only the titles. Everything the ordinary form would have offered stays at its ordinary default and can be set per item later */
+function bpFirst(title,k,body){const t=document.createElement('div');t.innerHTML=form(k,'',body);const full=t.querySelector('form'),base=bpVals(full);delete base.n;
+sheet(title,form(k,'',full.querySelector('textarea[name=n]').closest('label').outerHTML));const p=$('sh').firstElementChild,f=p.querySelector('form');p.classList.add('bpfirst');f._base=base;p.querySelector('.sh-a button').textContent='다음';f.elements.n.focus()}
+/* 2nd window: a screen of its own with what is about to be added. The first window waits behind it, untouched */
+const bpCommon=(f,v)=>{const s=f.elements.pv;if(s)s.value=v;else(f._base=f._base||{}).pv=v};
+function bpConfirm(f,c){document.activeElement?.blur();const host=$('sh'),main=host.firstElementChild,top=main.scrollTop,el=document.createElement('div');el.className='bpok';
+el.innerHTML='<div class="sh-h"><button type="button" class="pill" data-bp="cancel">취소</button><b>이렇게 추가할까요?</b><span class="sh-a"><button type="button" class="pill dark" data-bp="save">저장</button></span></div><div class="bp"></div>';
+const say=m=>{const x=el.querySelector('.bp-m');x.textContent=m;if(m)x.scrollIntoView({block:'nearest'})};
+const list=()=>{const B=bulkRows(f),live=B.rows.filter(r=>!r.o.x),out=B.rows.length-live.length,pv=+B.v.pv||0;
+el.querySelector('.bp').innerHTML=`<div class="bp-h"><span>${live.length}개</span>${B.kind==='bucket'||c.k==='vow'&&c.id?'':`<label>공개 범위 <select data-bpv aria-label="공통 공개 범위"><option value="0">친구들과 공유</option><option value="1" ${pv?'selected':''}>나만 보기</option></select></label>`}</div><div class="bp-l">${B.rows.map((r,i)=>r.o.x?'':`<button type="button" class="bp-r" data-i="${i}"><span>${esc(r.x.n||r.it.raw)}</span><span class="bp-s">${esc(bpSummary(B.kind,r.x,r.asked,pv))}</span>${r.issues.length?`<span class="bp-w">⚠️ ${esc(r.issues[0].msg)}</span>`:''}</button>`).join('')}</div><div class="bp-m" role="alert"></div>${out?`<button type="button" class="txt" data-bp="undo">제외한 ${out}개 되돌리기</button>`:''}`;
+el.querySelector('[data-bp=save]').disabled=!live.length;if(!live.length)say('저장할 항목이 없어요')};
+el.addEventListener('change',e=>{if(e.target.matches('[data-bpv]')){bpCommon(f,e.target.value);list()}});
+el.addEventListener('click',e=>{const r=e.target.closest('.bp-r'),b=e.target.closest('[data-bp]');if(r)return bpOpen(f,+r.dataset.i,list);if(!b)return;const a=b.dataset.bp;
+if(a==='cancel'){host.replaceChildren(main);main.scrollTop=top;if(f._base)f.elements.n?.focus();return}
+if(a==='undo'){bulkRows(f).rows.forEach(r=>r.o.x=false);return list()}
+if(a==='save')bpCommit(f,c,say,i=>el.querySelector(`.bp-r[data-i="${i}"]`)?.scrollIntoView({block:'center'}))});
+list();host.replaceChildren(el);el.scrollTop=0}
 /* the item window: the main window is set aside untouched and put back as it was */
-function bpOpen(f,i){const{kind,rows,v}=bulkRows(f),r=rows[i];if(!r)return;const x=r.x,host=$('sh'),main=host.firstElementChild,top=[host.scrollTop,main.scrollTop];
+function bpOpen(f,i,redraw){const{kind,rows,v}=bulkRows(f),r=rows[i];if(!r)return;const x=r.x,host=$('sh'),main=host.firstElementChild,top=[host.scrollTop,main.scrollTop];
 const nv=f.dataset.f==='vow'&&!f.dataset.id?String(v.n||'').trim()||'이름 없음':'';
 const body=kind==='todo'?todoBody({id:1},{n:x.n,urg:+x.urg||0,d:x.dated?x.d||T:'',pv:+x.pv},false)
 :kind==='routine'?todoBody({id:1},{n:x.n,d:x.d||T,e:x.e||'',days:x.rep==='days'?x.day.map(Number):[],tm:x.tm||'',al:x.al?1:0,showdt:x.showdt?1:0,subs:String(x.subs||'').split('\n').filter(s=>s.trim()).map(n=>({n})),pv:+x.pv},true)
@@ -1268,13 +1314,13 @@ const body=kind==='todo'?todoBody({id:1},{n:x.n,urg:+x.urg||0,d:x.dated?x.d||T:'
 const chips=a=>a.pick?[...a.pick.map((t,k)=>[t,`${k?'오후':'오전'} ${+t.slice(0,2)%12||12}:${t.slice(3)}`]),['',kind==='ev'?'종일':'시간 없이']]:a.f==='t'?[['',kind==='ev'?'종일':'시간 없이']]:a.f==='d'?[[x.d||T,bulkWhen(x.d||T)+'로']]:a.f==='days'?[['','매일']]:[['','이대로 저장']];
 const warn=r.asked.map(a=>`<div class="bp-i">⚠️ ${esc(a.msg)}<span class="sub">입력: ${esc(r.it.raw)}</span><div>${chips(a).map(([val,l])=>`<button type="button" data-bp="fix" data-f="${a.f}" data-v="${val}">${l}</button>`).join('')}</div></div>`).join('');
 const sub=document.createElement('div');sub.className='bpsub';
-sub.innerHTML=`<div class="sh-h"><button type="button" class="pill" data-bp="cancel">취소</button><b>항목 수정</b><span class="sh-a"></span></div>${warn}<form data-f="bpitem" data-id="" id="bpf">${body}<div class="sub" id="err" aria-live="polite"></div><button class="pri wide">저장</button><button type="button" class="wide" data-bp="out">${r.o.x?'다시 넣기':'등록 제외'}</button></form>`;
+sub.innerHTML=`<div class="sh-h"><button type="button" class="pill" data-bp="cancel">취소</button><b>항목 수정</b><span class="sh-a"></span></div>${warn}<form data-f="bpitem" data-id="" id="bpf">${body}<div class="sub" id="err" aria-live="polite"></div><button class="pri wide">저장</button><button type="button" class="wide danger bp-out" data-bp="out">등록 제외</button></form>`;
 host.replaceChildren(sub);enhance(sub);if(kind==='goal')kinds();
 const form_=sub.querySelector('#bpf'),ok={};
-const back=()=>{host.replaceChildren(main);bpDraw(f);host.scrollTop=top[0];main.scrollTop=top[1]};
+const back=()=>{document.activeElement?.blur();host.replaceChildren(main);redraw();host.scrollTop=top[0];main.scrollTop=top[1]};
 form_._ctx={f,r,kind,ok,back,start:bpVals(form_)};
 sub.addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;e.preventDefault();const a=b.dataset.bp;
-if(a==='cancel')return back();if(a==='out'){r.o.x=!r.o.x;return back()}
+if(a==='cancel')return back();if(a==='out'){r.o.x=true;return back()}
 const fld=b.dataset.f,val=b.dataset.v,names=BP_FIELD[kind][fld]||[fld];names.forEach(n=>ok[n]=1);
 const set=(n,value)=>{const el=form_.querySelector(`[name=${n}]`);if(!el)return;el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));const d=el.nextElementSibling;if(d?.classList.contains('dbtn'))d.textContent=value?dlabel(value):'선택 안 함'};
 if(fld==='t')set(kind==='ev'?'t':'tm',val);if(fld==='d'){set('d',val);const c=form_.querySelector('[name=dated]');if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}}if(fld==='days')set('rep','all');
@@ -1299,25 +1345,25 @@ if(kind==='ev'){const who=x.who.map(Number);return{n,d:x.d,t:x.t||'',memo:x.memo
 if(kind==='goal'){const o={n,p:x.p,k:x.k,m:Math.max(1,+x.m||1),days:(x.day||[]).map(Number),s:x.s||T,e:x.e||'',pv,w:0,log:[],base:0,link:x.k==='total'?x.link||'':'',mode:x.mode||'m'};if(x.k==='num'){o.tar=+x.tar||8;o.unit=x.unit||'';o.vals={}}return o}
 return{v:0,d:'',n,m:x.m||'',w:+x.w}}
 /* returns false when the ordinary single-item path should carry on unchanged */
-function bulkSave(f,fd,v,k,id,err){if(f._saved)return true;const B=bulkRows(f),{kind,rows,parsed}=B,open=!!f.querySelector('.bp'),vow=k==='vow';
-const ask=parsed.some(i=>i.hit||i.issues.length)||parsed.length>1&&(kind==='routine'||kind==='goal');
-if(vow&&!open&&!ask)return false;
+function bulkSave(f,fd,v,k,id,err){if(f._saved)return true;const{kind,rows,parsed}=bulkRows(f),vow=k==='vow',c={v,k,id};
+const ask=!!f._base||parsed.some(i=>i.hit||i.issues.length)||parsed.length>1&&(kind==='routine'||kind==='goal');
+if(vow&&!ask)return false;
 if(!rows.length){err('내용을 적어주세요');return true}err('');
-if(!open&&!ask&&parsed.length===1){v.n=parsed[0].n;fd.set('n',v.n);return false}
+if(!ask&&parsed.length===1){v.n=parsed[0].n;fd.set('n',v.n);return false}
 if(kind==='ev'&&!fd.getAll('who').length){err('함께하는 사람을 골라주세요');return true}
 if(kind==='goal'&&!vow&&!S.vows.some(q=>q.w===0&&q.id===v.p)){err('어떤 목표의 실천인지 골라주세요');return true}
-if(!open&&ask){bpDraw(f);f.querySelector('.bp').scrollIntoView({block:'nearest'});return true}
-const live=rows.filter(r=>!r.o.x),say=m=>{const x=f.querySelector('.bp-m')||f.querySelector('#err');x.textContent=m;x.scrollIntoView({block:'center'})};
-if(!live.length&&!vow){say('저장할 항목이 없어요');return true}
-const bad=live.filter(r=>r.issues.length);
-if(bad.length){if(!open){err(bad[0].issues[0].msg);return true}say(`⚠️ 표시된 ${bad.length}개를 먼저 확인해주세요`);f.querySelectorAll('.bp-r')[rows.indexOf(bad[0])].scrollIntoView({block:'center'});return true}
-if(kind==='routine'&&String(v.subs||'').trim()&&live.length>1&&live.some(r=>r.o.e.subs===undefined)){err('공통 하위 항목은 루틴이 하나일 때만 넣을 수 있어요. 항목을 눌러 따로 넣어주세요');f.querySelector('#err').scrollIntoView({block:'center'});return true}
+if(ask)bpConfirm(f,c);else bpCommit(f,c,err);return true}
+/* the only place where listed items become records: once per window, all or nothing */
+function bpCommit(f,{v,k,id},say,show=()=>{}){if(f._saved)return;const{kind,rows}=bulkRows(f),vow=k==='vow',live=rows.filter(r=>!r.o.x);say('');
+if(!live.length&&!vow)return say('저장할 항목이 없어요');
+const bad=live.filter(r=>r.issues.length);if(bad.length){say(`⚠️ 표시된 ${bad.length}개를 먼저 확인해주세요`);return show(rows.indexOf(bad[0]))}
+if(kind==='routine'&&String(v.subs||'').trim()&&live.length>1&&live.some(r=>r.o.e.subs===undefined))return say('공통 하위 항목은 루틴이 하나일 때만 넣을 수 있어요. 항목을 눌러 따로 넣어주세요');
 const out=live.map(r=>bpRecord(kind,r.x));
 const list=vow?'goals':k==='ev'?'ev':k==='bedit'?'bucket':k==='goal'?'goals':'todos',before=S[list].length,vows0=S.vows.map(q=>({...q})),sel0=sel,mon0=mon;
-f._saved=1;let vid='';try{if(vow){vid=id||uid();const q=S.vows.find(q=>q.id===vid),o={n:v.n,pv:+v.pv,w:0};q?Object.assign(q,o):S.vows.push({id:vid,...o})}
+f._saved=1;let vid='';try{if(vow){vid=id||uid();const q=S.vows.find(q=>q.id===vid),o={n:v.n,pv:id?+v.pv:+(f.elements.pv?.value??v.pv),w:0};q?Object.assign(q,o):S.vows.push({id:vid,...o})}
 out.forEach(o=>{if(o.p==='__new')o.p=vid;S[list].push({id:uid(),...o})});if(kind==='ev'){sel=out[0].d;mon=sel.slice(0,7)}done()}
-catch(x){S[list].length=before;S.vows=vows0;sel=sel0;mon=mon0;f._saved=0;say('저장하지 못했어요. 적은 내용은 그대로 있어요. 다시 눌러주세요.');return true}
-f.dataset.f='';close();bulkStatus(S[list].slice(before).map(o=>o.id),list==='goals'?[...new Set([vid,...out.map(o=>o.p)].filter(Boolean))]:[]);return true}
+catch(x){S[list].length=before;S.vows=vows0;sel=sel0;mon=mon0;f._saved=0;return say('저장하지 못했어요. 적은 내용은 그대로 있어요. 다시 눌러주세요.')}
+f.dataset.f='';close();bulkStatus(S[list].slice(before).map(o=>o.id),list==='goals'?[...new Set([vid,...out.map(o=>o.p)].filter(Boolean))]:[])}
 let draft={};
 const keepDraft=()=>{if($('th')){draft.th=$('th').value;draft.loc=$('loc').value}};
 /* renaming or removing a choice never touches what was already recorded: records keep their own text */
@@ -1325,7 +1371,7 @@ function optSheet(note=''){sheet('상태 편집',`<div class="grp">${S.opts.map(
 <form class="row" data-f="opt"><input name="n" placeholder="옵션 추가 (예: 🏃 운동 중)" required><button class="ib" aria-label="옵션 추가"><svg viewBox="0 0 24 24"><path d="${IC.plus}"/></svg></button></form><div class="sub" aria-live="polite">${note}</div><button type="button" class="wide" data-a="optdone">완료</button>`)}
 function statusSheet(){sheet('지금 내 상태',`<div class="opthd"><button type="button" class="addopt" data-a="optedit">편집</button></div><div class="chips">${S.opts.map((o,i)=>`<button data-a="opt" data-i="${i}" class="${o===draft.st?'on':''}">${esc(o)}</button>`).join('')}</div>
 <form data-f="status"><label class="f">현재 위치<select name="loc" id="loc">${['',...new Set(['집','회사','카페','헬스장','기타',...(draft.loc?[draft.loc]:[])])].map(o=>`<option value="${esc(o)}" ${o===(draft.loc||'')?'selected':''}>${esc(o)||'표시 안 함'}</option>`).join('')}</select></label>${inp('지금 드는 생각','th',draft.th,'text','maxlength="60" id="th"')}<button class="pri wide">저장</button></form>`)}
-function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button type="button" class="wide" data-a="dyset">다이어리 설정</button><button type="button" class="wide" id="acct">계정 · 비밀번호</button><button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 880ac6</div>`)}
+function profSheet(){const p=S.p[0];sheet('프로필',`<div class="row">${av(0)}<input data-name="0" value="${esc(p.n)}" aria-label="내 이름" maxlength="10"><label class="btn" style="flex:none">사진<input type="file" accept="image/*" data-up="face" data-i="0"></label></div>${swatch('col0',p.c,'data-color="0"')}${S.p.slice(1).map((q,i)=>`<div class="row">${av(i+1)}<span>${esc(q.n)}</span></div>`).join('')}<button type="button" class="wide" data-a="dyset">다이어리 설정</button><button type="button" class="wide" id="acct">계정 · 비밀번호</button><button class="wide" data-a="logout">로그아웃</button><div class="sub">버전 0eba85</div>`)}
 function catSheet(note=''){sheet('카테고리',`<div class="grp">${S.cats.map((c,i)=>`<button type="button" class="li" data-a="cedit" data-i="${i}" aria-label="${esc(c)} 수정"><span class="grow">${esc(c)}</span><span class="sub">${penI()}</span></button>`).join('')}</div><button type="button" class="grp li" data-a="cedit" data-i="-1">＋ 새 항목 추가</button><div class="sub" aria-live="polite">${note||'삭제해도 남긴 기록은 지워지지 않아요.'}</div>`)}
 let timer;
 const live=()=>S.stories.filter(s=>Date.now()-s.at<864e5),of=i=>live().filter(s=>s.w===i).sort((a,b)=>a.at-b.at);
@@ -1339,7 +1385,7 @@ $('sh').innerHTML=`<div class="st"><div><img src="${x.src}" alt="${esc(S.p[w].n)
 <form data-f="cm" data-id="" data-w="${w}" data-k="${k}" data-at="${x.at}"><input name="t" maxlength="100" placeholder="댓글 남기기" autocomplete="off" required><button>보내기</button></form></div></div></div>`;
 $('sh').hidden=false;fitStory();timer=setTimeout(()=>step(w,k,1),5000)}
 let stH=0;
-function fitStory(){const sh=$('sh'),c=sh.querySelector('.st:not(.compose)'),v=window.visualViewport;document.documentElement.classList.toggle('story',!!sh.querySelector('.st'));const typing=!!c&&!!document.activeElement?.closest?.('.st form');if(!typing||!stH)stH=innerHeight;sh.classList.toggle('typing',typing);sh.style.height=typing&&v?(v.pageTop+stH)+'px':'';if(!c||!v)return;c.classList.toggle('typing',typing);c.style.position=typing?'absolute':'';c.style.bottom=typing?'auto':'';c.style.top=typing?v.pageTop+'px':'';c.style.height=typing?stH+'px':'';c.querySelector('.foot').style.bottom=typing&&stH-v.height>80?(stH-v.height+8)+'px':''}
+function fitStory(){const sh=$('sh'),c=sh.querySelector('.st:not(.compose)'),v=window.visualViewport;document.documentElement.classList.toggle('story',!!sh.querySelector('.st'));const typing=!!c&&!!document.activeElement?.closest?.('.st form');if(!typing||!stH)stH=innerHeight;sh.classList.toggle('typing',typing);sh.style.height=typing&&v?(v.pageTop+stH)+'px':'';if(!c||!v)return;c.classList.toggle('typing',typing);c.style.position=typing?'absolute':'';c.style.bottom=typing?'auto':'';c.style.top=typing?v.pageTop+'px':'';c.style.height=typing?stH+'px':'';c.querySelector('.foot').style.bottom=typing&&stH-kbView().h>80?(stH-kbView().h+8)+'px':''}
 window.visualViewport?.addEventListener('resize',fitStory);window.visualViewport?.addEventListener('scroll',fitStory);
 {let at=null;const box=()=>$('sh').querySelector('.st:not(.compose)>div');
 document.addEventListener('touchstart',e=>{at=e.target.closest?.('.st:not(.compose)')&&!e.target.closest('input')?{x:e.touches[0].clientX,y:e.touches[0].clientY,dy:0}:null},{passive:true});
@@ -1427,7 +1473,7 @@ rview:d=>{const a=S.arc.find(a=>a.id===d.id);if(!a)return;pop(esc(a.n),`<div cla
 recedit:d=>{pclose();acts.rec(d)},
 picrm:d=>{draftPics.splice(+d.i,1);picList()},
 star:(d,b)=>{const box=b.parentElement,i=box.querySelector('input'),n=+i.value===+d.n?0:+d.n;i.value=n;box.querySelectorAll('button').forEach((x,k)=>x.textContent=k<n?'★':'☆')},
-evdone:d=>{const e=S.ev.find(e=>e.id===d.id);e.done=e.done?0:1;done();if(e.done&&e.who.length>1&&!e.pv&&!e.src)pop('사진 남길까요?',`<div class="memo">'${esc(e.n)}' 사진을 찍으면 함께한 추억에 같이 남아요.</div>${photoBtn(e.id,'📷 사진 찍기',1,'pri')}${photoBtn(e.id,'🖼 앨범에서 가져오기',0)}<button class="wide" data-a="pclose">괜찮아요</button>`)},
+evdone:d=>{const e=S.ev.find(e=>e.id===d.id);e.done=e.done?0:1;done();if(e.done&&e.who.length>1&&!e.pv&&!e.src)pop('사진 남길까요?',`<div class="memo">'${esc(e.n)}' 사진을 남기면 함께한 추억에 같이 남아요.</div>${photoBtn(e.id,'사진 추가','pri')}<button class="wide" data-a="pclose">괜찮아요</button>`)},
 act:d=>{const x=(d.k==='ev'?S.ev:S.todos).find(x=>x.id===d.id);
 const moved=d.k==='ev'?x.mv:x.r==='once'&&x.mv,goalTab=tab==='목표'&&d.k==='todo',rt=x.r==='daily',at=`data-k="${d.k}" data-id="${x.id}"`;
 const info=d.k==='ev'?`<div class="sub">${md_(x.d)} ${x.t||'종일'}${x.mv?' · 미룸 → '+md_(x.mv.slice(0,10)):''}</div>${x.memo?`<div class="memo">${esc(x.memo)}</div>`:''}${x.src?`<img class="full" src="${x.src}" alt="${esc(x.n)} 사진">`:''}<div class="sub">참여: ${x.who.map(nm).join(' ')}</div>`:'';
@@ -1457,15 +1503,15 @@ tsub:d=>{const t=S.todos.find(t=>t.id===d.id),q=d.d;t.slog=t.slog||{};const cur_
 track:d=>{trRO=false;trd='';trm=T.slice(0,7);trackSheet(d.k,d.id)},trm:d=>{const x=dt(trm+'-15');x.setMonth(x.getMonth()+ +d.i);trm=day(x).slice(0,7);trackSheet(d.k,d.id)},
 num:d=>{const g=S.goals.find(g=>g.id===d.id);sheet(esc(g.n),`<form data-f="num" data-id="${g.id}">${inp(`오늘 얼마나 했어요? (목표 ${g.tar}${esc(g.unit||'')})`,'v',g.vals?.[T]??'','number','min="0" step="any" inputmode="decimal"')}<button class="pri wide">저장</button></form>`)},
 yr:d=>{yr+=+d.i;arcSheet('ev')},
-memo:d=>{const e=S.ev.find(e=>e.id===d.id);pop(esc(e.n),`<div class="sub">${md_(e.d)} · ${e.who.map(i=>esc(S.p[i].n)).join(', ')}</div>${e.memo?`<div class="memo">${esc(e.memo)}</div>`:''}${e.src?`<img class="full" src="${e.src}" alt="${esc(e.n)} 사진">`:''}${photoBtn(e.id,e.src?'사진 바꾸기':'사진 추가',0)}<button class="wide" data-a="memedit" data-id="${e.id}">일정 수정</button>`)},
+memo:d=>{const e=S.ev.find(e=>e.id===d.id);pop(esc(e.n),`<div class="sub">${md_(e.d)} · ${e.who.map(i=>esc(S.p[i].n)).join(', ')}</div>${e.memo?`<div class="memo">${esc(e.memo)}</div>`:''}${e.src?`<img class="full" src="${e.src}" alt="${esc(e.n)} 사진">`:''}${photoBtn(e.id,e.src?'사진 바꾸기':'사진 추가')}<button class="wide" data-a="memedit" data-id="${e.id}">일정 수정</button>`)},
 memedit:d=>{pclose();acts.ev(d)},
 memsave:async()=>{cv=await memPaint(yr);fname=`ourdays-${yr}-memories`;savePop(false)},
 gomem:d=>{pclose();yr=+d.y;arcSheet('ev')},
 fine:d=>fineSheet(d.id),
-todo:d=>{const t=S.todos.find(t=>t.id===d.id)||{n:'',r:d.r||'once',d:T,pv:0};pclose();const rt=t.r==='daily';sheet(rt?(d.id?'루틴 수정':'새 루틴'):(d.id?'할 일 수정':'새 할 일'),form('todo',d.id,todoBody(d,t,rt),del('todos',d.id)))},
+todo:d=>{const t=S.todos.find(t=>t.id===d.id)||{n:'',r:d.r||'once',d:T,pv:0};pclose();const rt=t.r==='daily';if(!d.id&&!rt)return bpFirst('새 할 일','todo',todoBody(d,t,rt));sheet(rt?(d.id?'루틴 수정':'새 루틴'):(d.id?'할 일 수정':'새 할 일'),form('todo',d.id,todoBody(d,t,rt),del('todos',d.id)))},
 tcheck:d=>{const t=S.todos.find(t=>t.id===d.id);t.log=t.r==='once'?(t.log.length?[]:[T]):t.log.includes(T)?t.log.filter(x=>x!==T):[...t.log,T];if(t.subs?.length)(t.slog=t.slog||{})[T]=t.log.includes(T)?t.subs.map(x=>x.id):[];stamp(t);done()},
 scheck:d=>{const t=S.todos.find(t=>t.id===d.id);t.slog=t.slog||{};const cur_=t.log.includes(T)?t.subs.map(x=>x.id):t.slog[T]||[],n=cur_.includes(d.s)?cur_.filter(x=>x!==d.s):[...cur_,d.s];t.slog[T]=n;const all=t.subs.every(x=>n.includes(x.id));t.log=t.log.filter(x=>x!==T);if(all)t.log.push(T);stamp(t);done()},
-shot:d=>{const c=S.ch.find(c=>c.id===d.id),v=c.log[+d.i]?.[T];if(!v)return;pop(`${esc(S.p[+d.i].n)} · ${v.t}`,`<img class="full" src="${v.src}" alt="인증 사진">${+d.i===0?`<label class="btn wide">📷 다시 찍기<input type="file" accept="image/*" capture="environment" data-up="proof" data-id="${c.id}"></label><button class="wide" data-a="shotdel" data-id="${c.id}">삭제</button>`:''}`)},
+shot:d=>{const c=S.ch.find(c=>c.id===d.id),v=c.log[+d.i]?.[T];if(!v)return;pop(`${esc(S.p[+d.i].n)} · ${v.t}`,`<img class="full" src="${v.src}" alt="인증 사진">${+d.i===0?`<label class="btn wide">사진 바꾸기${photoIn('proof',`data-id="${c.id}"`)}</label><button class="wide" data-a="shotdel" data-id="${c.id}">삭제</button>`:''}`)},
 shotdel:(d,b)=>{if(armed!=='s'+d.id){armed='s'+d.id;b.textContent='한 번 더 누르면 삭제';return}armed='';delete S.ch.find(c=>c.id===d.id).log[0][day()];pclose();done()},
 zoom:()=>{pop('미리보기',`<div class="zoom"><img src="${cv.toDataURL('image/jpeg',.92)}" alt="저장할 기록 크게 보기"></div><div class="sub">위아래·좌우로 밀어서 볼 수 있어요</div>`);$('pop').firstElementChild.classList.add('big')},
 bump:d=>{const g=S.goals.find(g=>g.id===d.id);if(+d.i>0)g.log.push(T);else g.log.pop();done()},
@@ -1487,11 +1533,12 @@ ch:d=>{const c=S.ch.find(c=>c.id===d.id)||{n:'',s:T,e:add(T,30),from:'06:30',to:
 proof0:d=>{const c=S.ch.find(c=>c.id===d.id),t=hm();(c.log[0]=c.log[0]||{})[day()]={t,ok:onTime(c,t),src:''};done()},unproof:d=>{delete S.ch.find(c=>c.id===d.id).log[0][day()];done()},
 keep:d=>{const c=S.ch.find(c=>c.id===d.id);if(!c.who.includes(0))return;c.arc^=1;close();done()},
 goal:d=>{const g=S.goals.find(g=>g.id===d.id)||{n:'',k:'daily',m:3,days:[1,3,5],s:T,e:'',pv:0,p:d.p||''};sheet(d.id?'실천 수정':'새 실천',form('goal',d.id,goalBody(d,g),del('goals',d.id)));kinds()},
-rec:d=>{const a=S.arc.find(a=>a.id===d.id)||{n:'',c:d.c||(cat==='전체'?S.cats[0]:cat),pv:0,with:[],r:0,d:rm===T.slice(0,7)?T:rm+'-01'};sheet(d.id?'기록 수정':'새 기록',form('rec',d.id,`<label class="f">종류<select name="c">${[...new Set([...S.cats,a.c])].map(c=>`<option ${c===a.c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`+inp('제목이나 한 줄','n',a.n)+inp('날짜','d',a.d,'date')+inp2('메모','m',a.m)+inp('가격 (선택)','price',a.price||'','number','min="0" step="1" inputmode="numeric"')+`<div class="f">사진 (최대 4장)<div id="pics" class="pics"></div><div class="acts2"><label class="btn">사진 찍기<input type="file" accept="image/*" capture="environment" data-up="recpic"></label><label class="btn">앨범에서 선택<input type="file" accept="image/*" multiple data-up="recpic"></label></div></div><label class="f">별점</label><div class="rate"><input type="hidden" name="r" value="${a.r||0}">${[1,2,3,4,5].map(n=>`<button type="button" data-a="star" data-n="${n}" aria-label="별 ${n}개">${n<=(a.r||0)?'★':'☆'}</button>`).join('')}</div>`+sec('같이한 친구')+`${S.p.map((_,i)=>i).slice(1).map(i=>`<label class="ck"><input type="checkbox" name="with" value="${i}" ${a.with.includes(i)?'checked':''}><span>${esc(S.p[i].n)}</span></label>`).join('')}`+CUT+vis(a.pv),del('arc',d.id)));draftPics=[...(a.pics||[])];picList()},
+rec:d=>{const a=S.arc.find(a=>a.id===d.id)||{n:'',c:d.c||(cat==='전체'?S.cats[0]:cat),pv:0,with:[],r:0,d:rm===T.slice(0,7)?T:rm+'-01'};sheet(d.id?'기록 수정':'새 기록',form('rec',d.id,`<label class="f">종류<select name="c">${[...new Set([...S.cats,a.c])].map(c=>`<option ${c===a.c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`+inp('제목이나 한 줄','n',a.n)+inp('날짜','d',a.d,'date')+inp2('메모','m',a.m)+inp('가격 (선택)','price',a.price||'','number','min="0" step="1" inputmode="numeric"')+`<div class="f">사진 (최대 4장)<div id="pics" class="pics"></div><label class="btn">사진 추가${photoIn('recpic','multiple')}</label></div><label class="f">별점</label><div class="rate"><input type="hidden" name="r" value="${a.r||0}">${[1,2,3,4,5].map(n=>`<button type="button" data-a="star" data-n="${n}" aria-label="별 ${n}개">${n<=(a.r||0)?'★':'☆'}</button>`).join('')}</div>`+sec('같이한 친구')+`${S.p.map((_,i)=>i).slice(1).map(i=>`<label class="ck"><input type="checkbox" name="with" value="${i}" ${a.with.includes(i)?'checked':''}><span>${esc(S.p[i].n)}</span></label>`).join('')}`+CUT+vis(a.pv),del('arc',d.id)));draftPics=[...(a.pics||[])];picList()},
 del:(d,b)=>{if(d.k==='vows'&&vowAsk(d.id))return;if((d.k!=='todos'||inDiary(d.k,d.id))&&armed!==d.id){armed=d.id;b.textContent=inDiary(d.k,d.id)?'다이어리에서도 사라져요 · 한 번 더':'한 번 더 누르면 삭제';return}keepPast(d.k,d.id);S[d.k]=S[d.k].filter(x=>x.id!==d.id);if(d.k==='vows')S.goals.forEach(g=>{if(g.p===d.id)g.p=''});const back=!$('sh').hidden&&!$('sh').querySelector('form[data-f]')?akind:'';close();done();if(back)arcSheet(back)}
 };
 function kinds(){const k=$('sh').querySelector('[name=k]').value;$('sh').querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.includes(k))}
-document.addEventListener('click',e=>{if(e.target.id==='sh')return $('sh').querySelector('.bp,.bpsub')?0:close();if(e.target.id==='pop')return pclose();const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b.dataset,b)});
+document.addEventListener('click',e=>{if(e.target.id==='sh'&&document.documentElement.classList.contains('kbd')&&e.clientY>=($('sh').firstElementChild?.getBoundingClientRect().bottom??1/0))return;/* the strip under the sheet belongs to it */
+if(e.target.id==='sh')return $('sh').querySelector('.bp,.bpsub')||$('sh').querySelector('.bpfirst textarea')?.value.trim()?0:close();if(e.target.id==='pop')return pclose();const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b.dataset,b)});
 document.addEventListener('submit',e=>{if(!e.target.dataset.f)return;e.preventDefault();const f=e.target,fd=new FormData(f),v=Object.fromEntries(fd),k=f.dataset.f,id=f.dataset.id,err=t=>{const x=f.querySelector('#err');x.textContent=t;x.scrollIntoView({block:'center'})};
 if(typeof dySubmit==='function'&&dySubmit(k,f,v))return;
 const fz=freezeSnap(k,id);if(fz)queueMicrotask(fz);
@@ -1538,14 +1585,25 @@ let draftStory=null,draftPics=[];
 function picList(){const e=$('pics');if(e)e.innerHTML=draftPics.map((src,i)=>`<span><img src="${src}" alt="사진 ${i+1}"><button type="button" data-a="picrm" data-i="${i}" aria-label="사진 ${i+1} 빼기">✕</button></span>`).join('')}
 async function storyDraft(file){draftStory={src:await shrink(file,false,1000),at:Date.now()};composeSheet()}
 function composeSheet(){const d=draftStory;clearTimeout(timer);
-$('sh').innerHTML=`<div class="st compose"><div><form data-f="story"><img src="${d.src}" alt="올릴 사진"><div class="ctop"><button type="button" data-a="close">닫기</button><button>${d.edit?'저장':'올리기'}</button></div><div class="mid"><time>${hm(new Date(d.at))}</time><textarea name="cap" rows="1" maxlength="80" placeholder="글 쓰기 (선택)" aria-label="글">${esc(d.cap||'')}</textarea></div></form></div></div>`;$('sh').hidden=false;document.documentElement.classList.add('story');fitCompose();grow($('sh').querySelector('textarea'))}
-/* keep the photo and the text inside the part of the screen the keyboard leaves free */
-function fitCompose(){const c=$('sh').querySelector('.compose'),v=window.visualViewport;if(!c||!v)return;c.style.top=v.offsetTop+'px';c.style.height=v.height+'px';c.style.bottom='auto'}
+$('sh').innerHTML=`<div class="st compose"><div><img class="refl" src="${d.src}" alt="" aria-hidden="true"><form data-f="story"><img src="${d.src}" alt="올릴 사진"><div class="ctop"><button type="button" data-a="close">닫기</button><button>${d.edit?'저장':'올리기'}</button></div><div class="mid"><time>${hm(new Date(d.at))}</time><textarea name="cap" rows="1" maxlength="80" placeholder="글 쓰기 (선택)" aria-label="글">${esc(d.cap||'')}</textarea></div></form></div></div>`;$('sh').hidden=false;document.documentElement.classList.add('story');cpH=0;fitCompose();grow($('sh').querySelector('textarea'))}
+/* Writing on a photo. iOS slides the whole screen up when a box that would end up under the keyboard gets the cursor; following that
+   slide is what made the photo jump. So the words go to the upper, always free part first and get the cursor there: nothing has to slide.
+   The photo's frame is measured once, when the screen opens, and never again while it is open. */
+let cpH=0,cpW=0,cpSee=0;
+function fitCompose(){const c=$('sh').querySelector('.compose'),v=window.visualViewport;if(!c||!v)return;const w=document.documentElement.clientWidth,mid=c.querySelector('.mid'),on=document.activeElement===c.querySelector('textarea');if(w!==cpW){cpW=w;cpH=cpSee=0}
+if(!cpH)cpH=v.height;const see=kbView().h,small=cpH-see>120;if(on&&small)cpSee=see;
+c.style.top=v.offsetTop+'px';c.style.height=cpH+'px';c.style.bottom='auto';c.classList.toggle('more',on||v.height<cpH-1||v.offsetTop+v.height>cpH+1);
+mid.style.top=on&&(small||matchMedia('(pointer:coarse)').matches)?(small?see:cpSee||cpH/2)/2+'px':''}
+/* before the cursor: lift without an animation, so the box already is where the phone will look for it */
+function liftCompose(t){const c=t.closest('.compose'),mid=c.querySelector('.mid');mid.style.transition='none';mid.style.top=(cpSee||cpH/2)/2+'px';mid.offsetTop;setTimeout(()=>mid.style.transition='',60)}
+let cpY=0;document.addEventListener('touchstart',e=>{cpY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{const t=e.target;if(!t.matches?.('.compose textarea')||document.activeElement===t||Math.abs(e.changedTouches[0].clientY-cpY)>10)return;e.preventDefault();liftCompose(t);t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)},{passive:false});
+document.addEventListener('focusin',e=>{if(e.target.matches?.('.compose textarea'))fitCompose()});document.addEventListener('focusout',e=>{if(e.target.matches?.('.compose textarea'))setTimeout(fitCompose)});
+document.addEventListener('kb',()=>{fitStory();fitCompose()});
 window.visualViewport?.addEventListener('resize',fitCompose);window.visualViewport?.addEventListener('scroll',fitCompose);
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 document.addEventListener('input',e=>{if(e.target.closest('.compose')&&e.target.tagName==='TEXTAREA')grow(e.target)});
 async function handleUpload(i){const up=i.dataset.up;if(!up||!i.files[0])return;
-if(up==='proof'&&Math.abs(Date.now()-i.files[0].lastModified)>3*6e4){i.value='';return pop('인증할 수 없어요','<div>방금 카메라로 찍은 사진만 인증할 수 있어요.</div>')}
 try{if(up==='recpic'){for(const f of [...i.files].slice(0,4-draftPics.length))draftPics.push(await shrink(f,false,900));i.value='';return picList()}
 if(up==='story')return await storyDraft(i.files[0]);
 const src=await shrink(i.files[0],up!=='story',up==='face'?300:1000);
@@ -1606,7 +1664,9 @@ if(typeof module!=='undefined')module.exports=Vault;
 /* ===== diary writing (5-2). The server, the backups and this phone's storage only ever hold sealed text;
    the readable words live in memory while the diary is open. Rows reuse the shared table, its store and its push:
    vk:<me> = the locked key, di:<me>:<date> = one day, di:<me>:set = which templates ===== */
-let VK=null,DT={},DQ={},DR={},dyBusy=false;
+let VK=null,DT={},DQ={},DR={},dyBusy=false,dyReady=false,dyAwake=false,dyLate=false,dyOff=false;
+/* the sync may want to repaint while someone is typing: then it waits until the box is left */
+const typing=()=>['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName),bgDraw=()=>{if(typing())dyLate=true;else{dyLate=false;draw()}};
 const dId=d=>`di:${ses.uid}:${d}`,vkId=()=>'vk:'+ses.uid,setId=()=>dId('set'),dyRow=id=>{const q=DQ[id];return q?(q.del?null:q.data):R[id]?.data||null};
 /* the name inside the seals: normally my own id, or the id a restored backup was written under */
 const own=()=>R[vkId()]?.data?.o||ses.uid,sid=id=>'di:'+own()+id.slice(('di:'+ses.uid).length),dyOpen=(key,id,box)=>Vault.open(key,own(),sid(id),box),dySeal=(id,o)=>Vault.seal(VK,own(),sid(id),o);
@@ -1616,17 +1676,22 @@ const DTP=[['free','자유 일기',['']],['thx','감사',['감사한 일']],['vo
 ['4l','4L',['Liked · 좋았던 것','Learned · 배운 것','Lacked · 부족했던 것','Longed for · 바라는 것']],['5f','5F',['Fact · 있었던 일','Feeling · 느낌','Finding · 알게 된 것','Future · 앞으로 할 것','Feedback · 돌아보기']],
 ['ssc','Start · Stop · Continue',['Start · 시작할 것','Stop · 그만할 것','Continue · 계속할 것']]].map(([t,n,f])=>({t,n,f:f.map((x,i)=>({i:String(i),n:x}))}));
 const dyCfg=()=>{const s=dySet()||{list:[{t:'free',on:1,c:'daily',days:[]}],cus:[]},all=[...DTP,...(s.cus||[])],list=(s.list||[]).filter(l=>all.some(a=>a.t===l.t));
-return{cus:s.cus||[],all,list:[...list,...all.filter(a=>!list.some(l=>l.t===a.t)).map(a=>({t:a.t,on:0,c:'daily',days:[]}))]}};
-const dyDue=d=>{const c=dyCfg(),due=c.list.filter(l=>l.on&&(l.c==='days'?l.days.includes(dt(d).getDay()):l.c==='last'?d===monthEnd(d.slice(0,7)):true)).map(l=>c.all.find(a=>a.t===l.t));return due.length?due:[DTP[0]]};
+const full=[...list,...all.filter(a=>!list.some(l=>l.t===a.t)).map(a=>({t:a.t,on:0,c:'daily',days:[]}))],at=l=>all.findIndex(a=>a.t===l.t);
+return{cus:s.cus||[],all,list:[...full.filter(l=>l.on),...full.filter(l=>!l.on).sort((a,b)=>at(a)-at(b))]}};
+const dyDue=d=>{const c=dyCfg(),due=c.list.filter(l=>l.on&&(l.c==='days'?l.days.includes(dt(d).getDay()):l.c==='last'?d===monthEnd(d.slice(0,7)):true)).map(l=>c.all.find(a=>a.t===l.t));return due.length?due:Object.assign([DTP[0]],{none:true})};
 /* read whatever is sealed and not read yet */
 async function dyLoad(){if(!VK||!ses)return;const key=VK,ids=new Set([...Object.keys(R).filter(k=>R[k].kind==='di'),...Object.keys(DQ)]);let n=0;
 for(const id of ids){const box=dyRow(id);if(!box||DT[id]?.src===box.ct)continue;let o=null;try{o=await dyOpen(key,id,box)}catch(e){}if(VK!==key)return;if(dyRow(id)?.ct===box.ct){DT[id]={src:box.ct,o};n++}}
 for(const id in DT)if(!dyRow(id)){delete DT[id];n++}
-if(n&&tab==='다이어리'&&!$('m').contains(document.activeElement?.closest?.('input,textarea')))draw()}
+if(dyW)dySync(dyW);if(n&&tab==='다이어리')bgDraw()}
 let woke=null;const dkey=()=>'dyd:'+ses.uid;
 /* drafts and the trusted key are read once, before anything can be written over them */
 const dyWake=()=>woke||(woke=(async()=>{const old=await kv('get','dyd');DR=await kv('get',dkey())||(old?.uid===ses.uid?old:{});DR.uid=ses.uid;try{await Vault.only(ses.uid)}catch(e){}})()).then(dyKey);
-async function dyKey(){if(!VK&&R[vkId()])try{VK=await Vault.trusted(ses.uid)||null}catch(e){}return dyLoad()}
+/* everything readable is read, and writing a crash left behind is put back, before the page can be written on */
+async function dyOpenAll(){await dyLoad();for(const id of Object.keys(DR)){if(id==='uid'||dyW?.id===id)continue;try{const x=DR[id],m=await dyOpenBox(id,x.data),b=await dyOpenBox(id,x.base).catch(()=>null),row=dyRow(id),cur=row?DT[id]?.o:null;if(row&&!cur)continue;
+const o=x.base?.ct===row?.ct?m:dyMerge(b,m,cur);if(o.s.length&&canon(o.s)!==canon(cur?.s||[]))await dySave(id,o,row);await dyDraft(id,null)}catch(e){console.warn('draft kept',e.code||e.message)}}
+dyReady=!!VK;if(tab==='다이어리')bgDraw()}
+async function dyKey(){if(!VK&&R[vkId()])try{VK=await Vault.trusted(ses.uid)||null}catch(e){}const was=dyAwake;dyAwake=true;if(VK&&!dyReady)return dyOpenAll();if(!was&&tab==='다이어리')bgDraw();return dyLoad()}
 /* two devices wrote the same day: a box changed on one side takes that side, changed on both keeps both texts */
 const DYCUT='― 다른 기기에서 쓴 글 ―';
 function dyMerge(b,m,t){if(!m||!t)return m||t;if(!m.s||!t.s)return(m.up||0)>=(t.up||0)?m:t;const at=(o,k,i)=>o?.s?.find(x=>x.t===k)?.f.find(x=>x.i===i)?.x||'',out=[];
@@ -1649,15 +1714,22 @@ if(x){took(x);if(!DQ[id])break;continue}
 [x]=await api(key+'&select=*');if(!x){q.u='';if(q.del)delete DQ[id];continue}
 if(q.del?x.deleted:!x.deleted&&x.data.ct===q.data.ct){took(x);continue}/* it had arrived; only the answer was lost */
 if(x.deleted){q.u=x.updated_at;q.base=null;continue}
-if(q.del){took(x);dyNote='다른 기기에서 고친 일기라 지우지 않았어요. 다시 확인해주세요.';continue}
+if(q.del){took(x);dyKept=id;continue}
 if(!VK)break;/* both sides changed: joined when the diary is next opened */
 const mine=await dyOpenBox(id,q.data),theirs=await dyOpenBox(id,x.data),old=await dyOpenBox(id,q.base).catch(()=>null),o=dyMerge(old,mine,theirs),data=await dySeal(id,o);
 if(DQ[id]!==q)continue;DQ[id]={data,u:x.updated_at,base:x.data,n:uid()};DT[id]={src:data.ct,o}}}
-let dyNote='';
+let dyKept='';
 /* ---- opening the diary ---- */
 const dyMe='<input class="dyhid" type="text" autocomplete="username" value="day day 일기" tabindex="-1" aria-hidden="true" readonly>';
-const dyTrustBox='<label class="ck"><input type="checkbox" name="keep" value="1" checked><span>이 기기에서는 다음부터 바로 열기</span></label><div class="sub">이 폰을 열 수 있는 사람은 일기도 볼 수 있어요</div>';
-const dyPwIn=(l,n,ac)=>`<label class="f">${l}<input name="${n}" type="password" required ${ac==='new-password'?'minlength="8"':''} autocomplete="${ac}"></label>`;
+const dyTrustBox='<label class="ck"><input type="checkbox" name="keep" value="1" checked><span>이 기기 기억하기</span></label><div class="sub">켜 두면 이 기기에서는 매번 비밀번호를 넣지 않아도 돼요. 대신 이 폰을 열 수 있는 사람은 일기도 볼 수 있어요.</div>';
+const EYE=['M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 100 6 3 3 0 000-6z','M4 4l16 16M9.5 5.800A9.600 9.600 0 0112 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 01-2.700 3.400M6.200 7.300A16.500 16.500 0 002.500 12S6 18.500 12 18.500a9.300 9.300 0 004.300-1M10 10a3 3 0 004 4'],eyeI=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EYE[n]}"/></svg>`;
+const dyPwIn=(l,n,ac)=>`<div class="f dyf"><span>${l}</span><span class="dypw"><input name="${n}" type="password" required aria-label="${l}" autocomplete="${ac}" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="ib" data-a="dyeye" aria-label="비밀번호 표시" aria-pressed="false">${eyeI(0)}</button></span>${n==='p2'?'<div class="sub dymatch" aria-live="polite"></div>':''}</div>`;
+/* the button wakes only when what is typed can work */
+function dyCheck(f){if(!f)return;const v=n=>f.elements[n]?.value??null,p1=v('p1'),p2=v('p2'),same=p1===p2,m=f.querySelector('.dymatch');
+if(m){m.textContent=!p2?'':same?'✓ 비밀번호가 일치해요.':'비밀번호가 일치하지 않아요.';m.classList.toggle('no',!!p2&&!same)}
+const ok=(p1===null||p1.length>=Vault.MINPW&&same)&&['p','code','c'].every(n=>v(n)===null||v(n).trim());document.querySelectorAll(`button[form="${f.id}"]`).forEach(b=>b.disabled=dyBusy||!ok)}
+for(const t of['input','change'])document.addEventListener(t,e=>{const f=e.target.form;if(f&&['dynew','dyopen','dyrec','dypw','dynewcode','dycode'].includes(f.dataset.f))dyCheck(f)});
+function dySheet(title,body,go){sheet(title,body);const f=$('sh').querySelector('form[data-f]'),b=document.querySelector(`button[form="${f.id}"]`);if(b)b.textContent=go;dyCheck(f)}
 let dyNext=null,dyNew=null;
 const dyGo=()=>{const f=dyNext;dyNext=null;f?f():close()};
 async function dyGate(next){await dyWake();dyNext=next;if(VK)return dyGo();
@@ -1665,10 +1737,10 @@ if(!R[vkId()]){let x;try{const l=await api('items?select=*&or=(id.eq.'+encodeURI
 catch(e){return pop('인터넷 연결이 필요해요','<div>일기 비밀번호를 처음 만들 때는 연결이 필요해요. 잠시 후 다시 해주세요.</div>')}
 if(x){const{updated_at,...row}=x;R[x.id]={...row,u:updated_at};store()}else return dySetup()}
 dyAsk()}
-const dySetup=()=>sheet('일기 비밀번호 만들기',form('dynew','',`${dyMe}<div class="sub">일기는 이 비밀번호로 잠가서 저장해요. 친구도, 앱을 관리하는 사람도 저장된 일기를 읽을 수 없어요. 로그인 비밀번호와 다르게 정해주세요.</div>${dyPwIn('일기 비밀번호 (8자 이상)','p1','new-password')}${dyPwIn('한 번 더','p2','new-password')}${dyTrustBox}`));
-const dyAsk=()=>sheet('일기 열기',form('dyopen','',`${dyMe}${dyPwIn('일기 비밀번호','p','current-password')}${dyTrustBox}`)+'<button type="button" class="wide" data-a="dyforgot">비밀번호를 잊었어요</button>');
-const dyCodeView=(code,note)=>sheet('복구 코드',form('dycode','',`<div>${note}</div><div class="dycode" id="dycode">${code.split('-').map(c=>`<span>${c}</span>`).join('')}</div><button type="button" class="wide" data-a="dycopy">복사하기</button><div class="sub">메모 앱이나 종이처럼 이 앱 밖에 적어두세요. <b>비밀번호와 이 코드를 둘 다 잃으면 일기는 아무도 되살릴 수 없어요.</b></div><label class="f">적어둔 코드의 마지막 4글자<input name="c" required maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></label>`));
-async function dyUse(key,keep){VK=key;try{navigator.storage?.persist?.()}catch(e){}if(keep)try{await Vault.trust(ses.uid,key)}catch(e){}await dyLoad();if(Object.keys(DQ).length)push()}
+const dySetup=()=>dySheet('일기 비밀번호 만들기',form('dynew','',`${dyMe}<div><b>처음 한 번만 정하면 돼요.</b></div><div class="sub">일기는 이 비밀번호로 잠가서 저장해요. 친구도, 앱을 관리하는 사람도 저장된 일기를 읽을 수 없어요. 로그인 비밀번호와 다르게 정해주세요.</div>${dyPwIn('일기 비밀번호 (8자 이상)','p1','new-password')}${dyPwIn('비밀번호 확인','p2','new-password')}${dyTrustBox}`),'다음');
+const dyAsk=()=>dySheet('일기 열기',form('dyopen','',`${dyMe}${dyPwIn('일기 비밀번호','p','current-password')}${dyTrustBox}`)+'<button type="button" class="wide" data-a="dyforgot">비밀번호를 잊었어요</button>','열기');
+const dyCodeView=(code,note)=>dySheet('복구 코드',form('dycode','',`<div>${note}</div><div class="dycode" id="dycode">${code.split('-').map(c=>`<span>${c}</span>`).join('')}</div><button type="button" class="wide" data-a="dycopy">복사하기</button><div class="sub">메모 앱이나 종이처럼 이 앱 밖에 적어두세요. <b>비밀번호와 이 코드를 둘 다 잃으면 일기는 아무도 되살릴 수 없어요.</b></div><div class="f dyf"><span>보관한 복구 코드의 마지막 네 글자를 아래에 입력해주세요</span><input class="dybox" name="c" required maxlength="4" placeholder="마지막 네 글자" aria-label="복구 코드 마지막 네 글자" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></div>`),'완료');
+async function dyUse(key,keep){VK=key;try{navigator.storage?.persist?.()}catch(e){}if(keep)try{await Vault.trust(ses.uid,key)}catch(e){}await dyOpenAll();if(Object.keys(DQ).length)push()}
 /* the locked key itself: written only over the exact version it was read from, and read back before anyone relies on it */
 async function vkFresh(){const[x]=await api('items?select=*&id=eq.'+encodeURIComponent(vkId()));if(!x)throw Object.assign(new Error('gone'),{code:'gone'});return x}
 async function vkPut(x,vault){const r=(await api(`items?id=eq.${encodeURIComponent(vkId())}&updated_at=eq.${encodeURIComponent(x.updated_at)}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data:vault})}))?.[0];if(!r)throw Object.assign(new Error('moved'),{code:'moved'});const{updated_at,...row}=r;R[vkId()]={...row,u:updated_at};await store()}
@@ -1679,69 +1751,99 @@ async dycode(v){const n=dyNew,c=v.c.trim().toUpperCase().replace(/O/g,'0').repla
 if(n.first){const row={id:vkId(),kind:'vk',owner:ses.uid,shared:false,private:true,data:n.vault,deleted:false};await api('items?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(row)});
 const x=await vkFresh(),{updated_at,...kept}=x;R[vkId()]={...kept,u:updated_at};await store();
 if(canon(x.data)!==canon(n.vault)){dyNew=null;dyAsk();$('sh').querySelector('#err').textContent='다른 기기에서 먼저 만든 일기 비밀번호가 있어요. 그 비밀번호를 넣어주세요.';return}
-dyNew=null;await dyUse(n.key,n.keep);return dyGo()}
+dyNew=null;await dyUse(n.key,n.keep);const then=dyNext;dyNext=null;close();draw();if(then)await then();return pop('설정을 마쳤어요',`<div>${n.keep?'이 기기를 기억해서, 여기서는 비밀번호 없이 바로 쓸 수 있어요.':'이 기기에서는 앱을 새로 열 때마다 일기 비밀번호를 물어볼게요.'}</div><div class="sub">다이어리 설정에서 언제든 바꿀 수 있어요.</div>`)}
 await vkPut(n.row,n.vault);dyNew=null;if(n.key)await dyUse(n.key,n.keep);dyGo()},
 async dyopen(v){const key=await Vault.unlock(R[vkId()].data,own(),v.p).catch(async e=>{if(e.code!=='wrong')throw e;/* it may have been changed on another device */let x;try{x=await vkFresh()}catch(_){throw e}const{updated_at,...row}=x;R[vkId()]={...row,u:updated_at};return Vault.unlock(x.data,own(),v.p)});await dyUse(key,v.keep);dyGo()},
 async dyrec(v){if(v.p1!==v.p2)return'비밀번호 두 개가 서로 달라요.';const x=await vkFresh(),r=await Vault.recover(x.data,x.data.o||ses.uid,v.code,v.p1);await vkPut(x,r.vault);await dyUse(r.key,v.keep);dyGo()},
 async dypw(v){if(v.p1!==v.p2)return'새 비밀번호 두 개가 서로 달라요.';const x=await vkFresh();await vkPut(x,await Vault.changePassword(x.data,x.data.o||ses.uid,v.p,v.p1));dySettings();pop('바꿨어요','<div>다음부터 새 일기 비밀번호로 열어주세요. 쓴 일기는 그대로예요.</div>')},
 async dynewcode(v){const x=await vkFresh(),r=await Vault.renewCode(x.data,x.data.o||ses.uid,v.p);dyNew={...r,row:x};dyNext=dySettings;dyCodeView(r.code,'새 복구 코드예요. 저장하면 예전 코드는 쓸 수 없어요.')},
-async dyw(v,f){const w=dyW;if(!w||!VK)return'일기가 잠겼어요. 닫고 다시 열어주세요.';const o=dyClean(w);if(!o.s.length)return w.old?'비어 있어요. 지우려면 아래 삭제를 눌러주세요.':'아직 적은 내용이 없어요.';
-w.done=1;const ok=await dySave(w.id,o,w.seen);if(!ok){w.done=0;return'이 기기에 저장하지 못했어요. 적은 내용은 그대로 있어요. 다시 눌러주세요.'}
-await dyDraft(w.id,null);dyW=null;dyD=w.d;close();draw()},
-async dyset(v){const o={k:'set',up:Date.now(),list:dyE.list,cus:dyE.cus};if(o.list.some(l=>l.on&&l.c==='days'&&!l.days.length))return'요일을 골라주세요.';if(!await dySave(setId(),o,dyE.seen))return'저장하지 못했어요. 다시 눌러주세요.';dyE=null;close();draw()},
+async dycyc(v,f){const l=dyE.list.find(l=>l.t===v._id),days=[...f.querySelectorAll('[name=day]:checked')].map(x=>+x.value);if(v.c==='days'&&!days.length)return'요일을 골라주세요.';l.c=v.c;if(v.c==='days')l.days=days;pclose();dyPut()},
 async dycus(v){const n=v.n.trim(),names=v.f.split('\n').map(x=>x.trim()).filter(Boolean);if(!n)return'이름을 적어주세요.';if(!names.length)return'항목을 한 줄에 하나씩 적어주세요.';const old=dyE.cus.find(c=>c.t===f_id(v)),
-f=names.map((x,i)=>({i:old?.f.find(q=>q.n===x)?.i||(old&&old.f.length===names.length&&!names.includes(old.f[i].n)?old.f[i].i:uid()),n:x}));if(old)Object.assign(old,{n,f});else{const t='c'+uid();dyE.cus.push({t,n,f});dyE.list.push({t,on:1,c:'daily',days:[]})}pclose();dySetDraw()}};
+f=names.map((x,i)=>({i:old?.f.find(q=>q.n===x)?.i||(old&&old.f.length===names.length&&!names.includes(old.f[i].n)?old.f[i].i:uid()),n:x}));if(old)Object.assign(old,{n,f});else{const t='c'+uid();dyE.cus.push({t,n,f});dyE.list.push({t,on:1,c:'daily',days:[]})}pclose();dyPut()}};
 const f_id=v=>v._id;
 function dySubmit(k,f,v){const go=dyForms[k];if(!go)return false;if(dyBusy)return true;dyBusy=true;const box=f.querySelector('#err'),btn=[...document.querySelectorAll(`button[form="${f.id}"],#${f.id||'none'} button.pri`)],say=m=>{if(box){box.textContent=m;if(m)box.scrollIntoView({block:'center'})}};
 v._id=f.dataset.id||'';btn.forEach(b=>b.disabled=true);say(['dynew','dyopen','dyrec','dypw','dynewcode'].includes(k)?'잠시만요…':'');
-Promise.resolve().then(()=>go(v,f)).then(m=>{if(f.isConnected)say(m||'')},e=>{console.warn(e.code||e.message);say(DYERR(e))}).finally(()=>{dyBusy=false;btn.forEach(b=>b.disabled=false)});return true}
-/* ---- writing one day ---- */
+Promise.resolve().then(()=>go(v,f)).then(m=>{if(f.isConnected)say(m||'')},e=>{console.warn(e.code||e.message);say(DYERR(e))}).finally(()=>{dyBusy=false;btn.forEach(b=>b.disabled=false);if(f.isConnected)dyCheck(f)});return true}
+/* ---- writing, right on the page. No save button: every change is kept sealed on this phone at once,
+   and becomes the day's record when typing rests, the box is left, or the day, tab or app changes ---- */
 let dyW=null,dyE=null;
 const dyClean=w=>({v:1,at:w.o.at||Date.now(),up:Date.now(),s:w.o.s.map(s=>({t:s.t,n:s.n,f:s.f.map(f=>({i:f.i,n:f.n,x:f.x.replace(/\s+$/,'')}))})).filter(s=>s.f.some(f=>f.x.trim()))});
-/* unfinished writing stays on this phone, sealed like the rest */
-async function dyDraft(id,w){if(!w){if(!(id in DR))return true;delete DR[id]}else{const data=await dySeal(id,dyClean(w));if(w.done)return;DR[id]={data,base:w.seen||null,at:Date.now()}}
-const ok=await kv('put',dkey(),DR)!==undefined,e=$('dysaved');if(e&&w&&dyW===w)e.textContent=ok?'임시저장했어요':'임시저장하지 못했어요. 저장을 눌러주세요.';return ok}
-async function dyWrite(d){if(d>T)return;const id=dId(d);await dyLoad();const seen=dyRow(id),cur=DT[id]?.o;if(seen&&!cur)return pop('일기를 열지 못했어요','<div>잠긴 내용을 풀 수 없어요. 덮어쓰지 않도록 멈췄어요. 기록은 그대로 있어요.</div>');
-let o=cur||{s:[]},back=false;const dr=DR[id];if(dr)try{const m=await dyOpenBox(id,dr.data),b=await dyOpenBox(id,dr.base).catch(()=>null);o=dr.base?.ct===seen?.ct?m:dyMerge(b,m,cur);back=true}catch(e){}
-const due=dyDue(d),have=o.s||[],blank=t=>({t:t.t,n:t.n,f:t.f.map(f=>({...f,x:''}))});
-/* what was written keeps the shape it was written in; today's templates only add empty boxes */
-const s=[...due.map(t=>have.find(x=>x.t===t.t)||blank(t)),...have.filter(x=>!due.some(t=>t.t===x.t))];
-dyW={d,id,seen,old:!!seen,o:{...o,s:JSON.parse(JSON.stringify(s))}};
-sheet(`${+d.slice(5,7)}월 ${+d.slice(8)}일 일기`,form('dyw',d,(back?'<div class="sub dyback">쓰던 글을 이어서 보여주고 있어요 <button type="button" class="txt" data-a="dyundo">버리기</button></div>':'')+dyW.o.s.map((s,a)=>(s.t==='free'&&dyW.o.s.length===1?'':sec(esc(s.n)))+s.f.map((f,b)=>`<label class="f">${esc(f.n)}<textarea name="x" data-s="${a}" data-f="${b}" rows="${s.t==='free'?8:2}" maxlength="20000" ${f.n?'':`aria-label="${esc(s.n)}" placeholder="오늘은 어땠나요?"`}>${esc(f.x)}</textarea></label>`).join('')).join('')+'<div class="sub" id="dysaved" aria-live="polite">나만 볼 수 있어요</div>')+(seen?`<button type="button" class="wide" data-a="dydel" data-d="${d}">삭제</button>`:'')+'<button type="button" class="wide" data-a="dyset">다이어리 설정</button>');
-$('sh').querySelectorAll('textarea').forEach(dyGrow)}
-const dyGrow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
-document.addEventListener('input',e=>{const t=e.target;if(!dyW||!t.matches?.('form[data-f="dyw"] textarea'))return;dyGrow(t);const w=dyW;w.o.s[+t.dataset.s].f[+t.dataset.f].x=t.value;w.dirty=1;dyKeep(w)});
-async function dyKeep(w){if(w.busy)return;w.busy=1;try{while(w.dirty&&VK&&!w.done){w.dirty=0;await dyDraft(w.id,w);await new Promise(r=>setTimeout(r,120))}}catch(e){w.dirty=1;const el=$('dysaved');if(el)el.textContent='임시저장하지 못했어요. 저장을 눌러주세요.'}w.busy=0}
-for(const t of['visibilitychange','pagehide'])addEventListener(t,()=>{const w=dyW;if(w&&w.dirty&&VK&&!w.done&&(t==='pagehide'||document.hidden)){w.dirty=0;dyDraft(w.id,w)}},true);
-/* ---- how a written day reads ---- */
-const dyLeft=d=>DR[dId(d)]&&!(dyW&&dyW.id===dId(d)&&!$('sh').hidden)?`<div class="dyl"><button type="button" class="plain" data-a="dypen" data-d="${d}">저장하지 않은 글이 있어요 <small>이어서 쓰기</small></button></div>`:'';
-dyText=d=>{const id=dId(d),box=dyRow(id);if(!box)return dyLeft(d)?`<div class="dyt"><h2>일기</h2></div>${dyLeft(d)}`:'';const o=VK&&DT[id]?.src===box.ct?DT[id].o:null;
-const body=!VK?'<div class="dyl"><button type="button" class="plain" data-a="dyunlock">잠겨 있어요 <small>눌러서 열기</small></button></div>':!DT[id]||DT[id].src!==box.ct?'<div class="sub">여는 중…</div>':!o?'<div class="sub">이 일기는 열 수 없어요. 기록은 지우지 않고 그대로 있어요.</div>':
-o.s.map(s=>(s.t==='free'&&o.s.length===1?'':`<b class="dysn">${esc(s.n)}</b>`)+s.f.filter(f=>f.x.trim()).map(f=>`${f.n&&!(s.f.length===1&&s.n===f.n)?`<small class="dyfn">${esc(f.n)}</small>`:''}<div class="dyx">${esc(f.x)}</div>`).join('')).join('');
-return`<div class="dyt"><h2>일기</h2>${DQ[id]?'<span class="dyg">올리는 중</span>':''}</div>${body}${dyLeft(d)}`};
+async function dyDraft(id,w){if(!w){if(!(id in DR))return true;delete DR[id]}else{const v=w.v,data=await dySeal(id,dyClean(w));if(w.cv>=v)return true;DR[id]={data,base:w.seen||null,at:Date.now()}}
+return await kv('put',dkey(),DR)!==undefined}
+async function dyKeep(w){if(w.busy)return;w.busy=1;try{while(w.dr&&VK){w.dr=0;if(!await dyDraft(w.id,w))w.err=1;await new Promise(r=>setTimeout(r,120))}}catch(e){w.err=1}w.busy=0;dyStat()}
+/* one day's boxes: today's templates in their order, then anything written there before in the shape it was written */
+function dyDayOpen(d){const id=dId(d);if(dyW?.d===d){dySync(dyW);return dyW}if(dyW)dyCommit(dyW,1);
+const cur=DT[id]?.o,have=cur?.s||[],due=dyDue(d),blank=t=>({t:t.t,n:t.n,f:t.f.map(f=>({...f,x:''}))}),only=have.length&&due.none;
+const s=[...(only&&!have.some(x=>x.t==='free')?[]:due).map(t=>{const h=have.find(x=>x.t===t.t);return h?{...h,f:[...h.f,...t.f.filter(f=>!h.f.some(g=>g.i===f.i)).map(f=>({...f,x:''}))]}:blank(t)}),...have.filter(x=>!due.some(t=>t.t===x.t))];
+return dyW={d,id,seen:dyRow(id),b:cur||null,o:{at:cur?.at,s:JSON.parse(JSON.stringify(s))},v:0,cv:0}}
+const dyBox=(a,b)=>$('m').querySelector(`.dyta[data-s="${a}"][data-f="${b}"]`);
+/* the record changed underneath (another phone): take it in without losing what is being typed here */
+function dySync(w){const row=dyRow(w.id);if(row?.ct===w.seen?.ct)return;if(row&&(DT[w.id]?.src!==row.ct||!DT[w.id].o))return;const n=row?DT[w.id].o:null,M=(w.dirty?dyMerge(w.b,dyClean(w),n):n)||{s:[]};let more=false;
+w.o.s.forEach((s,a)=>s.f.forEach((f,b)=>{const x=M.s.find(q=>q.t===s.t)?.f.find(q=>q.i===f.i)?.x||'';if(x===f.x.replace(/\s+$/,''))return;const el=w===dyW&&dyBox(a,b);if(el){const end=el.value.length-el.selectionEnd,on=document.activeElement===el;el.value=x;if(on){const p=Math.max(0,x.length-end);el.setSelectionRange(p,p)}dyGrow(el)}f.x=x}));
+for(const s of M.s){const h=w.o.s.find(q=>q.t===s.t);if(!h){w.o.s.push(JSON.parse(JSON.stringify(s)));more=true}else for(const f of s.f)if(!h.f.some(q=>q.i===f.i)){h.f.push({...f});more=true}}
+w.o.at=M.at||w.o.at;w.seen=row;w.b=n;if(more&&w===dyW)bgDraw()}
+function dyCommit(w,leave){if(!w)return Promise.resolve();if(leave)w.leave=1;clearTimeout(w.t);return w.run=w.run||(async()=>{await null;/* so that run is set before it can end */try{while(w.dirty&&VK){dySync(w);const v=w.v,o=dyClean(w),row=dyRow(w.id);w.dirty=0;let ok=true;
+if(!o.s.length){if(row&&!w.leave){w.dirty=1;break}if(row){w.undo=w.b;ok=await dyDrop(w.id);if(ok){w.seen=null;w.b=null}}}
+else if(canon(o.s)!==canon(w.b?.s||[])){w.undo=null;ok=await dySave(w.id,o,w.seen);if(ok){w.b=o;if(DT[w.id]?.o===o)w.seen=dyRow(w.id);else dySync(w)}}
+if(!ok){w.dirty=1;w.err=1;break}w.err=0;w.touched=1;w.cv=v;if(w.v===v)await dyDraft(w.id,null)}}catch(e){w.dirty=1;w.err=1;console.warn(e.code||e.message)}finally{w.run=null;w.leave=0;dyStat()}})()}
+const dyStatus=()=>{const w=dyW;if(!w)return'';return dyKept===w.id?'다른 기기에서 고친 글이 있어 지우지 않았어요':w.err?'저장하지 못했어요. 적은 내용을 복사해 두세요':w.dirty||w.run?'저장 중…':w.undo&&!dyRow(w.id)?'지웠어요 <button type="button" class="txt" data-a="dyback">되돌리기</button>':DQ[w.id]?dyOff||navigator.onLine===false?'이 기기에 저장됨 · 연결되면 올라가요':'저장 중…':w.touched?'저장됨':''};
+const dyStat=()=>{const e=$('dyst'),t=dyStatus();if(e&&e.innerHTML!==t)e.innerHTML=t};
+/* the box grows by itself: a hidden copy of the text holds the height, so nothing is measured or moved while typing */
+const dyGrow=t=>{t.parentElement.dataset.v=t.value;if(t.style.minHeight)t.style.minHeight='';if(t.scrollHeight>t.clientHeight+2)t.style.minHeight=t.scrollHeight+2+'px'};
+document.addEventListener('input',e=>{const t=e.target;if(!dyW||!t.matches?.('.dyta'))return;const w=dyW;dyKept='';w.o.s[+t.dataset.s].f[+t.dataset.f].x=t.value;w.v++;w.dirty=w.dr=1;dyGrow(t);dyKeep(w);dyStat();clearTimeout(w.t);w.t=setTimeout(()=>dyCommit(w),2000)});
+document.addEventListener('focusout',e=>{if(e.target.matches?.('.dyta'))dyCommit(dyW,1);setTimeout(()=>{if(dyLate&&!typing()){dyLate=false;draw()}},400)});
+for(const t of['visibilitychange','pagehide'])addEventListener(t,()=>{const w=dyW;if(w&&w.dirty&&VK&&(t==='pagehide'||document.hidden)){if(w.dr){w.dr=0;dyDraft(w.id,w)}dyCommit(w)}},true);
+/* leaving the page, signing out, locking: finish what is open first */
+async function dyFinish(){const w=dyW;if(w){await dyCommit(w,1);if(w.dirty)await dyCommit(w,1)}for(let i=0;i<20&&Object.keys(DQ).length&&!dyOff&&navigator.onLine!==false;i++){push();await new Promise(r=>setTimeout(r,150))}}
+{const paint=draw;draw=function(){const y=scrollY,same=tab==='다이어리'&&$('dyst');if(tab!=='다이어리'&&dyW){dyCommit(dyW,1);dyW=null}paint();$('m').querySelectorAll('.dyta').forEach(dyGrow);if(same)scrollTo(0,y)}}
+/* never set up (no settings record at all) is not the same as having chosen no form */
+const dyPick='<button type="button" class="wide dypick" data-a="dyset">다이어리 양식 고르기!</button><div class="sub">양식은 설정에서 언제든 변경할 수 있어요.</div>';
+dyText=d=>{if(!ses||!dyAwake)return'';const id=dId(d),first=!dyRow(setId());
+if(!R[vkId()])return pulledOnce?`<div class="dyt"><h2>일기</h2></div>${dyPick}`:'';
+if(!VK)return`<div class="dyt"><h2>일기</h2>${ib('lock','일기 열기','data-a="dyunlock"','dylk')}</div><div class="dyl"><button type="button" class="plain" data-a="dyunlock">일기가 잠겨 있어요 <small>눌러서 열기</small></button></div>`;
+const box=dyRow(id),head=`<div class="dyt"><h2>일기</h2><span class="dyg" id="dyst">`,shut_='</span>'+ib('unlock','일기 잠그기','data-a="dylock"','dylk')+'</div>';if(!dyReady||box&&DT[id]?.src!==box.ct)return head+shut_+'<div class="sub">여는 중…</div>';
+if(box&&!DT[id].o)return head+shut_+'<div class="sub">이 일기는 열 수 없어요. 기록은 지우지 않고 그대로 있어요.</div>';
+if(first&&!box&&!(dyW?.d===d&&dyW.dirty)){if(dyW&&dyW.d!==d)dyCommit(dyW,1);return`<div class="dyt"><h2>일기</h2>${ib('unlock','일기 잠그기','data-a="dylock"','dylk')}</div>${dyPick}`}
+const w=dyDayOpen(d),one=w.o.s.length===1&&w.o.s[0].t==='free';
+return head+dyStatus()+shut_+(first?dyPick:'')+w.o.s.map((s,a)=>(one?'':`<b class="dysn">${esc(s.n)}</b>`)+s.f.map((f,b)=>`${f.n&&s.f.length>1?`<small class="dyfn">${esc(f.n)}</small>`:''}<div class="dyb ${one?'one':''}" data-v="${esc(f.x)}"><textarea class="dyta" data-s="${a}" data-f="${b}" rows="1" maxlength="20000" aria-label="${esc(one?'일기':[s.n,f.n].filter(Boolean).join(' '))}">${esc(f.x).replace(/^\n/,'\n\n')}</textarea></div>`).join('')).join('')};
 /* ---- 다이어리 설정 ---- */
-const dySettings=()=>dyGate(()=>{const c=dyCfg();dyE={seen:dyRow(setId()),list:JSON.parse(JSON.stringify(c.list)),cus:JSON.parse(JSON.stringify(c.cus))};dySetDraw()});
-function dySetDraw(){const all=[...DTP,...dyE.cus];sheet('다이어리 설정',form('dyset','',sec('일기에 쓸 양식')+`<div class="sub">고른 양식이 순서대로 나와요. 고른 게 없거나 쓰는 날이 아니면 빈 칸 하나만 나와요.</div>`+dyE.list.map((l,i)=>{const t=all.find(a=>a.t===l.t);return`<div class="dyr"><label class="ck"><input type="checkbox" data-dy="on" data-i="${i}" ${l.on?'checked':''}><span>${esc(t.n)}</span></label>${l.t[0]==='c'?ib('pen','양식 수정',`data-a="dycus" data-t="${l.t}"`):''}${l.on?`<button type="button" class="ib dyup" data-a="dyup" data-i="${i}" aria-label="${esc(t.n)} 위로" ${i?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>`:''}</div>${l.on?`<div class="dyc"><select data-dy="c" data-i="${i}" aria-label="${esc(t.n)} 주기"><option value="daily">매일</option><option value="days" ${l.c==='days'?'selected':''}>요일마다</option><option value="last" ${l.c==='last'?'selected':''}>매월 마지막 날</option></select></div>${l.c==='days'?`<div class="days">${[1,2,3,4,5,6,0].map(w=>`<label><input type="checkbox" data-dy="day" data-i="${i}" value="${w}" ${l.days.includes(w)?'checked':''}><span>${'일월화수목금토'[w]}</span></label>`).join('')}</div>`:''}`:''}`}).join(''))
-+'<button type="button" class="wide" data-a="dycus">나만의 양식 만들기</button>'+sec('잠금')+'<button type="button" class="wide" data-a="dypw">일기 비밀번호 바꾸기</button><button type="button" class="wide" data-a="dynewcode">복구 코드 새로 만들기</button><button type="button" class="wide" data-a="dylock">이 기기에서 잠그기</button>')}
-document.addEventListener('change',e=>{const t=e.target,k=t.dataset?.dy;if(!k||!dyE)return;const l=dyE.list[+t.dataset.i],top=$('sh').firstElementChild.scrollTop;if(k==='on')l.on=t.checked?1:0;if(k==='c')l.c=t.value;if(k==='day'){l.days=t.checked?[...l.days,+t.value]:l.days.filter(x=>x!==+t.value);return}dySetDraw();$('sh').firstElementChild.scrollTop=top});
-Object.assign(acts,{dypen:d=>dyGate(()=>dyWrite(d.d)),dyunlock:()=>dyGate(()=>{close();draw()}),dyset:()=>dySettings(),
-dyforgot:()=>sheet('복구 코드로 열기',form('dyrec','',`${dyMe}<label class="f">복구 코드<input name="code" required autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></label>${dyPwIn('새 일기 비밀번호 (8자 이상)','p1','new-password')}${dyPwIn('한 번 더','p2','new-password')}${dyTrustBox}<div class="sub">비밀번호와 복구 코드가 둘 다 없으면 예전 일기는 열 수 없어요. 로그인 비밀번호 재설정으로도 풀리지 않아요.</div>`)),
+const dySettings=()=>dyGate(async()=>{if(dyE?.dirty)return dySetDraw();const c=dyCfg();dyE={list:JSON.parse(JSON.stringify(c.list)),cus:JSON.parse(JSON.stringify(c.cus)),keep:false};try{dyE.keep=dyE.kept=!!await Vault.trusted(ses.uid)}catch(e){}dySetDraw()});
+const dyCyc=l=>l.c==='days'?[1,2,3,4,5,6,0].filter(w=>l.days.includes(w)).map(w=>WD[w]).join('·')||'요일마다':l.c==='last'?'매월 마지막 날':'매일';
+/* the same rows as routines and tasks: the box chooses, a tap on the name opens its menu, holding moves it */
+function dySetDraw(){const all=[...DTP,...dyE.cus],old=$('sh').hidden?0:$('sh').firstElementChild?.scrollTop||0,row=l=>{const t=all.find(a=>a.t===l.t);return`<div class="task"><button type="button" class="box ${l.on?'on':''}" data-a="dyon" data-t="${l.t}" aria-pressed="${!!l.on}" aria-label="${esc(t.n)} 쓰기">${l.on?'✓':''}</button><button type="button" class="plain grow" data-a="dytpl" data-t="${l.t}"><span class="nm">${esc(t.n)}</span>${l.on?`<br><span class="sub">${dyCyc(l)}</span>`:''}</button></div>`};
+sheet('다이어리 설정',`${sec('일기 양식')}<section class="vow dyv">${dyE.list.map(l=>l.on?drag_('dyt',l.t,row(l)):row(l)).join('')}</section><div class="sub dynote">고른 양식을 길게 누르면 순서를 바꿀 수 있어요. 저장을 눌러야 적용되고, 이미 쓴 일기는 그대로예요.</div><button type="button" class="wide" data-a="dycus">나만의 양식 만들기</button>
+${sec('일기 보안')}<section class="vow dyv"><label class="ck dykeep"><input type="checkbox" data-dykeep ${dyE.keep?'checked':''}><span>이 기기 기억하기</span></label></section><div class="sub dynote">끄면 앱을 새로 열 때마다 일기 비밀번호를 물어봐요.</div>
+<button type="button" class="wide" data-a="dypw">일기 비밀번호 변경</button><button type="button" class="wide" data-a="dynewcode">복구 코드 재발급</button><button type="button" class="wide" data-a="dylock">지금 일기 잠그기</button><div class="sub" id="err" aria-live="polite"></div>`,'<button type="button" class="pill dark" data-a="dysave">저장</button>');$('sh').firstElementChild.scrollTop=old}
+/* changes wait in the window until 저장. Days already written are never touched by them */
+function dyPut(){const on=dyE.list.filter(l=>l.on),c=[...DTP,...dyE.cus],at=l=>c.findIndex(a=>a.t===l.t);dyE.list=[...on,...dyE.list.filter(l=>!l.on).sort((a,b)=>at(a)-at(b))];dyE.dirty=1;if(!$('sh').hidden)dySetDraw()}
+async function dySetSave(b){const e=dyE;if(!e||b.disabled)return;b.disabled=true;const say=m=>{const x=$('sh').querySelector('#err');if(x){x.textContent=m;x.scrollIntoView({block:'nearest'})}b.disabled=false};
+try{await dyCommit(dyW,1);if(!VK)return say('일기가 잠겼어요. 닫고 다시 열어주세요.');if(!await dySave(setId(),JSON.parse(JSON.stringify({k:'set',up:Date.now(),list:e.list,cus:e.cus})),dyRow(setId())))return say('저장하지 못했어요. 다시 눌러주세요.');
+if(e.keep!==e.kept)await(e.keep?Vault.trust(ses.uid,VK):Vault.forget(ses.uid))}catch(x){return say('저장하지 못했어요. 다시 눌러주세요.')}
+dyE=null;if(dyW&&!dyW.dirty)dyW=null;close();draw()}
+function dyOrder(ids){if(!dyE)return;const q=ids.map(t=>dyE.list.find(l=>l.t===t)).filter(Boolean);dyE.list=[...q,...dyE.list.filter(l=>!q.includes(l))];dyPut()}
+document.addEventListener('change',e=>{const t=e.target;if(t.name==='c'&&t.form?.dataset.f==='dycyc')t.form.querySelector('.days').hidden=t.value!=='days';if(t.matches?.('[data-dykeep]')&&dyE){dyE.keep=t.checked;dyE.dirty=1}});
+/* 닫기 leaves the settings as they were */
+document.addEventListener('click',e=>{if(dyE&&!$('sh').hidden&&(e.target.closest?.('#sh [data-a="close"]')||e.target.id==='sh'))dyE=null},true);
+Object.assign(acts,{dyunlock:()=>dyGate(()=>{close();draw()}),dyset:()=>dySettings(),
+dyforgot:()=>dySheet('복구 코드로 열기',form('dyrec','',`${dyMe}<div class="f dyf"><span>복구 코드</span><input class="dybox" name="code" required placeholder="XXXX-XXXX-…" aria-label="복구 코드" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></div>${dyPwIn('새 일기 비밀번호 (8자 이상)','p1','new-password')}${dyPwIn('새 비밀번호 확인','p2','new-password')}${dyTrustBox}<div class="sub">비밀번호와 복구 코드가 둘 다 없으면 예전 일기는 열 수 없어요. 로그인 비밀번호 재설정으로도 풀리지 않아요.</div>`),'열기'),
 dycopy:async(d,b)=>{try{await navigator.clipboard.writeText(dyNew.code);b.textContent='복사했어요'}catch(e){const r=document.createRange();r.selectNodeContents($('dycode'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='길게 눌러 복사해주세요'}},
-dypw:()=>sheet('일기 비밀번호 바꾸기',form('dypw','',dyMe+dyPwIn('지금 일기 비밀번호','p','current-password')+dyPwIn('새 비밀번호 (8자 이상)','p1','new-password')+dyPwIn('한 번 더','p2','new-password'))),
-dynewcode:()=>sheet('복구 코드 새로 만들기',form('dynewcode','',dyMe+dyPwIn('일기 비밀번호','p','current-password'))),
-dylock:async()=>{try{await Vault.forget(ses.uid)}catch(e){}VK=null;DT={};dyW=dyE=null;close();draw();pop('잠갔어요','<div>이 기기에서 다시 볼 때 일기 비밀번호를 물어볼게요.</div>')},
-dyup:d=>{const i=+d.i,l=dyE.list;[l[i-1],l[i]]=[l[i],l[i-1]];dySetDraw()},
-dycus:d=>{const c=dyE.cus.find(c=>c.t===d.t);pop(c?'양식 수정':'나만의 양식',form('dycus',d.t||'',`<label class="f">이름<input name="n" required maxlength="30" value="${esc(c?.n||'')}"></label><label class="f">항목 (한 줄에 하나씩)<textarea name="f" rows="4" placeholder="오늘 잘한 일&#10;내일 할 일">${esc(c?c.f.map(f=>f.n).join('\n'):'')}</textarea></label>`)+(c?`<button type="button" class="wide" data-a="dycusdel" data-t="${c.t}">양식 삭제</button><div class="sub">이 양식으로 쓴 일기는 그대로 남아요</div>`:''))},
-dycusdel:d=>{dyE.cus=dyE.cus.filter(c=>c.t!==d.t);dyE.list=dyE.list.filter(l=>l.t!==d.t);pclose();dySetDraw()},
-dyundo:async()=>{const w=dyW;w.done=1;await dyDraft(w.id,null);dyWrite(w.d)},
-dydel:async(d,b)=>{const id=dId(d.d);if(armed!==id){armed=id;b.textContent='한 번 더 누르면 삭제';return}const w=dyW;if(w){w.done=1}await dyDraft(id,null);await dyDrop(id);dyW=null;close();draw()}});
-/* closing the sheet without saving: the words wait as a draft, and the day says so */
-document.addEventListener('click',e=>{if(e.target.closest?.('[data-a="close"]')||e.target.id==='sh')setTimeout(()=>{if(dyW&&$('sh').hidden&&tab==='다이어리')setTimeout(draw,300)},0)},true);
+dypw:()=>dySheet('일기 비밀번호 변경',form('dypw','',dyMe+dyPwIn('지금 일기 비밀번호','p','current-password')+dyPwIn('새 비밀번호 (8자 이상)','p1','new-password')+dyPwIn('새 비밀번호 확인','p2','new-password')),'변경'),
+dynewcode:()=>dySheet('복구 코드 재발급',form('dynewcode','',dyMe+'<div class="sub">새 코드를 확인까지 마치면 예전 코드는 쓸 수 없어요.</div>'+dyPwIn('일기 비밀번호','p','current-password')),'다음'),
+dyeye:(d,b)=>{const i=b.parentElement.querySelector('input'),on=i.type==='password',p=i.selectionStart;i.type=on?'text':'password';b.innerHTML=eyeI(on?1:0);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'비밀번호 숨기기':'비밀번호 표시');try{i.setSelectionRange(p,p)}catch(e){}},
+dysave:(d,b)=>dySetSave(b),
+dylock:async(d,b)=>{if(b?.disabled)return;if(b)b.disabled=true;const set=!$('sh').hidden,back=t=>{if(b)b.disabled=false;pop('아직 잠그지 않았어요',`<div>${t}</div>`)};for(let i=0;i<3&&(i===0||dyW?.dirty);i++)await dyCommit(dyW,1);if(dyW?.dirty)return back('적은 내용을 저장하지 못했어요. 잠시 후 다시 해주세요.');try{await Vault.forget(ses.uid)}catch(e){return back('잠시 후 다시 해주세요.')}
+VK=null;DT={};dyW=dyE=null;dyReady=false;close();draw();if(set)pop('일기를 잠갔어요','<div>다시 볼 때 일기 비밀번호를 물어볼게요. 자동으로 모인 기록은 그대로 볼 수 있어요.</div>')},
+dyon:d=>{const l=dyE.list.find(l=>l.t===d.t);dyE.list=dyE.list.filter(x=>x!==l);l.on=l.on?0:1;const n=dyE.list.filter(x=>x.on).length;dyE.list.splice(n,0,l);dyPut()},
+dytpl:d=>{const l=dyE.list.find(l=>l.t===d.t),c=dyE.cus.find(c=>c.t===d.t);if(!l.on&&!c)return acts.dyon(d);pop(esc([...DTP,...dyE.cus].find(a=>a.t===d.t).n),`<div class="opts">${l.on?opt_('dycyc',`data-t="${d.t}"`,'작성 주기'):''}${c?opt_('dycus',`data-t="${d.t}"`,'수정')+opt_('dycusdel',`data-t="${d.t}"`,'삭제','danger'):''}</div>`)},
+dycyc:d=>{const l=dyE.list.find(l=>l.t===d.t);pop('작성 주기',form('dycyc',d.t,`<label class="f">언제 쓸까요<select name="c">${[['daily','매일'],['days','요일마다'],['last','매월 마지막 날']].map(([v,n])=>`<option value="${v}" ${l.c===v?'selected':''}>${n}</option>`).join('')}</select></label><div class="days" ${l.c==='days'?'':'hidden'}>${[1,2,3,4,5,6,0].map(w=>`<label><input type="checkbox" name="day" value="${w}" ${l.days.includes(w)?'checked':''}><span>${WD[w]}</span></label>`).join('')}</div>`))},
+dyback:()=>{const w=dyW;if(!w?.undo)return;const u=w.undo;w.undo=null;for(const s of u.s){const h=w.o.s.find(q=>q.t===s.t);if(!h)w.o.s.push(JSON.parse(JSON.stringify(s)));else for(const f of s.f){const g=h.f.find(q=>q.i===f.i);if(g)g.x=f.x;else h.f.push({...f})}}w.v++;w.dirty=w.dr=1;dyKeep(w);dyCommit(w);draw()},
+dycus:d=>{const c=dyE.cus.find(c=>c.t===d.t);pop(c?'양식 수정':'나만의 양식',form('dycus',d.t||'',`<label class="f">이름<input name="n" required maxlength="30" value="${esc(c?.n||'')}"></label><label class="f">항목 (한 줄에 하나씩)<textarea name="f" rows="4" placeholder="오늘 잘한 일&#10;내일 할 일">${esc(c?c.f.map(f=>f.n).join('\n'):'')}</textarea></label>`))},
+dycusdel:(d,b)=>{if(armed!=='y'+d.t){armed='y'+d.t;b.textContent='이미 쓴 일기는 남아요 · 한 번 더 누르면 삭제';return}armed='';dyE.cus=dyE.cus.filter(c=>c.t!==d.t);dyE.list=dyE.list.filter(l=>l.t!==d.t);pclose();dyPut()}});
 /* signed out or switched in another tab: nothing readable may stay on this one */
 addEventListener('storage',e=>{if(e.key!=='od-ses'||!ses)return;let u=null;try{u=JSON.parse(e.newValue)?.uid}catch(_){}if(u!==ses.uid)location.reload()});
 
 /* ===== server sync ===== */
-const VER='880ac6';
+const VER='0eba85';
 const URL_='https://dplcysfnawtsslmezpdy.supabase.co',PK='sb_publishable_Opjo6P8CpvM7Y3dhN2iQow_eGy9FEj2';
 let pulledOnce=false,ses=null,R={},PH={},IDS=[],cursor='',ready=false,pushing=false,again=false,lastFull=0,pushT,pend0={};
 const kv=(mode,k,v)=>new Promise(res=>{if(!db)return res();try{const t=db.transaction('kv',mode==='get'?'readonly':'readwrite',String(k).startsWith('dyd')?{durability:'strict'}:{}),o=t.objectStore('kv'),q=mode==='get'?o.get(k):mode==='del'?o.delete(k):o.put(v,k);t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>res()}catch(e){res()}});
@@ -1876,17 +1978,16 @@ if(op.deleted)delete R[op.id];else{const h=got||was||{};/* believe what the serv
 R[op.id]={...op,private:got?got.private:op.private,...('pv_no' in h?{pv_no:h.pv_no,pv_ok:h.pv_ok}:{})};
 if(got?.private&&!op.private){decided=true;if(['vow','goal','todo','ev','arc'].includes(op.kind))kept=true}}
 delete OPEN[op.id]}catch(e){if(e.status===403||e.status===400||e.status===409){rejected=true;refused.add(op.id);console.warn(op.id,e.message)}else throw e}}
-const dq_=Object.keys(DQ).length;await dyPush();if(dq_&&tab==='다이어리'&&Object.keys(DQ).length<dq_)draw();
-note('')}catch(e){note('연결이 불안정해요. 연결되면 다시 올릴게요.')}
+await dyPush();dyOff=false;
+note('')}catch(e){dyOff=true;note('연결이 불안정해요. 연결되면 다시 올릴게요.')}
 pushing=false;
 if(rejected){/* whatever was written or changed stays on this device and is sent again later. Only a deletion the server refused is undone */
 const wait=settle(diff()),undo=Object.values(wait).filter(o=>o.deleted&&refused.has(o.id)),held=Object.values(wait).some(o=>!o.deleted&&refused.has(o.id));
 if(undo.length){const m={...R};for(const o of Object.values(wait))if(!undo.includes(o))o.deleted?delete m[o.id]:m[o.id]=o;S=build(m);draw()}
 note(held?'서버에 저장하지 못한 내용이 있어요. 이 기기에 남겨두고 다시 시도해요.':'일부 삭제는 할 수 없어 되돌렸어요.')}
-if(decided){const m={...R};for(const o of Object.values(settle(diff())))o.deleted?delete m[o.id]:m[o.id]=o;S=build(m);if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw()}
+if(decided){const m={...R};for(const o of Object.values(settle(diff())))o.deleted?delete m[o.id]:m[o.id]=o;S=build(m);bgDraw()}
 if(kept)note('다른 기기에서 나만 보기로 바꾼 기록이라 공개하지 않았어요. 적은 내용은 저장했어요.');
-if(dyNote){note(dyNote);dyNote=''}
-dyLoad();store();if(again){again=false;push()}}
+dyLoad();dyStat();store();if(again){again=false;push()}}
 async function photosFor(recs){const need=[...new Set((JSON.stringify(recs.map(r=>r.data)).match(/ph:ph_[0-9a-z]+/g)||[]).map(x=>x.slice(3)))].filter(id=>!PH[id]);
 for(let i=0;i<need.length;i+=5)(await api(`photos?select=id,data&id=in.(${need.slice(i,i+5).join(',')})`)).forEach(p=>{PH[p.id]=p.data;uploaded.add(p.id)})}
 let pulling=false,lastSweep=0;
@@ -1936,13 +2037,13 @@ settle(pend);
 const changed=before!==canon([IDS,R]);
 if(!ready||changed){const m={...R};for(const[id,o]of Object.entries(pend)){if(o.kind==='qa'&&R[id])continue;o.deleted?delete m[id]:m[id]=o}
 S=build(m);const first=!ready;ready=true;pend0={};
-if(first||!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw();store()}
+if(first)draw();else bgDraw();store()}
 const rows_=gone.map(id=>had[id]),shots=(JSON.stringify(rows_.map(r=>r.data)).match(/ph:ph_[0-9a-z]+/g)||[]).map(x=>PH[x.slice(3)]).filter(Boolean);
 /* a photo taken off a record leaves this device too, so linking it again cannot bring back an old copy */
 const cut=Object.values(had).filter(r=>r.owner!==ses.uid||r.shared).filter(r=>R[r.id]&&R[r.id]!==r&&JSON.stringify(r.data).includes('ph:ph_')&&canon(R[r.id].data)!==canon(r.data));
 if(cut.length){prunePhotos(cut,pend);store()}
-if(gone.length){prunePhotos(rows_,pend);store();if(!$('m').contains(document.activeElement))draw()}
-note('');dyLoad();if(gone.length)revoke(rows_,shots);if(!pulledOnce){pulledOnce=true;if(!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))draw()}if(Object.keys(pend).length||Object.keys(DQ).length||Object.values(diff()).some(o=>o.private&&R[o.id]&&!R[o.id].private))setTimeout(push,0)}
+if(gone.length){prunePhotos(rows_,pend);store();/* taken back by a friend: off the page now, even behind an open sheet */if($('m').contains(document.activeElement)&&typing())dyLate=true;else draw()}
+note('');dyLoad();if(gone.length)revoke(rows_,shots);if(!pulledOnce){pulledOnce=true;bgDraw()}if(Object.keys(pend).length||Object.keys(DQ).length||Object.values(diff()).some(o=>o.private&&R[o.id]&&!R[o.id].private))setTimeout(push,0)}
 catch(e){note('서버에 연결하지 못했어요. 잠시 후 다시 시도해요.')}
 pulling=false}
 
@@ -1951,7 +2052,7 @@ const KOR=m=>/Invalid login/i.test(m)?'이메일이나 비밀번호가 맞지 �
 const gate=html=>{$('n').innerHTML='';$('n').hidden=true;$('m').innerHTML=`<h1 style="margin-top:40px">our days ☁️</h1>${html}<div class="sub" id="aerr" role="alert"></div>`};
 const loginView=()=>gate(`<form id="login">${inp('이메일','email','','email','required autocomplete="email"')}${inp('비밀번호 (6자 이상)','password','','password','required minlength="6" autocomplete="current-password"')}<button class="pri wide" value="in">로그인</button><button class="wide" value="up">처음이에요 · 가입하기</button></form><button type="button" class="wide" id="forgot">비밀번호를 잊었어요</button>`);
 const joinView=()=>gate(`<form id="join">${inp('초대 코드','code','','text','required autocapitalize="none" autocorrect="off"')}${inp('내 이름','n','','text','required maxlength="10"')}<label class="f">내 색</label>${swatch('c',COL[Math.floor(Math.random()*8)])}<button class="pri wide">들어가기</button></form><button class="wide" id="out">다른 계정으로 로그인</button>`);
-async function logout(){if(ready&&(Object.keys(diff()).length||Object.keys(DQ).length||Object.keys(DR).length>1)&&!confirm('아직 서버에 올리지 못한 기록이 있어요. 로그아웃하면 이 기기에서 사라져요. 그래도 로그아웃할까요?'))return;const uid_=ses.uid;$('m').innerHTML='';$('sh').innerHTML='';VK=null;DT={};dyW=dyE=dyNew=null;try{await Vault.only('')}catch(e){alert('이 기기의 일기 열쇠를 지우지 못했어요. 브라우저 설정에서 이 사이트의 데이터를 지워주세요.')}setSes(null);for(const k of['live','ph','dyd','dyd:'+uid_,'dyq:'+uid_])await kv('del',k);location.reload()}
+async function logout(){if(ready)await dyFinish();if(ready&&(Object.keys(diff()).length||Object.keys(DQ).length||Object.keys(DR).length>1)&&!confirm('아직 서버에 올리지 못한 기록이 있어요. 로그아웃하면 이 기기에서 사라져요. 그래도 로그아웃할까요?'))return;const uid_=ses.uid;$('m').innerHTML='';$('sh').innerHTML='';VK=null;DT={};dyW=dyE=dyNew=null;dyReady=false;try{await Vault.only('')}catch(e){alert('이 기기의 일기 열쇠를 지우지 못했어요. 브라우저 설정에서 이 사이트의 데이터를 지워주세요.')}setSes(null);for(const k of['live','ph','dyd','dyd:'+uid_,'dyq:'+uid_])await kv('del',k);location.reload()}
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='login'&&f.id!=='join')return;e.preventDefault();const v=Object.fromEntries(new FormData(f)),err=m=>{$('aerr').textContent=m};err('잠시만요…');
 try{if(f.id==='login'){const up_=e.submitter?.value==='up',j=await auth(up_?'signup':'token?grant_type=password',{email:v.email.trim(),password:v.password});if(!j.access_token)return err('이메일 확인이 켜져 있어요. Supabase에서 Confirm email을 끄고 다시 해주세요.');keep(j);await enter()}
 else{await api('rpc/join_group',{method:'POST',body:JSON.stringify({invite:v.code.trim().toLowerCase()})});joining={n:v.n.trim(),c:v.c};await enter()}}catch(x){err(KOR(x.message))}});
